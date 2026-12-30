@@ -1,0 +1,18 @@
+{
+  "case": "heldout-00-faded",
+  "before": {
+    "date": "2025-07-30",
+    "receipt": "710767",
+    "subtotal": "112.52",
+    "tax": "9.00",
+    "total": "21.52"
+  },
+  "after": {
+    "date": "2025-07-30",
+    "receipt": "710767",
+    "subtotal": "112.52",
+    "tax": "9.00",
+    "total": "121.52"
+  },
+  "note": "Simulated review against the paired synthetic clean scan heldout-00-clean."
+}
