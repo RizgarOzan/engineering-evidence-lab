@@ -1,0 +1,19 @@
+test_bad_input_fails_closed (test_signallens.TestSignalLens.test_bad_input_fails_closed) ... ok
+test_baseline_ids_distinct_from_candidate (test_signallens.TestSignalLens.test_baseline_ids_distinct_from_candidate) ... ok
+test_baseline_must_satisfy_oracle (test_signallens.TestSignalLens.test_baseline_must_satisfy_oracle) ... ok
+test_bounded_latency_and_span_links (test_signallens.TestSignalLens.test_bounded_latency_and_span_links) ... ok
+test_cli_exit_and_artifacts (test_signallens.TestSignalLens.test_cli_exit_and_artifacts) ... ok
+test_deadline_and_budget (test_signallens.TestSignalLens.test_deadline_and_budget) ... ok
+test_exact_retry_delays (test_signallens.TestSignalLens.test_exact_retry_delays) ... ok
+test_json_error_classification (test_signallens.TestSignalLens.test_json_error_classification) ... ok
+test_one_case_replay_keeps_original_correlation (test_signallens.TestSignalLens.test_one_case_replay_keeps_original_correlation) ... ok
+test_oracle_is_stable_and_unique (test_signallens.TestSignalLens.test_oracle_is_stable_and_unique) ... ok
+test_payload_omitted_from_all_outputs (test_signallens.TestSignalLens.test_payload_omitted_from_all_outputs) ... ok
+test_permission_denial_terminal (test_signallens.TestSignalLens.test_permission_denial_terminal) ... ok
+test_regression_detection (test_signallens.TestSignalLens.test_regression_detection) ... ok
+test_report_escapes_case_label (test_signallens.TestSignalLens.test_report_escapes_case_label) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.144s
+
+OK
