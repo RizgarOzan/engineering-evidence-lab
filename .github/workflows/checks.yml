@@ -1,0 +1,33 @@
+name: Reproduce engineering checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [dataforge-astra, signallens-astra, queuefoundry-astra, doclab-astra, framecheck-astra, edgebench-astra]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.project == 'doclab-astra'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng fonts-dejavu-core
+          python -m pip install -r doclab-astra/requirements.txt
+      - if: matrix.project != 'framecheck-astra'
+        working-directory: ${{ matrix.project }}
+        run: python -B -m unittest -v
+      - if: matrix.project == 'framecheck-astra'
+        working-directory: framecheck-astra
+        run: make check
+      - if: matrix.project == 'edgebench-astra'
+        working-directory: edgebench-astra
+        run: python -B verify.py calibration
