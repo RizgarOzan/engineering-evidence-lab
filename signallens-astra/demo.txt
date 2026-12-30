@@ -1,0 +1,10 @@
+regressed | 24 cases | 3 regressions
+  throttle: attempt_sequence, terminal_status
+    baseline / ticket.read: rate_limit -> ready [ready, 39 simulated ms]
+    candidate / ticket.read: rate_limit [rate_limit, 4 simulated ms]
+  two-throttles: attempt_sequence, terminal_status
+    baseline / delivery.read: rate_limit -> rate_limit -> missing [missing, 74 simulated ms]
+    candidate / delivery.read: rate_limit [rate_limit, 4 simulated ms]
+  mixed-recovery: attempt_sequence, terminal_status
+    baseline / ticket.read: unavailable -> rate_limit -> ready [ready, 94 simulated ms]
+    candidate / ticket.read: unavailable -> rate_limit [rate_limit, 37 simulated ms]
