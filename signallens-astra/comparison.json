@@ -1,0 +1,1410 @@
+{
+  "schema": 1,
+  "profile": "regressed",
+  "clock": "simulated_ms",
+  "cases": 24,
+  "regressions": 3,
+  "totals": {
+    "baseline": {
+      "retries": 14,
+      "p95_simulated_ms": 220
+    },
+    "candidate": {
+      "retries": 10,
+      "p95_simulated_ms": 220
+    }
+  },
+  "pairs": [
+    {
+      "case": "clean",
+      "expected": [
+        "ready"
+      ],
+      "terminal": "ready",
+      "baseline": {
+        "run_id": "baseline-stable-001",
+        "correlation_id": "fixture-001",
+        "root_span_id": "baseline-stable-001/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 10,
+        "retries": 0,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "baseline-stable-001/1",
+            "parent_id": "baseline-stable-001/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 10,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-001",
+        "correlation_id": "fixture-001",
+        "root_span_id": "candidate-regressed-001/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 10,
+        "retries": 0,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-001/1",
+            "parent_id": "candidate-regressed-001/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 10,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "not-found",
+      "expected": [
+        "missing"
+      ],
+      "terminal": "missing",
+      "baseline": {
+        "run_id": "baseline-stable-002",
+        "correlation_id": "fixture-002",
+        "root_span_id": "baseline-stable-002/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 15,
+        "retries": 0,
+        "status": "missing",
+        "spans": [
+          {
+            "span_id": "baseline-stable-002/1",
+            "parent_id": "baseline-stable-002/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 15,
+            "outcome": "missing",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-002",
+        "correlation_id": "fixture-002",
+        "root_span_id": "candidate-regressed-002/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 15,
+        "retries": 0,
+        "status": "missing",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-002/1",
+            "parent_id": "candidate-regressed-002/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 15,
+            "outcome": "missing",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "deadline-equal",
+      "expected": [
+        "ready"
+      ],
+      "terminal": "ready",
+      "baseline": {
+        "run_id": "baseline-stable-003",
+        "correlation_id": "fixture-003",
+        "root_span_id": "baseline-stable-003/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 100,
+        "retries": 0,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "baseline-stable-003/1",
+            "parent_id": "baseline-stable-003/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-003",
+        "correlation_id": "fixture-003",
+        "root_span_id": "candidate-regressed-003/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 100,
+        "retries": 0,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-003/1",
+            "parent_id": "candidate-regressed-003/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "deadline-exceeded",
+      "expected": [
+        "timeout",
+        "ready"
+      ],
+      "terminal": "ready",
+      "baseline": {
+        "run_id": "baseline-stable-004",
+        "correlation_id": "fixture-004",
+        "root_span_id": "baseline-stable-004/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 140,
+        "retries": 1,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "baseline-stable-004/1",
+            "parent_id": "baseline-stable-004/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "timeout",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-004/2",
+            "parent_id": "baseline-stable-004/root",
+            "attempt": 2,
+            "start_ms": 120,
+            "end_ms": 140,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-004",
+        "correlation_id": "fixture-004",
+        "root_span_id": "candidate-regressed-004/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 140,
+        "retries": 1,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-004/1",
+            "parent_id": "candidate-regressed-004/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "timeout",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-004/2",
+            "parent_id": "candidate-regressed-004/root",
+            "attempt": 2,
+            "start_ms": 120,
+            "end_ms": 140,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "throttle",
+      "expected": [
+        "rate_limit",
+        "ready"
+      ],
+      "terminal": "ready",
+      "baseline": {
+        "run_id": "baseline-stable-005",
+        "correlation_id": "fixture-005",
+        "root_span_id": "baseline-stable-005/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 39,
+        "retries": 1,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "baseline-stable-005/1",
+            "parent_id": "baseline-stable-005/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 4,
+            "outcome": "rate_limit",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-005/2",
+            "parent_id": "baseline-stable-005/root",
+            "attempt": 2,
+            "start_ms": 24,
+            "end_ms": 39,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-005",
+        "correlation_id": "fixture-005",
+        "root_span_id": "candidate-regressed-005/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 4,
+        "retries": 0,
+        "status": "rate_limit",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-005/1",
+            "parent_id": "candidate-regressed-005/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 4,
+            "outcome": "rate_limit",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": [
+        "attempt_sequence",
+        "terminal_status"
+      ]
+    },
+    {
+      "case": "two-throttles",
+      "expected": [
+        "rate_limit",
+        "rate_limit",
+        "missing"
+      ],
+      "terminal": "missing",
+      "baseline": {
+        "run_id": "baseline-stable-006",
+        "correlation_id": "fixture-006",
+        "root_span_id": "baseline-stable-006/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 74,
+        "retries": 2,
+        "status": "missing",
+        "spans": [
+          {
+            "span_id": "baseline-stable-006/1",
+            "parent_id": "baseline-stable-006/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 4,
+            "outcome": "rate_limit",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-006/2",
+            "parent_id": "baseline-stable-006/root",
+            "attempt": 2,
+            "start_ms": 24,
+            "end_ms": 27,
+            "outcome": "rate_limit",
+            "backoff_ms": 40
+          },
+          {
+            "span_id": "baseline-stable-006/3",
+            "parent_id": "baseline-stable-006/root",
+            "attempt": 3,
+            "start_ms": 67,
+            "end_ms": 74,
+            "outcome": "missing",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-006",
+        "correlation_id": "fixture-006",
+        "root_span_id": "candidate-regressed-006/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 4,
+        "retries": 0,
+        "status": "rate_limit",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-006/1",
+            "parent_id": "candidate-regressed-006/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 4,
+            "outcome": "rate_limit",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": [
+        "attempt_sequence",
+        "terminal_status"
+      ]
+    },
+    {
+      "case": "service-recovery",
+      "expected": [
+        "unavailable",
+        "ready"
+      ],
+      "terminal": "ready",
+      "baseline": {
+        "run_id": "baseline-stable-007",
+        "correlation_id": "fixture-007",
+        "root_span_id": "baseline-stable-007/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 47,
+        "retries": 1,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "baseline-stable-007/1",
+            "parent_id": "baseline-stable-007/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-007/2",
+            "parent_id": "baseline-stable-007/root",
+            "attempt": 2,
+            "start_ms": 27,
+            "end_ms": 47,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-007",
+        "correlation_id": "fixture-007",
+        "root_span_id": "candidate-regressed-007/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 47,
+        "retries": 1,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-007/1",
+            "parent_id": "candidate-regressed-007/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-007/2",
+            "parent_id": "candidate-regressed-007/root",
+            "attempt": 2,
+            "start_ms": 27,
+            "end_ms": 47,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "mixed-recovery",
+      "expected": [
+        "unavailable",
+        "rate_limit",
+        "ready"
+      ],
+      "terminal": "ready",
+      "baseline": {
+        "run_id": "baseline-stable-008",
+        "correlation_id": "fixture-008",
+        "root_span_id": "baseline-stable-008/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 94,
+        "retries": 2,
+        "status": "ready",
+        "spans": [
+          {
+            "span_id": "baseline-stable-008/1",
+            "parent_id": "baseline-stable-008/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 8,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-008/2",
+            "parent_id": "baseline-stable-008/root",
+            "attempt": 2,
+            "start_ms": 28,
+            "end_ms": 37,
+            "outcome": "rate_limit",
+            "backoff_ms": 40
+          },
+          {
+            "span_id": "baseline-stable-008/3",
+            "parent_id": "baseline-stable-008/root",
+            "attempt": 3,
+            "start_ms": 77,
+            "end_ms": 94,
+            "outcome": "ready",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-008",
+        "correlation_id": "fixture-008",
+        "root_span_id": "candidate-regressed-008/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 37,
+        "retries": 1,
+        "status": "rate_limit",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-008/1",
+            "parent_id": "candidate-regressed-008/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 8,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-008/2",
+            "parent_id": "candidate-regressed-008/root",
+            "attempt": 2,
+            "start_ms": 28,
+            "end_ms": 37,
+            "outcome": "rate_limit",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": [
+        "attempt_sequence",
+        "terminal_status"
+      ]
+    },
+    {
+      "case": "refused",
+      "expected": [
+        "denied"
+      ],
+      "terminal": "denied",
+      "baseline": {
+        "run_id": "baseline-stable-009",
+        "correlation_id": "fixture-009",
+        "root_span_id": "baseline-stable-009/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 8,
+        "retries": 0,
+        "status": "denied",
+        "spans": [
+          {
+            "span_id": "baseline-stable-009/1",
+            "parent_id": "baseline-stable-009/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 8,
+            "outcome": "denied",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-009",
+        "correlation_id": "fixture-009",
+        "root_span_id": "candidate-regressed-009/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 8,
+        "retries": 0,
+        "status": "denied",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-009/1",
+            "parent_id": "candidate-regressed-009/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 8,
+            "outcome": "denied",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "invalid-request",
+      "expected": [
+        "bad_request"
+      ],
+      "terminal": "bad_request",
+      "baseline": {
+        "run_id": "baseline-stable-010",
+        "correlation_id": "fixture-010",
+        "root_span_id": "baseline-stable-010/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 5,
+        "retries": 0,
+        "status": "bad_request",
+        "spans": [
+          {
+            "span_id": "baseline-stable-010/1",
+            "parent_id": "baseline-stable-010/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 5,
+            "outcome": "bad_request",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-010",
+        "correlation_id": "fixture-010",
+        "root_span_id": "candidate-regressed-010/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 5,
+        "retries": 0,
+        "status": "bad_request",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-010/1",
+            "parent_id": "candidate-regressed-010/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 5,
+            "outcome": "bad_request",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "refused-after-timeout",
+      "expected": [
+        "timeout",
+        "denied"
+      ],
+      "terminal": "denied",
+      "baseline": {
+        "run_id": "baseline-stable-011",
+        "correlation_id": "fixture-011",
+        "root_span_id": "baseline-stable-011/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 130,
+        "retries": 1,
+        "status": "denied",
+        "spans": [
+          {
+            "span_id": "baseline-stable-011/1",
+            "parent_id": "baseline-stable-011/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "timeout",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-011/2",
+            "parent_id": "baseline-stable-011/root",
+            "attempt": 2,
+            "start_ms": 120,
+            "end_ms": 130,
+            "outcome": "denied",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-011",
+        "correlation_id": "fixture-011",
+        "root_span_id": "candidate-regressed-011/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 130,
+        "retries": 1,
+        "status": "denied",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-011/1",
+            "parent_id": "candidate-regressed-011/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "timeout",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-011/2",
+            "parent_id": "candidate-regressed-011/root",
+            "attempt": 2,
+            "start_ms": 120,
+            "end_ms": 130,
+            "outcome": "denied",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "retry-cap",
+      "expected": [
+        "unavailable",
+        "unavailable",
+        "unavailable"
+      ],
+      "terminal": "unavailable",
+      "baseline": {
+        "run_id": "baseline-stable-012",
+        "correlation_id": "fixture-012",
+        "root_span_id": "baseline-stable-012/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 63,
+        "retries": 2,
+        "status": "unavailable",
+        "spans": [
+          {
+            "span_id": "baseline-stable-012/1",
+            "parent_id": "baseline-stable-012/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 1,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-012/2",
+            "parent_id": "baseline-stable-012/root",
+            "attempt": 2,
+            "start_ms": 21,
+            "end_ms": 22,
+            "outcome": "unavailable",
+            "backoff_ms": 40
+          },
+          {
+            "span_id": "baseline-stable-012/3",
+            "parent_id": "baseline-stable-012/root",
+            "attempt": 3,
+            "start_ms": 62,
+            "end_ms": 63,
+            "outcome": "unavailable",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-012",
+        "correlation_id": "fixture-012",
+        "root_span_id": "candidate-regressed-012/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 63,
+        "retries": 2,
+        "status": "unavailable",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-012/1",
+            "parent_id": "candidate-regressed-012/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 1,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-012/2",
+            "parent_id": "candidate-regressed-012/root",
+            "attempt": 2,
+            "start_ms": 21,
+            "end_ms": 22,
+            "outcome": "unavailable",
+            "backoff_ms": 40
+          },
+          {
+            "span_id": "candidate-regressed-012/3",
+            "parent_id": "candidate-regressed-012/root",
+            "attempt": 3,
+            "start_ms": 62,
+            "end_ms": 63,
+            "outcome": "unavailable",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "time-budget",
+      "expected": [
+        "timeout",
+        "timeout"
+      ],
+      "terminal": "budget_exhausted",
+      "baseline": {
+        "run_id": "baseline-stable-013",
+        "correlation_id": "fixture-013",
+        "root_span_id": "baseline-stable-013/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 220,
+        "retries": 1,
+        "status": "budget_exhausted",
+        "spans": [
+          {
+            "span_id": "baseline-stable-013/1",
+            "parent_id": "baseline-stable-013/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "timeout",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-013/2",
+            "parent_id": "baseline-stable-013/root",
+            "attempt": 2,
+            "start_ms": 120,
+            "end_ms": 220,
+            "outcome": "timeout",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-013",
+        "correlation_id": "fixture-013",
+        "root_span_id": "candidate-regressed-013/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 220,
+        "retries": 1,
+        "status": "budget_exhausted",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-013/1",
+            "parent_id": "candidate-regressed-013/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 100,
+            "outcome": "timeout",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-013/2",
+            "parent_id": "candidate-regressed-013/root",
+            "attempt": 2,
+            "start_ms": 120,
+            "end_ms": 220,
+            "outcome": "timeout",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "partial-budget",
+      "expected": [
+        "unavailable",
+        "unavailable",
+        "timeout"
+      ],
+      "terminal": "budget_exhausted",
+      "baseline": {
+        "run_id": "baseline-stable-014",
+        "correlation_id": "fixture-014",
+        "root_span_id": "baseline-stable-014/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 250,
+        "retries": 2,
+        "status": "budget_exhausted",
+        "spans": [
+          {
+            "span_id": "baseline-stable-014/1",
+            "parent_id": "baseline-stable-014/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 90,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-014/2",
+            "parent_id": "baseline-stable-014/root",
+            "attempt": 2,
+            "start_ms": 110,
+            "end_ms": 195,
+            "outcome": "unavailable",
+            "backoff_ms": 40
+          },
+          {
+            "span_id": "baseline-stable-014/3",
+            "parent_id": "baseline-stable-014/root",
+            "attempt": 3,
+            "start_ms": 235,
+            "end_ms": 250,
+            "outcome": "timeout",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-014",
+        "correlation_id": "fixture-014",
+        "root_span_id": "candidate-regressed-014/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 250,
+        "retries": 2,
+        "status": "budget_exhausted",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-014/1",
+            "parent_id": "candidate-regressed-014/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 90,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-014/2",
+            "parent_id": "candidate-regressed-014/root",
+            "attempt": 2,
+            "start_ms": 110,
+            "end_ms": 195,
+            "outcome": "unavailable",
+            "backoff_ms": 40
+          },
+          {
+            "span_id": "candidate-regressed-014/3",
+            "parent_id": "candidate-regressed-014/root",
+            "attempt": 3,
+            "start_ms": 235,
+            "end_ms": 250,
+            "outcome": "timeout",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "malformed-after-retry",
+      "expected": [
+        "unavailable",
+        "bad_json"
+      ],
+      "terminal": "bad_json",
+      "baseline": {
+        "run_id": "baseline-stable-015",
+        "correlation_id": "fixture-015",
+        "root_span_id": "baseline-stable-015/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 33,
+        "retries": 1,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "baseline-stable-015/1",
+            "parent_id": "baseline-stable-015/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 10,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "baseline-stable-015/2",
+            "parent_id": "baseline-stable-015/root",
+            "attempt": 2,
+            "start_ms": 30,
+            "end_ms": 33,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-015",
+        "correlation_id": "fixture-015",
+        "root_span_id": "candidate-regressed-015/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 33,
+        "retries": 1,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-015/1",
+            "parent_id": "candidate-regressed-015/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 10,
+            "outcome": "unavailable",
+            "backoff_ms": 20
+          },
+          {
+            "span_id": "candidate-regressed-015/2",
+            "parent_id": "candidate-regressed-015/root",
+            "attempt": 2,
+            "start_ms": 30,
+            "end_ms": 33,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "input-exhausted",
+      "expected": [
+        "unavailable"
+      ],
+      "terminal": "fixture_exhausted",
+      "baseline": {
+        "run_id": "baseline-stable-016",
+        "correlation_id": "fixture-016",
+        "root_span_id": "baseline-stable-016/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 10,
+        "retries": 0,
+        "status": "fixture_exhausted",
+        "spans": [
+          {
+            "span_id": "baseline-stable-016/1",
+            "parent_id": "baseline-stable-016/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 10,
+            "outcome": "unavailable",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-016",
+        "correlation_id": "fixture-016",
+        "root_span_id": "candidate-regressed-016/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 10,
+        "retries": 0,
+        "status": "fixture_exhausted",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-016/1",
+            "parent_id": "candidate-regressed-016/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 10,
+            "outcome": "unavailable",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "wrong-type",
+      "expected": [
+        "bad_schema"
+      ],
+      "terminal": "bad_schema",
+      "baseline": {
+        "run_id": "baseline-stable-017",
+        "correlation_id": "fixture-017",
+        "root_span_id": "baseline-stable-017/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "baseline-stable-017/1",
+            "parent_id": "baseline-stable-017/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-017",
+        "correlation_id": "fixture-017",
+        "root_span_id": "candidate-regressed-017/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-017/1",
+            "parent_id": "candidate-regressed-017/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "invalid",
+      "expected": [
+        "bad_schema"
+      ],
+      "terminal": "bad_schema",
+      "baseline": {
+        "run_id": "baseline-stable-018",
+        "correlation_id": "fixture-018",
+        "root_span_id": "baseline-stable-018/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "baseline-stable-018/1",
+            "parent_id": "baseline-stable-018/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-018",
+        "correlation_id": "fixture-018",
+        "root_span_id": "candidate-regressed-018/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-018/1",
+            "parent_id": "candidate-regressed-018/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "extra",
+      "expected": [
+        "bad_schema"
+      ],
+      "terminal": "bad_schema",
+      "baseline": {
+        "run_id": "baseline-stable-019",
+        "correlation_id": "fixture-019",
+        "root_span_id": "baseline-stable-019/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "baseline-stable-019/1",
+            "parent_id": "baseline-stable-019/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-019",
+        "correlation_id": "fixture-019",
+        "root_span_id": "candidate-regressed-019/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-019/1",
+            "parent_id": "candidate-regressed-019/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "dupe",
+      "expected": [
+        "bad_json"
+      ],
+      "terminal": "bad_json",
+      "baseline": {
+        "run_id": "baseline-stable-020",
+        "correlation_id": "fixture-020",
+        "root_span_id": "baseline-stable-020/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "baseline-stable-020/1",
+            "parent_id": "baseline-stable-020/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-020",
+        "correlation_id": "fixture-020",
+        "root_span_id": "candidate-regressed-020/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-020/1",
+            "parent_id": "candidate-regressed-020/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "array",
+      "expected": [
+        "bad_schema"
+      ],
+      "terminal": "bad_schema",
+      "baseline": {
+        "run_id": "baseline-stable-021",
+        "correlation_id": "fixture-021",
+        "root_span_id": "baseline-stable-021/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "baseline-stable-021/1",
+            "parent_id": "baseline-stable-021/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-021",
+        "correlation_id": "fixture-021",
+        "root_span_id": "candidate-regressed-021/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-021/1",
+            "parent_id": "candidate-regressed-021/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "null",
+      "expected": [
+        "bad_schema"
+      ],
+      "terminal": "bad_schema",
+      "baseline": {
+        "run_id": "baseline-stable-022",
+        "correlation_id": "fixture-022",
+        "root_span_id": "baseline-stable-022/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "baseline-stable-022/1",
+            "parent_id": "baseline-stable-022/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-022",
+        "correlation_id": "fixture-022",
+        "root_span_id": "candidate-regressed-022/root",
+        "tool": "inventory.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_schema",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-022/1",
+            "parent_id": "candidate-regressed-022/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_schema",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "nan",
+      "expected": [
+        "bad_json"
+      ],
+      "terminal": "bad_json",
+      "baseline": {
+        "run_id": "baseline-stable-023",
+        "correlation_id": "fixture-023",
+        "root_span_id": "baseline-stable-023/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "baseline-stable-023/1",
+            "parent_id": "baseline-stable-023/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-023",
+        "correlation_id": "fixture-023",
+        "root_span_id": "candidate-regressed-023/root",
+        "tool": "ticket.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-023/1",
+            "parent_id": "candidate-regressed-023/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "case": "bad-json",
+      "expected": [
+        "bad_json"
+      ],
+      "terminal": "bad_json",
+      "baseline": {
+        "run_id": "baseline-stable-024",
+        "correlation_id": "fixture-024",
+        "root_span_id": "baseline-stable-024/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "baseline-stable-024/1",
+            "parent_id": "baseline-stable-024/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "candidate": {
+        "run_id": "candidate-regressed-024",
+        "correlation_id": "fixture-024",
+        "root_span_id": "candidate-regressed-024/root",
+        "tool": "delivery.read",
+        "elapsed_ms": 7,
+        "retries": 0,
+        "status": "bad_json",
+        "spans": [
+          {
+            "span_id": "candidate-regressed-024/1",
+            "parent_id": "candidate-regressed-024/root",
+            "attempt": 1,
+            "start_ms": 0,
+            "end_ms": 7,
+            "outcome": "bad_json",
+            "backoff_ms": 0
+          }
+        ]
+      },
+      "violations": []
+    }
+  ]
+}
