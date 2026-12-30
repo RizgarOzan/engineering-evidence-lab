@@ -6,7 +6,10 @@ Original AI-assisted learning prototypes with reproducible synthetic engineering
 | [DataForge](dataforge-astra/README.md) | `cd dataforge-astra && python3 -B -m unittest -v` | 15 tests, 100,000 synthetic deliveries, no replay differences |
 | [SignalLens](signallens-astra/README.md) | `cd signallens-astra && python3 -B -m unittest -v` | 14 tests, 24 synthetic cases and 3 intentional regressions |
 | [QueueFoundry](queuefoundry-astra/README.md) | `cd queuefoundry-astra && python3 -B -m unittest -v` | 8 tests, real process-crash recovery of a simulated receipt |
+| [DocLab](doclab-astra/README.md) | `cd doclab-astra && python3 -B -m unittest -v` | 11 tests; 128 true OCR invocations and synthetic review; public demo includes four samples and all aggregate statistics |
+| [FrameCheck](framecheck-astra/README.md) | `cd framecheck-astra && make check` | 7 standalone and 8 engine-linked checks, actual C++20 build |
+| [EdgeBench](edgebench-astra/README.md) | `cd edgebench-astra && python3 -B -m unittest -v` | 14 tests, 10 CPU-only calibration rows; no local inference |
 
-All 37 tests were independently rerun by the coordinating assistant on 30 December 2026. The HTML files show actual local run reports; they do not provide a live backend. SQLite/Python only; PostgreSQL, Go and OpenTelemetry were not validated.
+All 69 standalone tests were independently rerun by the coordinating assistant on 30 December 2026. The HTML files show actual local run reports; they do not provide a live backend. Python/SQLite, Tesseract and C++20, with CPU-only calibration. PostgreSQL, Go, OpenTelemetry, inference and production systems were not validated.
 
-Open `index.html` for the evidence browser. Each project has an implementation, tests, recorded runs and technical walkthrough. No private data, production claims or paid services.
+Open the [live evidence browser](https://rizgarozan.github.io/engineering-evidence-lab/), or open `index.html` locally. Each project has an implementation, tests, recorded runs and technical walkthrough. No private data, production claims or paid services.
