@@ -31,6 +31,17 @@ The demo creates temporary databases and deletes them on exit. A child deliberat
 
 There were three grants, two calls to the provider simulator and one durable simulated receipt. This demonstrates at-least-once processing with provider-side deduplication under the stated assumptions. A real provider could ignore keys or expire them, allowing duplicate sends. A final crash may leave a dead job with a receipt. Reconcile it before considering any further action.
 
+## Process crash under a real SQLite write lock
+
+Run `python3 -B process_recovery.py` for a separate three-worker experiment. Read the [captured JSON](evidence/process-recovery.json) alongside [the test assertions](test_process_recovery.py). Worker PIDs vary. The original two-database demonstration above remains unchanged.
+
+1. **Worker A** claims generation 1 and commits a receipt in the receiver database. A test-only audit hook pauses the actual queue acknowledgement transaction after it writes success, before commit.
+2. **Worker B** attempts `BEGIN IMMEDIATE` with zero lock wait. It observes `SQLITE_BUSY` on the queue database and independently reads the committed receipt in the receiver database. Only then does the coordinator kill A. On Linux the captured exit code is −9 (SIGKILL).
+3. **Worker B** reopens the queue and sees running with no committed success. At logical second 9 there is no grant. At second 10 it claims generation 2, then stalls.
+4. **Worker C** claims generation 3 at second 20. Replaying the original source ID creates no additional receipt. While C's grant is live, B submits a late permanent failure with its own generation 2 token. The write is rejected. C commits success at second 22.
+
+The 11-test suite includes three groups of checks over this single process experiment. Five further runs yielded the same JSON after removing PIDs. Pipe handshakes and process joins have ten-second timeouts. Lease time is injected rather than tied to scheduling or sleeps. OS process death and SQLite contention are real. The receiver is a local simulator. The test does not cover power loss, host failure or cross-machine delivery.
+
 ## API and invariants
 
 - `Failure(source, channel, payload_ref, status="failed")` is an immutable, validated fixture. References must identify immutable content. The model trusts the caller's failure status. It stores opaque identifiers, no destination or message body.

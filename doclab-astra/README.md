@@ -57,3 +57,7 @@ Median / nearest-rank p95 latency was 181.351 / 285.289 ms raw and 176.930 / 217
 The figures only cover two related English layouts, four controlled conditions and synthetic amounts. Arbitrary orientation, multi-page PDFs, hostile uploads, other currencies, locale parsing, background queues, production access control and calibrated confidence are outside scope. The single-image CLI accepts trusted local raster files up to six megapixels. Reports include OCR text and images. Keep real customer content out of this demo. Before wider use, test more vendors split by vendor and source, mixed rotation directions and several confidence thresholds on a dedicated validation set. Compare multiple OCR engines only with untouched independent test data.
 
 All fixture content comes from fixtures.py, with no external customer dataset. Tesseract and its installed English tessdata_fast weights use Apache-2.0. The environment's DejaVu font package uses the Bitstream Vera license with public-domain DejaVu changes. No weights, font binaries or third-party scans are bundled. Rendered pixels and OCR output may vary across font and engine versions.
+
+## Additional paired evaluation
+
+See [paired bootstrap report](paired_evidence/comparison.md) and [numeric evidence](paired_evidence/comparison.json). 11 additional tests cover pairing and reproducibility (22 total). The result is +33.33 percentage points [29.58, 37.08] in this fixed synthetic mix, or +11.11 [6.11, 16.11] without the fixed sideways condition. No generalization to real receipts.

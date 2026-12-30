@@ -1,0 +1,16 @@
+test_identical_methods_have_zero_difference (test_paired_eval.Bootstrap.test_identical_methods_have_zero_difference) ... ok
+test_negative_effect_and_denominator (test_paired_eval.Bootstrap.test_negative_effect_and_denominator) ... ok
+test_opposing_conditions_cancel_only_when_sampled_together (test_paired_eval.Bootstrap.test_opposing_conditions_cancel_only_when_sampled_together) ... ok
+test_reproduce_checked_in_results (test_paired_eval.Bootstrap.test_reproduce_checked_in_results) ... ok
+test_seed_and_row_order_invariance (test_paired_eval.Bootstrap.test_seed_and_row_order_invariance) ... ok
+test_mismatched_truth_and_case (test_paired_eval.Pairing.test_mismatched_truth_and_case) ... ok
+test_missing_and_duplicate_variant (test_paired_eval.Pairing.test_missing_and_duplicate_variant) ... ok
+test_missing_method_is_not_a_miss (test_paired_eval.Pairing.test_missing_method_is_not_a_miss) ... ok
+test_missing_ocr_field_is_a_miss (test_paired_eval.Pairing.test_missing_ocr_field_is_a_miss) ... ok
+test_saved_counts_must_agree (test_paired_eval.Pairing.test_saved_counts_must_agree) ... ok
+test_split_or_receipt_leakage (test_paired_eval.Pairing.test_split_or_receipt_leakage) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.157s
+
+OK

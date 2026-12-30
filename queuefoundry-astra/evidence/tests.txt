@@ -1,3 +1,6 @@
+test_live_stale_worker_fenced_after_takeover (test_process_recovery.ProcessRecoveryTest.test_live_stale_worker_fenced_after_takeover) ... ok
+test_observed_lock_and_rolled_back_ack (test_process_recovery.ProcessRecoveryTest.test_observed_lock_and_rolled_back_ack) ... ok
+test_one_receiver_effect_one_committed_success (test_process_recovery.ProcessRecoveryTest.test_one_receiver_effect_one_committed_success) ... ok
 test_audit_failure_rolls_back_grant (test_queuefoundry.RedriveTest.test_audit_failure_rolls_back_grant) ... ok
 test_child_crash_after_provider_commit (test_queuefoundry.RedriveTest.test_child_crash_after_provider_commit) ... ok
 test_invalid_inputs_and_changed_payload (test_queuefoundry.RedriveTest.test_invalid_inputs_and_changed_payload) ... ok
@@ -8,6 +11,6 @@ test_permanent_failure_stops_retries (test_queuefoundry.RedriveTest.test_permane
 test_retry_delays_and_budget (test_queuefoundry.RedriveTest.test_retry_delays_and_budget) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.168s
+Ran 11 tests in 0.423s
 
 OK

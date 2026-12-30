@@ -1,0 +1,96 @@
+{
+  "pending": {
+    "pid": 8,
+    "generation": 1,
+    "uncommitted_state": "succeeded",
+    "new_receipt": true
+  },
+  "contention": {
+    "pid": 9,
+    "busy": "SQLITE_BUSY",
+    "receipts_before_crash": 1
+  },
+  "origin_exit": -9,
+  "recovery": {
+    "pid": 9,
+    "after_crash": {
+      "source": "notify-process",
+      "channel": "push",
+      "payload_ref": "immutable-v1",
+      "state": "running",
+      "generation": 1,
+      "due": 10,
+      "events": [
+        {
+          "at": 0,
+          "event": "approved",
+          "generation": 0
+        },
+        {
+          "at": 0,
+          "event": "claimed",
+          "generation": 1
+        }
+      ]
+    },
+    "early_claim": false,
+    "generation": 2
+  },
+  "takeover": {
+    "pid": 10,
+    "generation": 3,
+    "new_receipt": false
+  },
+  "stale_write": {
+    "pid": 9,
+    "rejected": true
+  },
+  "delayed_exit": 0,
+  "successor_exit": 0,
+  "final": {
+    "source": "notify-process",
+    "channel": "push",
+    "payload_ref": "immutable-v1",
+    "state": "succeeded",
+    "generation": 3,
+    "due": 22,
+    "events": [
+      {
+        "at": 0,
+        "event": "approved",
+        "generation": 0
+      },
+      {
+        "at": 0,
+        "event": "claimed",
+        "generation": 1
+      },
+      {
+        "at": 10,
+        "event": "lease_expired",
+        "generation": 1
+      },
+      {
+        "at": 10,
+        "event": "claimed",
+        "generation": 2
+      },
+      {
+        "at": 20,
+        "event": "lease_expired",
+        "generation": 2
+      },
+      {
+        "at": 20,
+        "event": "claimed",
+        "generation": 3
+      },
+      {
+        "at": 22,
+        "event": "success",
+        "generation": 3
+      }
+    ]
+  },
+  "receipts": 1
+}
