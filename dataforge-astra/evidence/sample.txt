@@ -1,0 +1,45 @@
+{"accepted": 3, "conflict": 1, "duplicate": 1, "invalid": 1, "invalid_json": 1, "offset_conflict": 1, "replay": 1}
+{"replay": 9}
+{
+  "consistent": true,
+  "canonical_row_diff": 0,
+  "checkpoint_errors": 0,
+  "streams": [
+    {
+      "source": "a",
+      "deliveries": 5,
+      "high_water": 5,
+      "gaps": 0,
+      "expected_cursor": 5,
+      "accepted": 2,
+      "duplicates": 1,
+      "invalid": 1,
+      "conflicts": 1,
+      "checkpoint": 5,
+      "records": 1
+    },
+    {
+      "source": "b",
+      "deliveries": 1,
+      "high_water": 1,
+      "gaps": 0,
+      "expected_cursor": 1,
+      "accepted": 1,
+      "duplicates": 0,
+      "invalid": 0,
+      "conflicts": 0,
+      "checkpoint": 1,
+      "records": 1
+    }
+  ],
+  "unique_inputs": 8,
+  "canonical_records": 2,
+  "quarantined": 4,
+  "reasons": {
+    "invalid_json": 1,
+    "invalid_payload": 1,
+    "offset_conflict": 1,
+    "version_conflict": 1
+  },
+  "valid_percent": 50.0
+}
