@@ -1,0 +1,52 @@
+{
+  "duplicate_approved": false,
+  "worker_exit": 42,
+  "stale_fenced": true,
+  "replay_created_new_effect": false,
+  "simulated_receipts": 1,
+  "job": {
+    "source": "notify-007",
+    "channel": "email",
+    "payload_ref": "template-v3-007",
+    "state": "succeeded",
+    "generation": 3,
+    "due": 16,
+    "events": [
+      {
+        "at": 0,
+        "event": "approved",
+        "generation": 0
+      },
+      {
+        "at": 1,
+        "event": "claimed",
+        "generation": 1
+      },
+      {
+        "at": 2,
+        "event": "transient",
+        "generation": 1
+      },
+      {
+        "at": 4,
+        "event": "claimed",
+        "generation": 2
+      },
+      {
+        "at": 14,
+        "event": "lease_expired",
+        "generation": 2
+      },
+      {
+        "at": 14,
+        "event": "claimed",
+        "generation": 3
+      },
+      {
+        "at": 16,
+        "event": "success",
+        "generation": 3
+      }
+    ]
+  }
+}
