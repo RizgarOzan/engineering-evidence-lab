@@ -24,7 +24,7 @@ for event in job["events"]:
     items.append(f"""<details open><summary><time>+{int(event["at"]):02d}s</time>
       <strong>{escape(title)}</strong><small>G{int(gen)}</small></summary>
       <p>{escape(note)}</p></details>""")
-page = """<!DOCTYPE html><html lang="en"><meta charset="utf-8">
+page = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QueueFoundry | Crash replay</title>
 <style>
@@ -40,7 +40,7 @@ time{color:#116654}details:nth-child(4) small{background:#f6d8b2}a{color:#116654
 
 body{background:#161b22;color:#f0efe8}main{max-width:880px}
 header{border-top:4px solid #f2b96a;padding-top:16px;color:#f2b96a}
-h1{font-weight:750;letter-spacing:-.05em}section{border-top:1px solid #4b515b;position:relative}
+h1{font-weight:750;letter-spacing:-.05em}section{border-top:1px solid #4b515b;position:relative;padding-top:9px}
 details{border-bottom:1px solid #4b515b}
 summary{grid-template-columns:62px 1fr auto 18px;position:relative;gap:14px}
 time{color:#f2b96a;border-left:2px solid #f2b96a;padding-left:9px}
@@ -51,11 +51,11 @@ footer{color:#b7c1cc}a{color:#f2b96a}
 @media(max-width:500px){summary{grid-template-columns:50px 1fr auto 12px;gap:7px}details p{margin-left:57px}main{padding-top:24px}}
 
 .lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-</style><main><header><span>QUEUEFOUNDRY / CRASH REPLAY</span><span>OFFLINE REPLAY · SIMULATED DELIVERY</span></header>
+</style></head><body><main><header><span>QUEUEFOUNDRY / CRASH REPLAY</span><span>OFFLINE REPLAY · SIMULATED DELIVERY</span></header>
 """
 page += f"""<h1>{job['generation']} attempts.<br>{data['simulated_receipts']} provider receipt.</h1>
 What happens if a worker dies between a successful delivery and its acknowledgement?
 <section>{''.join(items)}</section>
 <footer>Logical seconds · G = lease generation · <a href="evidence/demo.json">View raw trace</a></footer><a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
-</main></html>"""
+</main></body></html>"""
 (ROOT / "index.html").write_text(page, encoding="utf-8")

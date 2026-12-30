@@ -45,3 +45,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -B tools/check_artifacts.py
+  rendered-ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/ui-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run audit
+      - run: npm run detect

@@ -19,7 +19,7 @@ th,td{text-align:right;padding:8px;border-bottom:1px solid #e4e8ef}th:first-chil
 @media(max-width:720px){.grid{grid-template-columns:1fr;gap:0}main{margin:1rem auto}section,.panel{padding:12px}}
 
 body{background:#e9edf1;color:#172739}
-main>small{display:block;color:#244f89;font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;border-top:5px solid #244f89;padding:12px 0 6px}
+main>h1{border-top:5px solid #244f89;padding-top:12px}main>small{display:block;color:#244f89;font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;border-top:5px solid #244f89;padding:12px 0 6px}
 section,.panel{border-radius:4px;border-color:#c4ccd8}
 .grid>.panel:first-child{background:#dde3eb}img{background:#bcc6d2;border-radius:2px;padding:18px}
 pre{font:13px/1.45 ui-monospace,monospace;background:#f4f6f9;padding:10px;border-left:3px solid #506e98}
@@ -27,17 +27,17 @@ input,select,button{border-radius:3px}button{background:#244f89}button:focus-vis
 thead{background:#e7edf5}#flag{border-radius:2px}
 
 .lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[tabindex="0"]:focus-visible{outline:3px solid #244f89;outline-offset:3px}
 </style></head><body><main>
-<small>DOCLAB &nbsp; / &nbsp; SYNTHETIC RECEIPTS &nbsp; / &nbsp; HELD-OUT RESULTS</small>
-<h1>Receipt review</h1>
+<h1>DocLab / Receipt review</h1><p>Synthetic receipts · held-out results</p>
 <section><h2>Where preprocessing helps</h2>
 <p>12 unseen originals, four variants each. Each scan has five fields. Both pipelines use the same English Tesseract model.</p>
-<div class="scroll"><table><thead><tr><th>Condition</th><th>Raw fields</th><th>Prepared fields</th><th>All fields correct¹</th><th>Review¹</th></tr></thead><tbody id="stats"></tbody></table></div>
+<div class="scroll" role="region" aria-label="OCR accuracy by scan condition" tabindex="0"><table><thead><tr><th>Condition</th><th>Raw fields</th><th>Prepared fields</th><th>All fields correct¹</th><th>Review¹</th></tr></thead><tbody id="stats"></tbody></table></div>
 <small>¹ Prepared pipeline, in scans. Sideways assumes 90° counterclockwise capture. Synthetic damage is not representative of real scan frequency.</small></section>
 <div class="grid">
 <div class="panel"><h2>Scan and OCR transcript</h2>
 <label for="cases">Select a scan · flagged first</label><select id="cases"></select>
-<img id="scan" alt="Selected synthetic receipt"><pre id="lines"></pre>
+<img id="scan" src="data:image/png;base64,/*INITIAL_SCAN*/" alt="Selected synthetic receipt"><pre id="lines"></pre>
 <small>Changing the scan discards unexported edits. Nothing is uploaded.</small></div>
 <div class="panel"><h2>Check prepared fields</h2><small>Recorded OCR decision (unchanged by edits)</small><p><span id="flag"></span></p>
 <form id="review"><div id="fields"></div>

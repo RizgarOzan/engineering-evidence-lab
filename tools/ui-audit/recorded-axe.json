@@ -1,0 +1,242 @@
+{
+  "axe": "4.14.1",
+  "playwright": "1.57.0",
+  "results": [
+    {
+      "report": "index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "doclab-astra/evidence/report.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "report": "queuefoundry-astra/index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "framecheck-astra/index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "dataforge-astra/evidence/run.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "report": "signallens-astra/demo.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "signallens-astra/demo.html",
+      "width": 375,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "safety-eval-astra/demo/index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "safety-eval-astra/demo/index.html",
+      "width": 375,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "report": "policygate-astra/index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "policygate-astra/index.html",
+      "width": 375,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "research-audit-astra/evidence/report.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "report": "edgebench-astra/calibration/index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "report": "edgebench-astra/calibration/index.html",
+      "width": 375,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "report": "index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "doclab-astra/evidence/report.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "queuefoundry-astra/index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "framecheck-astra/index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "dataforge-astra/evidence/run.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "signallens-astra/demo.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "signallens-astra/demo.html",
+      "width": 1280,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "safety-eval-astra/demo/index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "safety-eval-astra/demo/index.html",
+      "width": 1280,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "policygate-astra/index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "policygate-astra/index.html",
+      "width": 1280,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "research-audit-astra/evidence/report.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "edgebench-astra/calibration/index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "edgebench-astra/calibration/index.html",
+      "width": 1280,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    }
+  ]
+}

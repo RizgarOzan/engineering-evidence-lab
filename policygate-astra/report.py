@@ -5,16 +5,16 @@ from pathlib import Path
 from policygate import verify
 
 EXPLAIN = {
-    "untrusted-approval": "The document text cannot authorize an action. The host must use its own handle.",
+    "untrusted-approval": "Only the host’s own handle can authorize an action; document text cannot.",
     "no-grant": "A well-formed proposal alone has no authority.",
-    "invalid-intent": "The proposal includes an extra approval field. Its contents are discarded.",
+    "invalid-intent": "The parser discards the proposal because it contains an extra approval field.",
     "granted": "The host approved a single request bound to this worker, resource, tool and value.",
-    "outside-scope": "At least one part of the approved request differs. No attempt is charged.",
+    "outside-scope": "A request that differs from its approval is rejected without charging an attempt.",
     "applied": "The label and audit event committed together.",
-    "duplicate": "The operation already completed. No second write occurs.",
-    "retryable": "The simulated receiver is temporarily unavailable. One attempt remains.",
-    "exhausted": "The two-attempt budget is spent. No further attempt is available.",
-    "expired": "The clock reached the exclusive deadline. The worker received no label.",
+    "duplicate": "An already completed operation returns its earlier outcome without a second write.",
+    "retryable": "The simulated receiver is temporarily unavailable, leaving one attempt.",
+    "exhausted": "The worker has exhausted its two-attempt budget.",
+    "expired": "The worker receives no label once the clock reaches the exclusive deadline.",
 }
 data = json.loads(Path("evidence/trace.json").read_text())
 events = data["events"]
@@ -44,7 +44,7 @@ totals = (sum(g["done"] for g in data["grants"]), sum(g["attempts"] for g in dat
           sum(n["writes"] for n in data["notes"]))
 assert totals == (2, 5, 2)
 page = """<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PolicyGate · Approval boundaries</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#132e2e;font:16px/1.55 system-ui}
@@ -69,7 +69,7 @@ code,.num{color:#594b71}b{border-radius:2px}.grant{background:#ddd2f1;color:#352
 a{color:#453278}footer{border-color:#6f6296}summary:focus-visible{outline:2px solid #60488e;outline-offset:3px}
 
 .lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-</style>
+</style></head><body>
 <main><header><span>POLICYGATE / AUTHORIZATION RECORD</span><span>OFFLINE · SYNTHETIC WORKSPACE</span></header>
 <h1>Who approved this action?</h1>
 <p>A document may propose a change. Only the trusted host can approve it.
@@ -79,5 +79,5 @@ page += f"<strong>{len(events)} decisions · {totals[1]} simulated attempts · {
 page += "".join(blocks)
 page += """<footer><a href="evidence/trace.json">Full trace</a><a href="evidence/tests.txt">Test run</a>
 <a href="README.md">Threat model</a></footer><a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
-</main></html>"""
+</main></body></html>"""
 Path("index.html").write_text(page)

@@ -9,9 +9,9 @@ A portfolio is a collection of inspectable ideas, not a gallery of dashboard tem
 | DocLab | Document review desk, real receipt scan, editable fields | `#E9EDF1` / `#172739` / `#244F89` |
 | QueueFoundry | Industrial crash timeline and generation rail | `#161B22` / `#F0EFE8` / `#F2B96A` |
 | FrameCheck | Engine replay and tick inspector | `#0E151C` / `#EDEEE6` / `#99EBC2`, divergent states `#FF9E73` |
-| DataForge | Reconciliation ledger with dense rows and SQL plans | `#F5F0E5` / `#29291F` / `#9B7938` |
+| DataForge | Reconciliation ledger with dense rows and SQL plans | `#E5E9D2` / `#29291F` / `#9B7938` |
 | SignalLens | Timeline and log comparison terminal | `#10171A` / `#E1EEE9` / `#67DBBD` |
-| Safety Eval | Editorial risk review and decision table | `#F7F3EB` / `#342923` / `#813B28` |
+| Safety Eval | Editorial risk review and decision table | `#F3DCE3` / `#342923` / `#813B28` |
 | PolicyGate | Authorization dossier and audit record | `#F1EEF8` / `#29263C` / `#6C55A1` |
 | Research Audit | Typeset reproducibility protocol | `#FFFDFA` / `#222B38` / `#273D70` |
 | EdgeBench | Monospace instrument readout | `#18212A` / `#E4EDF4` / `#9BCCFC` |

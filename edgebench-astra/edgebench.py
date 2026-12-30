@@ -254,7 +254,7 @@ def render(report):
         bars = "".join(f'<li><span>{s["run"]:02d}</span><meter min="0" max="{peak}" '
                        f'value="{s["elapsed_ms"]}"></meter><b>{s["elapsed_ms"]:.3f} ms</b></li>'
                        for s in report["samples"])
-        content = f"""<section><h2>Measured samples</h2><div><table><thead>
+        content = f"""<section><h2>Measured samples</h2><div role="region" aria-label="CPU calibration statistics" tabindex="0"><table><thead>
         <tr><th>Metric</th><th>p50</th><th>p95</th><th>Mean</th><th>SD</th></tr></thead>
         <tbody>{summary}</tbody></table></div></section>
         <section><h2>Elapsed time per run</h2><ol>{bars}</ol>
@@ -262,7 +262,7 @@ def render(report):
     else:
         content = "<section><h2>Run failed</h2>No aggregate metrics. See the error code below.</section>"
     meta = escape(json.dumps({k: v for k, v in report.items() if k not in ("summary", "samples")}, indent=2))
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>EdgeBench / {title}</title>
@@ -289,11 +289,11 @@ li{{margin:7px 0}}b{{font-size:14px}}summary:focus-visible{{outline:2px solid #9
 @media(max-width:480px){{li{{grid-template-columns:1.6em 1fr 6.5em;gap:5px}}body{{padding:4vw}}}}
 
 .lab-home{{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}}.lab-home:hover{{text-decoration:underline}}.lab-home:focus-visible{{outline:2px solid currentColor;outline-offset:4px}}
-</style><main><header>EDGEBENCH / {report["status"].upper()}</header>
-<h1>{title}</h1><p>{explanation}</p>{content}
-<details><summary>Workload and environment</summary><pre>{meta}</pre></details>
+[tabindex="0"]:focus-visible{{outline:3px solid #9bccfc;outline-offset:3px}}
+</style></head><body><main><h1>EdgeBench / {title}</h1><p><strong>Run status: {report["status"]}</strong></p><p>{explanation}</p>{content}
+<details><summary>Workload and environment</summary><pre tabindex="0" role="region" aria-label="Workload metadata">{meta}</pre></details>
 <a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
-</main></html>"""
+</main></body></html>"""
 
 
 def write(report, directory):

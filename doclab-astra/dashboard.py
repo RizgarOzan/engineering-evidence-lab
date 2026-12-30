@@ -58,7 +58,7 @@ def build(source, *, sample=False, output=None):
             "regenerate all 48 with the documented command.")
         template = template.replace("Select a scan · flagged first", "Select one of 4 example scans · flagged first")
     dest = output or source.with_suffix(".html")
-    dest.write_text(template.replace("/*RECORDS*/", payload), encoding="utf-8")
+    dest.write_text(template.replace("/*RECORDS*/", payload).replace("/*INITIAL_SCAN*/", rows[0]["image"]), encoding="utf-8")
     return dest
 
 

@@ -41,7 +41,7 @@ Clone this repository. Run the commands from each project directory; dependencie
 | PolicyGate | `python3 -B -m unittest -v` | 15 |
 | Research Audit | `python3 -B -m unittest -v` | 15 |
 
-**134 standalone tests** in the listed suites. The FrameCheck engine-linked suite additionally recorded eight tests in an earlier pinned-engine run. The root CI runs the standalone suites, saved calibration verification, DocLab's compact report JavaScript smoke test and FrameCheck's viewer smoke test. For exact scope and known limitations, see [QUALITY.md](QUALITY.md). For portfolio design principles, see [DESIGN.md](DESIGN.md). Local report files are self-contained and open directly in a browser; no cloud backend is required.
+**134 standalone tests** in the listed suites. The FrameCheck engine-linked suite additionally recorded eight tests in an earlier pinned-engine run. The root CI runs the standalone suites, saved calibration verification, DocLab's compact report JavaScript smoke test and FrameCheck's viewer smoke test. A separate [rendered UI audit](tools/ui-audit/README.md) uses pinned Playwright, axe-core and Impeccable tools at mobile and desktop widths. For exact scope and known limitations, see [QUALITY.md](QUALITY.md). For portfolio design principles, see [DESIGN.md](DESIGN.md). Local report files are self-contained and open directly in a browser; no cloud backend is required.
 
 ## Scope and attribution
 

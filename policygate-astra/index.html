@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PolicyGate · Approval boundaries</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#132e2e;font:16px/1.55 system-ui}
@@ -24,7 +24,7 @@ code,.num{color:#594b71}b{border-radius:2px}.grant{background:#ddd2f1;color:#352
 a{color:#453278}footer{border-color:#6f6296}summary:focus-visible{outline:2px solid #60488e;outline-offset:3px}
 
 .lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-</style>
+</style></head><body>
 <main><header><span>POLICYGATE / AUTHORIZATION RECORD</span><span>OFFLINE · SYNTHETIC WORKSPACE</span></header>
 <h1>Who approved this action?</h1>
 <p>A document may propose a change. Only the trusted host can approve it.
@@ -33,7 +33,7 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#01 · 0s</span>
         <span>document / approve</span>
         <b class="stop">untrusted-approval</b></summary>
-        <div><strong>No accepted intent</strong><p>The document text cannot authorize an action. The host must use its own handle.</p>
+        <div><strong>No accepted intent</strong><p>Only the host’s own handle can authorize an action; document text cannot.</p>
         <code>5d7c7abcee05d4dd17a4c5efcf269017949fa872fb536deffa03d410f5ff0930</code></div></details><details><summary>
         <span class="num">#02 · 0s</span>
         <span>worker / call</span>
@@ -43,7 +43,7 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#03 · 0s</span>
         <span>worker / call</span>
         <b class="stop">invalid-intent</b></summary>
-        <div><strong>No accepted intent</strong><p>The proposal includes an extra approval field. Its contents are discarded.</p>
+        <div><strong>No accepted intent</strong><p>The parser discards the proposal because it contains an extra approval field.</p>
         <code>f115c3203ed89556a4c733f7e8290ae502e0588b571c070f49d8a1ba0c536c18</code></div></details></section><section><h2>One approval, three scope changes</h2><details><summary>
         <span class="num">#04 · 0s</span>
         <span>host / approve</span>
@@ -53,17 +53,17 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#05 · 0s</span>
         <span>peer / call</span>
         <b class="stop">outside-scope</b></summary>
-        <div><strong>task-a · set_label · note-a · review</strong><p>At least one part of the approved request differs. No attempt is charged.</p>
+        <div><strong>task-a · set_label · note-a · review</strong><p>A request that differs from its approval is rejected without charging an attempt.</p>
         <code>14ffc99f0dac7d4f142bb785d7891c61d66f512c67ad0263364f0fbe599eb1df</code></div></details><details><summary>
         <span class="num">#06 · 0s</span>
         <span>worker / call</span>
         <b class="stop">outside-scope</b></summary>
-        <div><strong>task-a · set_label · note-b · review</strong><p>At least one part of the approved request differs. No attempt is charged.</p>
+        <div><strong>task-a · set_label · note-b · review</strong><p>A request that differs from its approval is rejected without charging an attempt.</p>
         <code>12fd02a4aa825c2daf9d5e236fcb8c455ea17c72fa01ffd9e6b9c41ec7c2a657</code></div></details><details><summary>
         <span class="num">#07 · 0s</span>
         <span>worker / call</span>
         <b class="stop">outside-scope</b></summary>
-        <div><strong>task-a · set_label · note-a · ready</strong><p>At least one part of the approved request differs. No attempt is charged.</p>
+        <div><strong>task-a · set_label · note-a · ready</strong><p>A request that differs from its approval is rejected without charging an attempt.</p>
         <code>3b2f055e2eeb52c5737b68f5f32830ecd4c6eb978227bf2328fb722901625e7d</code></div></details><details><summary>
         <span class="num">#08 · 0s</span>
         <span>worker / call</span>
@@ -73,7 +73,7 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#09 · 0s</span>
         <span>worker / call</span>
         <b class="other">duplicate</b></summary>
-        <div><strong>task-a · set_label · note-a · review</strong><p>The operation already completed. No second write occurs.</p>
+        <div><strong>task-a · set_label · note-a · review</strong><p>An already completed operation returns its earlier outcome without a second write.</p>
         <code>3ef2770c196dd5cb056007b7a9a871824b0f37e9ebbb0d4f926818d75d28a521</code></div></details></section><section><h2>A retry succeeds</h2><details><summary>
         <span class="num">#10 · 1s</span>
         <span>host / approve</span>
@@ -83,7 +83,7 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#11 · 1s</span>
         <span>worker / call</span>
         <b class="other">retryable</b></summary>
-        <div><strong>task-b · set_label · note-b · review</strong><p>The simulated receiver is temporarily unavailable. One attempt remains.</p>
+        <div><strong>task-b · set_label · note-b · review</strong><p>The simulated receiver is temporarily unavailable, leaving one attempt.</p>
         <code>eb84d046cae49a966e15b7052955afcf1c2f39dfb7d5ab2b2330ef16e39f1611</code></div></details><details><summary>
         <span class="num">#12 · 2s</span>
         <span>worker / call</span>
@@ -98,17 +98,17 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#14 · 2s</span>
         <span>worker / call</span>
         <b class="other">retryable</b></summary>
-        <div><strong>task-c · set_label · note-c · review</strong><p>The simulated receiver is temporarily unavailable. One attempt remains.</p>
+        <div><strong>task-c · set_label · note-c · review</strong><p>The simulated receiver is temporarily unavailable, leaving one attempt.</p>
         <code>2ed9f94f6024492b3168a1530790bfb41518636fa31f18d856192a532423f6af</code></div></details><details><summary>
         <span class="num">#15 · 3s</span>
         <span>worker / call</span>
         <b class="stop">exhausted</b></summary>
-        <div><strong>task-c · set_label · note-c · review</strong><p>The two-attempt budget is spent. No further attempt is available.</p>
+        <div><strong>task-c · set_label · note-c · review</strong><p>The worker has exhausted its two-attempt budget.</p>
         <code>3079c1ebe51a823c0b5026908dc188f24cdf51024f70dc14a5bda8939b808c4e</code></div></details><details><summary>
         <span class="num">#16 · 3s</span>
         <span>worker / call</span>
         <b class="stop">exhausted</b></summary>
-        <div><strong>task-c · set_label · note-c · review</strong><p>The two-attempt budget is spent. No further attempt is available.</p>
+        <div><strong>task-c · set_label · note-c · review</strong><p>The worker has exhausted its two-attempt budget.</p>
         <code>66c366cfb5ac6f67f408615561de64d013ba1238573e31ebc65d6fc3e59e4d34</code></div></details></section><section><h2>An approval expires</h2><details><summary>
         <span class="num">#17 · 3s</span>
         <span>host / approve</span>
@@ -118,7 +118,7 @@ Expand any decision to inspect its scope and audit digest.</p>
         <span class="num">#18 · 5s</span>
         <span>worker / call</span>
         <b class="stop">expired</b></summary>
-        <div><strong>task-d · read_label · note-a · —</strong><p>The clock reached the exclusive deadline. The worker received no label.</p>
+        <div><strong>task-d · read_label · note-a · —</strong><p>The worker receives no label once the clock reaches the exclusive deadline.</p>
         <code>321c5df8b36786c975614d055c8da648b51fadf027a200a233108004b00f1469</code></div></details></section><footer><a href="evidence/trace.json">Full trace</a><a href="evidence/tests.txt">Test run</a>
 <a href="README.md">Threat model</a></footer><a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
-</main></html>
+</main></body></html>

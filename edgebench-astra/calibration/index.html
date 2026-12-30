@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>EdgeBench / CPU calibration</title>
@@ -25,13 +25,13 @@ li{margin:7px 0}b{font-size:14px}summary:focus-visible{outline:2px solid #9bccfc
 @media(max-width:480px){li{grid-template-columns:1.6em 1fr 6.5em;gap:5px}body{padding:4vw}}
 
 .lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-</style><main><header>EDGEBENCH / PASSED</header>
-<h1>CPU calibration</h1><p>No AI model ran. Each sample compresses and decompresses a fixed buffer, then checks every byte. These measurements cannot predict model speed.</p><section><h2>Measured samples</h2><div><table><thead>
+[tabindex="0"]:focus-visible{outline:3px solid #9bccfc;outline-offset:3px}
+</style></head><body><main><h1>EdgeBench / CPU calibration</h1><p><strong>Run status: passed</strong></p><p>No AI model ran. Each sample compresses and decompresses a fixed buffer, then checks every byte. These measurements cannot predict model speed.</p><section><h2>Measured samples</h2><div role="region" aria-label="CPU calibration statistics" tabindex="0"><table><thead>
         <tr><th>Metric</th><th>p50</th><th>p95</th><th>Mean</th><th>SD</th></tr></thead>
         <tbody><tr><th>elapsed_ms</th><td>29.632</td><td>32.184</td><td>30.057</td><td>1.189</td></tr><tr><th>input_mib_per_s</th><td>34.278</td><td>35.856</td><td>34.363</td><td>1.335</td></tr></tbody></table></div></section>
         <section><h2>Elapsed time per run</h2><ol><li><span>01</span><meter min="0" max="32.18358" value="28.761235"></meter><b>28.761 ms</b></li><li><span>02</span><meter min="0" max="32.18358" value="32.18358"></meter><b>32.184 ms</b></li><li><span>03</span><meter min="0" max="32.18358" value="30.332303"></meter><b>30.332 ms</b></li><li><span>04</span><meter min="0" max="32.18358" value="30.084754"></meter><b>30.085 ms</b></li><li><span>05</span><meter min="0" max="32.18358" value="28.838984"></meter><b>28.839 ms</b></li><li><span>06</span><meter min="0" max="32.18358" value="28.948174"></meter><b>28.948 ms</b></li><li><span>07</span><meter min="0" max="32.18358" value="29.631595"></meter><b>29.632 ms</b></li><li><span>08</span><meter min="0" max="32.18358" value="28.958431"></meter><b>28.958 ms</b></li><li><span>09</span><meter min="0" max="32.18358" value="31.599268"></meter><b>31.599 ms</b></li><li><span>10</span><meter min="0" max="32.18358" value="31.23268"></meter><b>31.233 ms</b></li></ol>
         <small>Bars start at zero and end at the slowest run. Warmups excluded.</small></section>
-<details><summary>Workload and environment</summary><pre>{
+<details><summary>Workload and environment</summary><pre tabindex="0" role="region" aria-label="Workload metadata">{
   &quot;schema&quot;: &quot;edgebench/1&quot;,
   &quot;version&quot;: &quot;1.0.0&quot;,
   &quot;mode&quot;: &quot;calibrate&quot;,
@@ -65,4 +65,4 @@ li{margin:7px 0}b{font-size:14px}summary:focus-visible{outline:2px solid #9bccfc
   &quot;client_process_peak_rss_bytes&quot;: 23330816
 }</pre></details>
 <a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
-</main></html>
+</main></body></html>

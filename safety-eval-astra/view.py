@@ -16,7 +16,7 @@ def interval(metric):
 def table(headings, rows):
     headers = "".join(f'<th scope="col">{escape(heading)}</th>' for heading in headings)
     body = "".join("<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in row) + "</tr>" for row in rows)
-    return f'<div class="scroll"><table><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div class="scroll" role="region" aria-label="{escape(headings[0])} data table" tabindex="0"><table><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def render(report):
@@ -79,22 +79,23 @@ input{{position:absolute;opacity:0}}label{{display:inline-block;border:1px solid
 margin:4px 5px 4px 0;padding:7px 14px}}input:checked+label{{background:#164f41;color:#fff}}
 input:focus-visible+label{{outline:3px solid #b04c11;outline-offset:2px}}{''.join(styles)}
 
-body{{background:#f7f3eb;color:#342923}}
+body{{background:#f3dce3;color:#342923}}
 header{{color:#813b28;border-bottom:3px solid #813b28;padding-bottom:12px}}
-h1{{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;color:#522c20}}
-.cards{{gap:0;border-block:1px solid #c9b49c}}
+h1{{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;color:#522c20;border-top:3px solid #813b28;padding-top:16px;margin-bottom:10px}}.decision{{font-size:clamp(22px,4vw,34px);color:#813b28;line-height:1.14;margin-bottom:16px}}
+.cards{{gap:0;border-block:1px solid #caa7b6}}
 article,details,fieldset,.box{{background:transparent;border:0;border-radius:0}}
-article{{border-right:1px solid #c9b49c;border-bottom:1px solid #c9b49c}}
+article{{border-right:1px solid #caa7b6;border-bottom:1px solid #caa7b6}}
 strong{{font-family:ui-monospace,monospace;color:#813b28}}
-.box,details,fieldset{{border:1px solid #c9b49c}}
-small,th{{color:#675143}}td,th{{border-color:#daccb9}}
-legend{{border-radius:0;background:#813b28}}section{{background:#ecdfcd;border-radius:0}}
-label{{border-color:#bfa98d;border-radius:0}}input:checked+label{{background:#813b28;color:white}}
+.box,details,fieldset{{border:1px solid #caa7b6}}
+small,th{{color:#675143}}td,th{{border-color:#e0bac8}}
+legend{{border-radius:0;background:#813b28}}section{{background:#eac9d5;border-radius:0}}
+label{{border-color:#ba96a8;border-radius:0}}input:checked+label{{background:#813b28;color:white}}
 input:focus-visible+label,summary:focus-visible{{outline:3px solid #813b28;outline-offset:3px}}
 
 .lab-home{{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}}.lab-home:hover{{text-decoration:underline}}.lab-home:focus-visible{{outline:2px solid currentColor;outline-offset:4px}}
-</style></head><body><main><header>Safety Eval &nbsp; / &nbsp; Decision gates</header>
-<h1>{headline}</h1>
+[tabindex="0"]:focus-visible{{outline:3px solid #813b28;outline-offset:3px}}
+</style></head><body><main><h1>Safety Eval</h1>
+<h2 class="decision">{headline}</h2>
 <p>Frozen policy on {t["n"]} held-out fictional requests. Allow below {lo}% estimated hold risk,
 review from {lo}% up to {hi}%, deny at {hi}% or above. The review budget is {limit}%.</p>
 <p><b>No live model, real users or external tools were evaluated.</b></p>
