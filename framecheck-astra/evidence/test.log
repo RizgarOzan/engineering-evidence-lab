@@ -1,0 +1,29 @@
+python3 -B tests.py
+.build/framecheck
+test_deterministic_identity (__main__.Inspector.test_deterministic_identity) ... ok
+test_golden_pair (__main__.Inspector.test_golden_pair) ... ok
+test_last_tick_corruption (__main__.Inspector.test_last_tick_corruption) ... ok
+test_no_partial_report_on_truncation (__main__.Inspector.test_no_partial_report_on_truncation) ... ok
+test_rejected_profiles (__main__.Inspector.test_rejected_profiles) ... ok
+test_reverse_direction (__main__.Inspector.test_reverse_direction) ... ok
+test_usage_and_missing_file (__main__.Inspector.test_usage_and_missing_file) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.057s
+
+OK
+python3 -B tests.py --engine
+.build/engine-check
+test_deterministic_identity (__main__.Inspector.test_deterministic_identity) ... ok
+test_external_engine_reproduces_fixtures (__main__.Inspector.test_external_engine_reproduces_fixtures) ... ok
+test_golden_pair (__main__.Inspector.test_golden_pair) ... ok
+test_last_tick_corruption (__main__.Inspector.test_last_tick_corruption) ... ok
+test_no_partial_report_on_truncation (__main__.Inspector.test_no_partial_report_on_truncation) ... ok
+test_rejected_profiles (__main__.Inspector.test_rejected_profiles) ... ok
+test_reverse_direction (__main__.Inspector.test_reverse_direction) ... ok
+test_usage_and_missing_file (__main__.Inspector.test_usage_and_missing_file) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.079s
+
+OK
