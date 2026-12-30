@@ -1,0 +1,99 @@
+{
+  "schema": "edgebench/1",
+  "version": "1.0.0",
+  "mode": "calibrate",
+  "environment": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "affinity_cpus": 9,
+    "cgroup_cpu_cores": null,
+    "cgroup_memory_limit_bytes": null,
+    "drm_vendor_ids": null,
+    "python": "3.12.16",
+    "timer": "perf_counter_ns"
+  },
+  "config": {
+    "warmups": 2,
+    "repeats": 10,
+    "concurrency": 1,
+    "batch_size": 1
+  },
+  "samples": [
+    {
+      "run": 1,
+      "elapsed_ms": 28.761235,
+      "input_mib_per_s": 35.855553490662
+    },
+    {
+      "run": 2,
+      "elapsed_ms": 32.18358,
+      "input_mib_per_s": 32.042737321329696
+    },
+    {
+      "run": 3,
+      "elapsed_ms": 30.332303,
+      "input_mib_per_s": 33.99840757228358
+    },
+    {
+      "run": 4,
+      "elapsed_ms": 30.084754,
+      "input_mib_per_s": 34.27815962862785
+    },
+    {
+      "run": 5,
+      "elapsed_ms": 28.838984,
+      "input_mib_per_s": 35.75888803849678
+    },
+    {
+      "run": 6,
+      "elapsed_ms": 28.948174,
+      "input_mib_per_s": 35.62400861622567
+    },
+    {
+      "run": 7,
+      "elapsed_ms": 29.631595,
+      "input_mib_per_s": 34.80237901469698
+    },
+    {
+      "run": 8,
+      "elapsed_ms": 28.958431,
+      "input_mib_per_s": 35.611390686187384
+    },
+    {
+      "run": 9,
+      "elapsed_ms": 31.599268,
+      "input_mib_per_s": 32.63524965198561
+    },
+    {
+      "run": 10,
+      "elapsed_ms": 31.23268,
+      "input_mib_per_s": 33.018300062626714
+    }
+  ],
+  "summary": {
+    "elapsed_ms": {
+      "p50": 29.631595,
+      "p95": 32.18358,
+      "mean": 30.057100400000003,
+      "population_sd": 1.1891007837727794
+    },
+    "input_mib_per_s": {
+      "p50": 34.27815962862785,
+      "p95": 35.855553490662,
+      "mean": 34.362507408312226,
+      "population_sd": 1.3354765620474005
+    }
+  },
+  "status": "passed",
+  "workload": {
+    "name": "zlib-roundtrip",
+    "runtime": "1.4",
+    "level": 6,
+    "bytes": 1081344,
+    "input_crc32": "3a05c981"
+  },
+  "client_process_peak_rss_bytes": 23330816
+}
