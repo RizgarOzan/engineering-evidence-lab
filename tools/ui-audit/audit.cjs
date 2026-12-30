@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '../..');
 const reports = ['index.html','doclab-astra/evidence/report.html','queuefoundry-astra/index.html',
  'framecheck-astra/index.html','dataforge-astra/evidence/run.html','signallens-astra/demo.html',
  'safety-eval-astra/demo/index.html','policygate-astra/index.html','research-audit-astra/evidence/report.html',
- 'edgebench-astra/calibration/index.html'];
+ 'edgebench-astra/calibration/index.html','edgebench-astra/digits/index.html'];
 const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa'];
 
 async function actions(page, report){
@@ -33,6 +33,17 @@ async function actions(page, report){
   await page.getByLabel('Show regressions only').check();
   assert.equal(await page.locator('details:visible').count(),3);
   await page.getByLabel('Show regressions only').uncheck();
+ }else if(report.endsWith('digits/index.html')){
+  assert.equal(await page.locator('#readout').innerText(),'Label 8 → predicted 1');
+  await page.locator('#sample').focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#readout').innerText(),'Label 0 → predicted 0');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'mask');
+  await page.keyboard.press('End');
+  assert.equal(await page.locator('.covered').count(),64);
+  await page.getByRole('button',{name:'Restore image'}).click();
+  assert.equal(await page.locator('.covered').count(),0);
  }else if(report.startsWith('safety-eval')){
   await page.locator('label[for="rate-4"]').click();
   assert.equal(await page.locator('#panel-4 strong').innerText(),'7.59%');

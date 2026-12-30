@@ -1,0 +1,10 @@
+# Third-party material and licensing boundaries
+
+The [MIT license](LICENSE) applies only to original Evidence Lab software and documentation to the extent rights are held by the project author. It does not relicense third-party material.
+
+- **EdgeBench digits:** E. Alpaydin and C. Kaynak (1998), *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, [DOI 10.24432/C50P49](https://doi.org/10.24432/C50P49), [dataset and license](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), CC BY 4.0 ([license](https://creativecommons.org/licenses/by/4.0/)). scikit-learn's [`load_digits`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) provides a copy of the original UCI test set; this project uses its own stratified train/test split, trains and exports a classifier, and includes limited example values for demonstration. Attribution and CC BY 4.0 apply to dataset material and dataset adaptations; the full dataset is not committed. The results are not UCI's official protocol.
+- FrameCheck optionally links against a separately acquired, pinned Lockstep Tactics engine. That engine remains under its own license; it is not redistributed in this repository. See its [implementation and license](https://github.com/RizgarOzan/lockstep-tactics).
+- Tesseract, DejaVu, Pillow, scikit-learn, NumPy, SciPy, Playwright, axe-core, Impeccable and Chromium are independently licensed packages or tools installed separately for reproduction. Their own terms apply. No dependency binaries are included.
+- All other case-study fixtures are generated synthetic data. No customer data, external account secrets, or proprietary assets are intentionally included. Gallery images are unedited screenshots of these reports, including any attributed dataset samples.
+
+If a third-party notice or rights boundary is missing, report it with the file path and source. Do not assume the project MIT license transfers ownership of any third-party work.

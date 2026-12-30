@@ -1,5 +1,7 @@
 # DocLab • When a confident receipt reader loses a digit
 
+[![Screenshot of the actual receipt review desk with original scan and extracted fields](../gallery/doclab.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/doclab-astra/evidence/report.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/doclab-astra/evidence/report.html) · [Project index](../README.md)
 
 A damaged receipt showed a subtotal of **112.52** and tax of **9.00**. Tesseract returned **21.52** for the total with a confidence score of **95.57**. Decimal arithmetic flagged the mismatch. The paired clean scan confirmed **121.52**.

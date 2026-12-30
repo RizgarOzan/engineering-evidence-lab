@@ -1,5 +1,7 @@
 # SignalLens · Decision gates
 
+[![Screenshot of the safety decision review and limits](../gallery/safety.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/safety-eval-astra/demo/index.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/safety-eval-astra/demo/index.html) · [Project index](../README.md)
 
 **Can an abstention policy stay inside a fixed review budget?** This standalone SignalLens extension examines the decision before a fictional read-only tool request. A gate can allow the request, deny it or abstain and request human review. The original SignalLens looked at tool responses and retries. This experiment reuses its fixed tool vocabulary, correlation IDs, per-case replay and explicit failure gates. It requires no previous checkout.

@@ -127,6 +127,24 @@
       ]
     },
     {
+      "report": "edgebench-astra/digits/index.html",
+      "width": 375,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "edgebench-astra/digits/index.html",
+      "width": 375,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
       "report": "index.html",
       "width": 1280,
       "state": "default",
@@ -232,6 +250,22 @@
     },
     {
       "report": "edgebench-astra/calibration/index.html",
+      "width": 1280,
+      "state": "expanded",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "edgebench-astra/digits/index.html",
+      "width": 1280,
+      "state": "default",
+      "overflow": false,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "report": "edgebench-astra/digits/index.html",
       "width": 1280,
       "state": "expanded",
       "overflow": false,

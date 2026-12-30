@@ -14,9 +14,9 @@ A portfolio is a collection of inspectable ideas, not a gallery of dashboard tem
 | Safety Eval | Editorial risk review and decision table | `#F3DCE3` / `#342923` / `#813B28` |
 | PolicyGate | Authorization dossier and audit record | `#F1EEF8` / `#29263C` / `#6C55A1` |
 | Research Audit | Typeset reproducibility protocol | `#FFFDFA` / `#222B38` / `#273D70` |
-| EdgeBench | Monospace instrument readout | `#18212A` / `#E4EDF4` / `#9BCCFC` |
+| EdgeBench | Monospace instrument readout, pixel inspection and class score comparison | `#18212A` / `#E4EDF4` / `#9BCCFC` |
 
-Each case uses its own problem-specific hierarchy. Color supports meaning; the UI must not depend on color alone. Keep the shared identity limited to attribution/navigation rather than applying the same hero, card, widget or typography to every report. Use real screenshots and trace data in place of decorative placeholders. All visuals render offline, with no third-party assets.
+Each case uses its own problem-specific hierarchy. Color supports meaning; the UI must not depend on color alone. Keep the shared identity limited to attribution/navigation rather than applying the same hero, card, widget or typography to every report. Use real screenshots and trace data in place of decorative placeholders. The portfolio gallery uses an editorial lead feature, two supporting cases and a compact list rather than a grid of identical cards. Every thumbnail is a real browser capture with a source manifest. All visuals render offline, with no third-party assets.
 
 ## Release checks
 

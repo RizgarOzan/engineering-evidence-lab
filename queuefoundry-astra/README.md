@@ -1,5 +1,7 @@
 # QueueFoundry · Failed notification redrive
 
+[![Screenshot of the crash replay and process timeline](../gallery/queuefoundry.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/queuefoundry-astra/index.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/queuefoundry-astra/index.html) · [Project index](../README.md)
 
 What happens if a worker dies **after** a provider has accepted a notification but **before** the queue records success?

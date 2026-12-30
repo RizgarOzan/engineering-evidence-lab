@@ -1,0 +1,24 @@
+name: Reproducible bug
+description: A failing case, broken link, or misleading claim
+title: "[Bug]: "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Case study and commit
+      placeholder: DocLab, commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction and environment
+      description: Commands, input (synthetic or licensed), platform and versions. No secrets or customer data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true

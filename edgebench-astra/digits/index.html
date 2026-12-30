@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>EdgeBench / Digit inference</title>
+<style>:root{color-scheme:dark;background:#18212a}body{background:#18212a;color:#e4edf4}a{color:#9bccfc}header{color:#e4edf4}</style><link rel="stylesheet" href="screen.css">
+<header><a href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan</a> / EdgeBench <a href="../calibration/index.html">CPU calibration</a></header>
+<main>
+<h1>Digit inference</h1>
+<p>Choose a test image. Cover the bottom rows to see how a logistic regression model responds to missing pixels.</p>
+<noscript>This inspector needs JavaScript. Open run.js for the saved measurements.</noscript>
+<div id="instrument" hidden>
+<label for="sample">Held-out image</label>
+<select id="sample"></select>
+<div class="split">
+<section>
+<h2>Input <small id="identity"></small></h2>
+<div id="image" role="img"></div>
+<label for="mask">Rows covered <span id="count"></span></label>
+<input id="mask" type="range" min="0" max="8" value="0">
+<button id="reset" type="button">Restore image</button>
+</section>
+<section>
+<h2>Class scores <small>Softmax</small></h2>
+<div id="readout" role="status"></div>
+<ol id="bars" start="0"></ol>
+</section>
+</div>
+<p>Scores are uncalibrated. A blank image still produces a prediction from the model’s intercepts.</p>
+<section>
+<h2>Saved Python run</h2>
+<p id="metrics"></p>
+<p>Single-image CPU calls after 24 warmups. The browser recomputes scores locally. Edited images do not affect the saved run.</p>
+<details>
+<summary>Inspect classification errors</summary>
+<div class="scroll" role="region" aria-label="Scrollable confusion matrix" tabindex="0">
+<table><caption>Rows are true digits. Columns are predictions. Bold outlined cells mark errors.</caption></table>
+</div>
+</details>
+<p>Source: Alpaydin &amp; Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a> via scikit-learn (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Eleven original pixel arrays are shown with optional masking. We re-split the UCI test set, so writers may overlap.</p>
+<a href="run.js">Weights and measurements</a> · <a href="benchmark.py">Python source</a>
+</section>
+</div>
+</main>
+<script src="run.js"></script>
+<script src="infer.js"></script>
+<script src="screen.js"></script>
+</html>

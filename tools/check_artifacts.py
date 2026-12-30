@@ -1,7 +1,9 @@
-"""Verify repository-local navigation and the identity of the nine public reports."""
+"""Verify repository-local navigation and the identity of the public reports and captured screenshot integrity."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import hashlib
+import json
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +84,33 @@ def main():
             check_link(path, asset, errors)
         for href in page.links:
             check_link(path, href, errors)
+    # EdgeBench has two independently linked report views.
+    digits = "edgebench-astra/digits/index.html"
+    page = Page(ROOT / digits)
+    if digits not in index.links or BASE not in page.links or BASE + digits not in (ROOT / "edgebench-astra/README.md").read_text():
+        errors.append("Missing EdgeBench digits navigation")
+    for asset in page.assets:
+        if urlsplit(asset).scheme not in ("", "data") or urlsplit(asset).netloc:
+            errors.append(f"{digits}: remote runtime asset {asset}")
+        check_link(ROOT / digits, asset, errors)
+    for href in page.links:
+        check_link(ROOT / digits, href, errors)
+    manifest = json.loads((ROOT / "gallery/manifest.json").read_text())
+    expected_sources = {f"{project}/{relative}" for project, relative in REPORTS.items()} - {"edgebench-astra/calibration/index.html"} | {digits}
+    if {entry["source"] for entry in manifest["captures"]} != expected_sources or len(manifest["captures"]) != len(expected_sources):
+        errors.append("Screenshot capture inventory does not match the featured cases")
+    for entry in manifest["captures"]:
+        source = ROOT / entry["source"]
+        image = ROOT / "gallery" / entry["image"]
+        for filepath, key in [(source, "sourceSha256"), (image, "imageSha256")]:
+            if not filepath.is_file() or hashlib.sha256(filepath.read_bytes()).hexdigest() != entry[key]:
+                errors.append(f"Gallery capture checksum mismatch for {filepath.relative_to(ROOT)}")
+        for asset, expected in entry.get("runtimeAssets", {}).items():
+            asset_path = ROOT / asset
+            if not asset_path.is_file() or hashlib.sha256(asset_path.read_bytes()).hexdigest() != expected:
+                errors.append(f"Gallery runtime asset checksum mismatch for {asset}")
+        if "gallery/" + entry["image"] not in index.assets:
+            errors.append(f"Screenshot not used in index: {entry['image']}")
     for href in index.links:
         check_link(ROOT / "index.html", href, errors)
     for path in ROOT.rglob("*.md"):
@@ -91,7 +120,7 @@ def main():
             check_link(path, target, errors)
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Verified {len(REPORTS)} report identities, README links, local navigation and runtime asset origins.")
+    print(f"Verified {len(REPORTS) + 1} report identities, README links, local navigation, runtime assets and nine gallery capture checksums.")
 
 
 if __name__ == "__main__":

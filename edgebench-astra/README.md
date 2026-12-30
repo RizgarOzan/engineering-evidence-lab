@@ -1,10 +1,14 @@
 # EdgeBench
 
+[![Screenshot of the actual digit classifier showing a misclassified sample](../gallery/edgebench.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/edgebench-astra/digits/index.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/edgebench-astra/calibration/index.html) · [Project index](../README.md)
 
-A Python CLI for checking whether repeated local benchmark samples can be trusted. It separates a real CPU calibration from a local Ollama adapter tested with synthetic responses. Run it with Python 3.10+ and the standard library.
+EdgeBench measures two local CPU workloads. The Python 3.10+ standard-library CLI handles compression calibration and a separate Ollama adapter tested with synthetic responses. The optional scikit-learn experiment runs a real handwritten digit classifier. Neither run measures an LLM, GPU or phone.
 
-**Evidence boundary.** The only measured workload included here is a zlib compression and decompression cycle on the workspace CPU. No model weights, inference runtime, GPU benchmark or phone measurements were available. The mock stream exercises parsing and failure handling. It provides no inference performance evidence.
+## Inspect real model inference
+
+Open the [offline digit inspector](digits/index.html) and cover rows of a held-out image to change its prediction. The browser computes scores from exported weights. The Python model classified 348 of 360 test images correctly (96.67%). Its warmed single-row CPU calls measured 58.112 µs p50 and 107.190 µs p95 on this host. [Method, data attribution, reproduction and parity checks](digits/README.md).
 
 ## Open the saved demo
 

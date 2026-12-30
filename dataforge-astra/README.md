@@ -1,5 +1,7 @@
 # DataForge
 
+[![Screenshot of the ingestion reconciliation ledger](../gallery/dataforge.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/dataforge-astra/evidence/run.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/dataforge-astra/evidence/run.html) · [Project index](../README.md)
 
 What happens if a crawl feed sends offset 3 before 2, reuses a version with different content, or crashes after updating its cursor? DataForge is an offline Python/SQLite reference implementation for these three failure modes. The checked-in evidence uses only synthetic input.

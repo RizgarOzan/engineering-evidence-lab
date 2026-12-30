@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "audit": "node audit.cjs",
-    "detect": "impeccable detect --no-config ../../index.html ../../dataforge-astra/evidence/run.html ../../doclab-astra/evidence/report.html ../../edgebench-astra/calibration/index.html ../../framecheck-astra/index.html ../../policygate-astra/index.html ../../queuefoundry-astra/index.html ../../research-audit-astra/evidence/report.html ../../safety-eval-astra/demo/index.html ../../signallens-astra/demo.html",
-    "audit:bundled": "node audit.cjs --bundled"
+    "detect": "impeccable detect --no-config ../../index.html ../../dataforge-astra/evidence/run.html ../../doclab-astra/evidence/report.html ../../edgebench-astra/calibration/index.html ../../framecheck-astra/index.html ../../policygate-astra/index.html ../../queuefoundry-astra/index.html ../../research-audit-astra/evidence/report.html ../../safety-eval-astra/demo/index.html ../../signallens-astra/demo.html ../../edgebench-astra/digits/index.html",
+    "audit:bundled": "node audit.cjs --bundled",
+    "capture": "node capture.cjs",
+    "capture:bundled": "node capture.cjs --bundled"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

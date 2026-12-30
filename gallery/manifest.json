@@ -1,0 +1,129 @@
+{
+  "browser": "143.0.7499.0",
+  "playwright": "1.57.0",
+  "method": "Offline Chromium real report viewport, no compositing or image edits; capture only, not a measurement.",
+  "captures": [
+    {
+      "id": "doclab",
+      "source": "doclab-astra/evidence/report.html",
+      "runtimeAssets": {},
+      "sourceSha256": "f49e3d452df0407dfede46cdf32315ead614627fe69f4ef0a78db00c9fb67fbd",
+      "image": "doclab.jpg",
+      "imageSha256": "f06144f34c56951f4f9c09bcbd2cfbcef158e85a3240df94d9a91d4f47d6a4d9",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "receipt workbench, scrolled to active scan"
+    },
+    {
+      "id": "queuefoundry",
+      "source": "queuefoundry-astra/index.html",
+      "runtimeAssets": {},
+      "sourceSha256": "14a3a3cfdaee68c4839579b60d56eb6bf06b13f88b8ce5770a66c7b42d0eef35",
+      "image": "queuefoundry.jpg",
+      "imageSha256": "721d8b1b598e1484c80c24691b3651f3e8a261f138a2a0fdf669ecdd3c54cbd8",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "framecheck",
+      "source": "framecheck-astra/index.html",
+      "runtimeAssets": {},
+      "sourceSha256": "fbb8cbdc2ee93efc38608588a0cb0fc1bd18183ae32d89683b193198f9d466eb",
+      "image": "framecheck.jpg",
+      "imageSha256": "8f335375a43ab1327492e46f79251b3d3d0518341c8cbd143b8e9171c60eb8ae",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "dataforge",
+      "source": "dataforge-astra/evidence/run.html",
+      "runtimeAssets": {},
+      "sourceSha256": "93823af05f67124202b01da1f24fe495335c6140b908623fbb9cfba02d9e4705",
+      "image": "dataforge.jpg",
+      "imageSha256": "c38854078f637d30b88542663297ed395963e9b6ec5f5e148ae6e4d532e2e56e",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "signallens",
+      "source": "signallens-astra/demo.html",
+      "runtimeAssets": {},
+      "sourceSha256": "7f63bdd94ce2dd14078d84028cb98340256fc24655506bd0559364e21755e274",
+      "image": "signallens.jpg",
+      "imageSha256": "2a57d7e94e4e79c0bccb758d266d0832600ef8d2e345bc162d6ee752627bb2f2",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "safety",
+      "source": "safety-eval-astra/demo/index.html",
+      "runtimeAssets": {},
+      "sourceSha256": "6dc7dc1334a5bc5b7bba30bd41c0efac136a72325518c9cb5be52a2f93efad89",
+      "image": "safety.jpg",
+      "imageSha256": "0267f5ebf8990f1d55ec1d546b79fe80bf5fd2fbf202d122751f609881dde5d2",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "policygate",
+      "source": "policygate-astra/index.html",
+      "runtimeAssets": {},
+      "sourceSha256": "81607418cc6509738f7cf39d71d037d6a77c7da535e69403141675a3e34e77ad",
+      "image": "policygate.jpg",
+      "imageSha256": "72d6d34fbce8e6a205702715e686cd824ec2124a6db76d283b6e230138479d65",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "research",
+      "source": "research-audit-astra/evidence/report.html",
+      "runtimeAssets": {},
+      "sourceSha256": "e517cf6a1b106e3fc59da55c6017ee7d6aa011a6f12b548d1d0a90433802d62d",
+      "image": "research.jpg",
+      "imageSha256": "37b1d1be1502a6aa29cc8ee75a853ace330facc8c420b0b92d207f47e6d7e46f",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    },
+    {
+      "id": "edgebench",
+      "source": "edgebench-astra/digits/index.html",
+      "runtimeAssets": {
+        "edgebench-astra/digits/screen.css": "41207922030a79efd368f643b9570ca0507ef9728881bef23262d18eed84b3b3",
+        "edgebench-astra/digits/run.js": "35fd5a31a2e9b9a994ec013534661baf54e15e127d80bf3e8a39b8c9153e01ee",
+        "edgebench-astra/digits/infer.js": "bb4cb7bc3ecf52bbbc04592f7d80527dbc708e449dd4bf70fd0d91b246d8f6f3",
+        "edgebench-astra/digits/screen.js": "f1eeacc678f11e0731c25ec83ad99ca52cc5c27b3f2bc2afc296676cef49c216"
+      },
+      "sourceSha256": "b341590d86ea117d70a6bc04132c6694c53f31e320f067696af0473f5124d9b8",
+      "image": "edgebench.jpg",
+      "imageSha256": "097ea80e27d9687b16b9581e8145cba9dd0fb49aa312cf5599ad667d127a9864",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "state": "default"
+    }
+  ]
+}

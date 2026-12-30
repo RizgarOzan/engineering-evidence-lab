@@ -1,0 +1,23 @@
+name: Experiment or contribution proposal
+description: A bounded question, independent reproduction or evidence improvement
+title: "[Experiment]: "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Case study
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What question or failure mode should be tested?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Proposed method, acceptance test, and limitations
+      description: Specify synthetic or licensed data and how the result can be reproduced.
+    validations:
+      required: true

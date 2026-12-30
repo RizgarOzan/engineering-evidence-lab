@@ -1,5 +1,7 @@
 # SignalLens
 
+[![Screenshot of synthetic trace comparison](../gallery/signallens.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/signallens-astra/demo.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/signallens-astra/demo.html) · [Project index](../README.md)
 
 **Can a faster tool-call path be a regression?** This small Python case study compares two retry policies against 24 labelled, synthetic scenarios. Open `demo.html` locally for the recorded comparison. Use the checkbox to isolate failures, then expand any case to inspect the attempt timelines and its replay command.

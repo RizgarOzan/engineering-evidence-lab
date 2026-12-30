@@ -37,6 +37,22 @@ jobs:
       - if: matrix.project == 'framecheck-astra'
         working-directory: framecheck-astra
         run: node check_view.mjs
+  digit-inference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r edgebench-astra/digits/requirements.txt
+      - working-directory: edgebench-astra/digits
+        run: |
+          python -B benchmark.py
+          python -B -m unittest -v test_model
+          node parity.cjs
   artifact-quality:
     runs-on: ubuntu-latest
     steps:

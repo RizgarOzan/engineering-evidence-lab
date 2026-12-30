@@ -1,5 +1,7 @@
 # FrameCheck · Detect a desync that disappears
 
+[![Screenshot of tick comparison and the divergent timeline](../gallery/framecheck.jpg)](https://rizgarozan.github.io/engineering-evidence-lab/framecheck-astra/index.html)
+
 [Live demo](https://rizgarozan.github.io/engineering-evidence-lab/framecheck-astra/index.html) · [Project index](../README.md)
 
 Two runs of the same deterministic simulation finish with checksum `632c3f148b0ddb09`. Did they agree along the way? Open [the offline inspector](index.html) and choose ticks 2, 4 and 8.
