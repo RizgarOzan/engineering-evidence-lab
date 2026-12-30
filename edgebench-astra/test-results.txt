@@ -1,0 +1,19 @@
+test_aggregates (test_edgebench.Cli.test_aggregates) ... ok
+test_bad_roundtrip (test_edgebench.Cli.test_bad_roundtrip) ... ok
+test_end_to_end_local_fixture (test_edgebench.Cli.test_end_to_end_local_fixture) ... ok
+test_mutable_tag (test_edgebench.Cli.test_mutable_tag) ... ok
+test_no_aggregate_on_partial_run (test_edgebench.Cli.test_no_aggregate_on_partial_run) ... ok
+test_no_overwrite_or_invalid_config (test_edgebench.Cli.test_no_overwrite_or_invalid_config) ... ok
+test_roundtrip (test_edgebench.Cli.test_roundtrip) ... ok
+test_transport_error_redacted (test_edgebench.Cli.test_transport_error_redacted) ... ok
+test_bad_framing (test_edgebench.Stream.test_bad_framing) ... ok
+test_clock_validation (test_edgebench.Stream.test_clock_validation) ... ok
+test_controlled_clock_and_counters (test_edgebench.Stream.test_controlled_clock_and_counters) ... ok
+test_http_timeout_and_redirect (test_edgebench.Stream.test_http_timeout_and_redirect) ... ok
+test_inventory_validation (test_edgebench.Stream.test_inventory_validation) ... ok
+test_missing_or_invalid_counters (test_edgebench.Stream.test_missing_or_invalid_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.166s
+
+OK
