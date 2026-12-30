@@ -1,0 +1,13 @@
+test_audit_failure_rolls_back_grant (test_queuefoundry.RedriveTest.test_audit_failure_rolls_back_grant) ... ok
+test_child_crash_after_provider_commit (test_queuefoundry.RedriveTest.test_child_crash_after_provider_commit) ... ok
+test_invalid_inputs_and_changed_payload (test_queuefoundry.RedriveTest.test_invalid_inputs_and_changed_payload) ... ok
+test_last_crash_does_not_block_next_job (test_queuefoundry.RedriveTest.test_last_crash_does_not_block_next_job) ... ok
+test_lease_boundary_heartbeat_and_fence (test_queuefoundry.RedriveTest.test_lease_boundary_heartbeat_and_fence) ... ok
+test_parallel_approvals_claims_and_receipts (test_queuefoundry.RedriveTest.test_parallel_approvals_claims_and_receipts) ... ok
+test_permanent_failure_stops_retries (test_queuefoundry.RedriveTest.test_permanent_failure_stops_retries) ... ok
+test_retry_delays_and_budget (test_queuefoundry.RedriveTest.test_retry_delays_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.168s
+
+OK
