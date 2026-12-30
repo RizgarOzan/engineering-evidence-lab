@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataForge | Ingestion audit</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#142f37;background:#f4f6f1;margin:0}
+main{margin:3rem auto;width:min(92%,1040px)}h1{font-size:clamp(2.2rem,6vw,4.5rem);letter-spacing:-.06em;line-height:1;margin:.3em 0}
+h2{margin-top:2rem;letter-spacing:-.04em}small{color:#156052;font-weight:650}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+section>*{padding:20px;background:white;border:1px solid #d7e0dc;border-radius:12px;min-width:0}
+strong{display:block;font-size:2rem;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.75rem;text-align:right;border-bottom:1px solid #c9d8d3}
+th:first-child{text-align:left}.scroll{overflow:auto}
+code{overflow-wrap:anywhere;font:14px/1.4 monospace;display:block;margin:1em 0;color:#354749}
+footer{border-top:1px solid #c9d8d3;margin-top:2rem;padding-top:1rem}
+</style><main><small>DATAFORGE / OFFLINE EXPERIMENT · SEED 37</small>
+<h1>Ingestion audit</h1>
+<p>Two synthetic sources, shuffled groups and 1,000 rows per transaction.
+First pass 2.475 s · Replay 0.898 s.</p>
+<section><div><small>Input rows</small><strong>100,000</strong></div><div><small>Current records</small><strong>80,000</strong></div><div><small>Quarantined</small><strong>10,000</strong></div><div><small>Exact replays</small><strong>100,000</strong></div></section>
+<h2>What reached the database?</h2>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Rows</th><th>Accepted versions</th>
+<th>Duplicates</th><th>Conflicts</th><th>Invalid</th><th>Cursor</th><th>Gaps</th></tr></thead>
+<tbody><tr><th>eu</th><td>50,000</td><td>42,500</td><td>2,500</td><td>2,500</td><td>2,500</td><td>50,000</td><td>0</td></tr><tr><th>us</th><td>50,000</td><td>42,500</td><td>2,500</td><td>2,500</td><td>2,500</td><td>50,000</td><td>0</td></tr></tbody></table></div>
+<p>Only the latest accepted version per key becomes a current record.
+The independent SQL check found <b>0 row differences</b> and
+<b>0 cursor errors</b>.</p>
+<h2>Reasons for quarantine</h2><ul><li>invalid_payload <b>2,500</b></li><li>schema_drift <b>2,500</b></li><li>version_conflict <b>5,000</b></li></ul>
+<h2>How expensive is the 503 lookup?</h2><code>SELECT count(*), sum(size) FROM canonical WHERE source=? AND status=? AND fetched&gt;=?<br>
+[&#x27;eu&#x27;, 503, 1700000000]<br>CREATE INDEX by_response ON canonical(source,status,fetched,size)</code>
+<section><article><small>Baseline · median of nine warm reads</small>
+              <strong>1.656 ms</strong>
+              <code>SEARCH canonical USING PRIMARY KEY (source=?)</code></article><article><small>With covering index · median of nine warm reads</small>
+              <strong>0.075 ms</strong>
+              <code>SEARCH canonical USING COVERING INDEX by_response (source=? AND status=? AND fetched&gt;?)</code></article></section>
+<p>Both plans returned 1,380 rows in the aggregate, totaling 37,287,226 bytes.
+Sequential local reads exclude index build time, write cost and cold starts.</p>
+<footer>python 3.12.16 · sqlite 3.55.0 · os Linux · arch x86_64<br>Local synthetic experiment. No production traffic. See run.json for all samples.</footer>
+</main></html>
