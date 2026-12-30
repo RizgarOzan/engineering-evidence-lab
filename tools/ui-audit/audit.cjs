@@ -51,6 +51,10 @@ async function scan(page, report, width, state){
 (async()=>{
  const options={headless:true};
  // A caller may provide a locally provisioned Chromium, e.g. in a constrained CI executor.
+ if(process.argv.includes('--bundled')){
+  options.executablePath=await require('@sparticuz/chromium').executablePath();
+  options.args=['--single-process','--no-zygote'];
+ }
  if(process.env.CHROMIUM_PATH)options.executablePath=process.env.CHROMIUM_PATH;
  if(process.env.CHROMIUM_SINGLE_PROCESS==='1')options.args=['--single-process','--no-zygote'];
  const browser=await chromium.launch(options);

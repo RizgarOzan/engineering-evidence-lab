@@ -56,6 +56,5 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: npx --no-install playwright install --with-deps chromium
-      - run: npm run audit
+      - run: npm run audit:bundled
       - run: npm run detect
