@@ -1,0 +1,19 @@
+lockstep-replay 1
+seed 73
+ticks 12
+t 96f07f653c277015 0
+t 1111291e95e08256 1
+c 0 888 2 0 0 99
+t a5544715f69db36b 0
+t b27fcea807076a3f 1
+c 0 1 2 0 0 91
+t bbdac316095bd1fa 0
+t 551d94fa0b80fa39 0
+t 73fe0cc28806465c 0
+t 754d9e1ca3b4cb33 1
+c 0 1 1 7 7 0
+t 6f2e24766d0f55d3 0
+t 942f58b7969c55f2 0
+t 7f82aacfe77a7a4a 0
+t 632c3f148b0ddb09 0
+end
