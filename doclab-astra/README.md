@@ -1,0 +1,59 @@
+# DocLab • When a confident receipt reader loses a digit
+
+A damaged receipt showed a subtotal of **112.52** and tax of **9.00**. Tesseract returned **21.52** for the total with a confidence score of **95.57**. Decimal arithmetic flagged the mismatch. The paired clean scan confirmed **121.52**.
+
+[Open the offline review dashboard](evidence/report.html) after downloading • [Raw results](evidence/report.json) • [Turkish walkthrough](WALKTHROUGH.tr.md)
+
+The GitHub edition embeds a representative four-scan review sample and all aggregate metrics. The complete scan set is reproducible from the generator below; original PNGs are not committed as binary files. Regenerate the entire report with the command sequence below.
+
+## Reproduce
+
+Use Python 3.12, Tesseract 5 with English trained data, and DejaVu Sans, Sans Bold and Sans Mono TTFs on the system font path. On Debian the system packages are tesseract-ocr, tesseract-ocr-eng and fonts-dejavu-core. The recorded environment used Linux x86_64, Python 3.12.16, Tesseract 5.5.0 and the versions in requirements.txt. The model checksum is in report.json. A fresh Python environment needs the pinned dependencies. OCR and evaluation run offline after installation.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+tesseract --list-langs
+python -B -m unittest -v
+python -B benchmark.py --seed 57 --out rerun
+python -B extract.py rerun/scans/heldout-00-faded.png
+python -B dashboard.py rerun/report.json
+python -B review.py evidence/report.json evidence/example-patch.json reviewed.json
+```
+
+Open rerun/report.html locally. The separate [example patch](evidence/example-patch.json) simulates a review by consulting the clean paired image. It was created after scoring. The validated [audit record](evidence/reviewed.json) preserves the previous value and flags. The report and measurements stay immutable. To try the UI, use the first flagged case, inspect the paired clean scan, enter 121.52, give a reason and export. Validate the exported JSON by substituting its path for the example patch and choosing a fresh output filename. The command rejects stale values, unknown cases, invalid schemas and unbalanced totals. A review is a local record, not authenticated approval.
+
+## Experiment
+
+The synthetic corpus contains **16 original receipts** with five target strings per receipt. Four development originals and 12 held-out originals use different identifier ranges, fictional vendor names, fonts, value alignment and field ordering. The generator assigns splits before rendering. Each original contributes exactly four related images to one split. There are 64 scans total and 128 actual Tesseract subprocess calls. No training or fine-tuning was performed. The model and parsing rules are shared. The evaluation compares preprocessing pipelines.
+
+- **Raw** sends the grayscale image straight to Tesseract in English single-block mode (PSM 6).
+- **Prepared** assumes portrait images were turned 90° counterclockwise, restores orientation, stretches contrast, searches −6° to +6° by horizontal ink concentration and doubles small scans. Both paths read TSV, extract labeled lines and flag duplicate labels or minimum word confidence below 80. Confidence is an engine score, not a probability.
+- **Validation** requires a six-digit ID, a real ISO calendar date and three decimal strings with two fractional digits. Pydantic validates the shape and Decimal checks subtotal plus tax equals total. Failed checks go to review. Nothing silently rewrites an OCR result.
+
+### Recorded held-out results
+
+Each condition has 12 scans and 60 expected fields. Inputs were generated with seed 57. Every score excludes manual corrections.
+
+| Condition | Raw exact fields | Prepared exact fields | Prepared exact scans | Prepared to review |
+|---|---:|---:|---:|---:|
+| Clean | 60/60 | 60/60 | 12/12 | 0 |
+| Low resolution, noise, blur and skew | 40/60 | 60/60 | 12/12 | 0 |
+| Sideways, one fixed direction | 0/60 | 60/60 | 12/12 | 0 |
+| Obscured total | 48/60 | 48/60 | 0/12 | 12 |
+| **Total** | **148/240** | **228/240** | **36/48** | **12** |
+
+Exact field accuracy went from 61.67% to 95.00%. **60 of the 80 recovered fields came from the known rotation convention.** Excluding sideways images, the same comparison is 148/180 versus 168/180. All remaining prepared errors were wrong totals. All twelve were routed to review on these fixtures. A coherent but incorrect set of values can still pass. The 48 images come from 12 held-out originals and must not be treated as independent real-world receipts.
+
+Micro-F1 counts each exact field and value pair as a hit and equals twice the hits divided by predicted plus expected fields. Raw F1 was 0.72372 and prepared F1 was 0.95. A wrong value counts as both a false positive and a false negative. A missing value only contributes a false negative. JSON includes per-field counts, missing versus wrong values, confidence, transcript, review decisions and per-call elapsed times.
+
+Median / nearest-rank p95 latency was 181.351 / 285.289 ms raw and 176.930 / 217.728 ms prepared. One sequential pass alternated pipeline order by original. Time includes preparation, in-memory PNG encoding, process launch, OCR and validation. It excludes fixture creation, file reads and reporting. These observed timings do not establish a general speedup.
+
+## Tests, boundaries and provenance
+
+[11 unittest cases](evidence/tests.txt) exercise actual OCR on clean and sideways development scans, bad files, confidence and ambiguity, calendar and amount validation, correction isolation, deterministic fixtures and score recomputation. With Node available, run `node check_dashboard.cjs` for a separate script-flow check using DOM doubles. The Chromium executable was unavailable here. Visual layout and browser download behavior need a real browser check.
+
+The figures only cover two related English layouts, four controlled conditions and synthetic amounts. Arbitrary orientation, multi-page PDFs, hostile uploads, other currencies, locale parsing, background queues, production access control and calibrated confidence are outside scope. The single-image CLI accepts trusted local raster files up to six megapixels. Reports include OCR text and images. Keep real customer content out of this demo. Before wider use, test more vendors split by vendor and source, mixed rotation directions and several confidence thresholds on a dedicated validation set. Compare multiple OCR engines only with untouched independent test data.
+
+All fixture content comes from fixtures.py, with no external customer dataset. Tesseract and its installed English tessdata_fast weights use Apache-2.0. The environment's DejaVu font package uses the Bitstream Vera license with public-domain DejaVu changes. No weights, font binaries or third-party scans are bundled. Rendered pixels and OCR output may vary across font and engine versions.
