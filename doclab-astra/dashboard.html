@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DocLab · Receipt review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#182333;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:2rem auto;padding:0 1rem}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.06em}h2{letter-spacing:-.03em;font-size:1.23rem}
+small{font-size:.82rem;color:#535e74}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+section,.panel{background:white;border:1px solid #d9dfe9;border-radius:16px;padding:19px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.panel{min-width:0}label{display:block;font-weight:600;font-size:.88rem}input,select,button{width:100%;font:inherit;border:1px solid #b8c3d4;border-radius:7px;padding:8px 10px;margin:3px 0 10px;background:#fff;color:inherit}
+input{font-variant-numeric:tabular-nums}label small{float:right;font-weight:400}
+button{background:#224d9c;color:white;font-weight:600;cursor:pointer}button:hover{background:#18376c}
+img{width:100%;max-height:435px;object-fit:contain;background:#ebedf1;padding:10px;border-radius:10px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:8px;border-bottom:1px solid #e4e8ef}th:first-child,td:first-child{text-align:left}
+#flag{display:inline-block;padding:4px 9px;background:#fcebc8;color:#75460a;border-radius:6px;overflow-wrap:anywhere}
+#flag.ok{background:#def5ed;color:#126044}#notice{color:#953810}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:0}main{margin:1rem auto}section,.panel{padding:12px}}
+</style></head><body><main>
+<small>DOCLAB &nbsp; / &nbsp; SYNTHETIC RECEIPTS &nbsp; / &nbsp; HELD-OUT RESULTS</small>
+<h1>Receipt review</h1>
+<section><h2>Where preprocessing helps</h2>
+<p>12 unseen originals, four variants each. Each scan has five fields. Both pipelines use the same English Tesseract model.</p>
+<div class="scroll"><table><thead><tr><th>Condition</th><th>Raw fields</th><th>Prepared fields</th><th>All fields correct¹</th><th>Review¹</th></tr></thead><tbody id="stats"></tbody></table></div>
+<small>¹ Prepared pipeline, in scans. Sideways assumes 90° counterclockwise capture. Synthetic damage is not representative of real scan frequency.</small></section>
+<div class="grid">
+<div class="panel"><h2>Scan and OCR transcript</h2>
+<label for="cases">Select a scan · flagged first</label><select id="cases"></select>
+<img id="scan" alt="Selected synthetic receipt"><pre id="lines"></pre>
+<small>Changing the scan discards unexported edits. Nothing is uploaded.</small></div>
+<div class="panel"><h2>Check prepared fields</h2><p id="flag"></p>
+<form id="review"><div id="fields"></div>
+<label for="note">Reason for decision</label>
+<input id="note" required minlength="4" maxlength="300" placeholder="Which source confirmed the value?">
+<button>Export review JSON</button><p id="notice" role="status"></p></form>
+<small>Confidence is the lowest word score on that line, not a probability. Verify disputed digits against a second source. Run review.py on your export before using it.</small></div>
+</div></main>
+<script>
+"use strict";
+const data=/*RECORDS*/;
+const get=id=>document.getElementById(id);
+const keys=["receipt","date","subtotal","tax","total"];
+for(const [key,pair] of Object.entries(data.scores)){
+ const tr=get("stats").insertRow(), p=pair.prepared, r=pair.raw;
+ for(const value of [key,r.exact_fields+"/"+r.expected,p.exact_fields+"/"+p.expected,p.exact_docs+"/"+p.scans,p.review]){
+  tr.insertCell().textContent=value;
+ }
+}
+data.rows.forEach((entry,i)=>get("cases").add(new Option((entry.review.length?"Review · ":"Passed · ")+entry.case,i)));
+function current(){return data.rows[Number(get("cases").value)]}
+function load(){
+ const entry=current();
+ get("scan").src="data:image/png;base64,"+entry.image;
+ get("lines").textContent=entry.lines.join("\n");
+ get("flag").textContent=entry.review.join(" · ")||"Passed automatic checks";
+ get("flag").className=entry.review.length?"":"ok";
+ get("fields").replaceChildren();
+ for(const key of keys){
+  const label=document.createElement("label"), input=document.createElement("input"), score=document.createElement("small");
+  label.textContent=key[0].toUpperCase()+key.slice(1);
+  score.textContent="OCR "+(entry.confidence[key]??"missing");
+  label.htmlFor=key; input.id=key; input.value=entry.fields[key]||""; input.required=true;
+  if(key==="date")input.type="date";
+  else input.pattern=key==="receipt"?"[0-9]{6}":"(0|[1-9][0-9]{0,7})[.][0-9]{2}";
+  label.append(score);get("fields").append(label,input);
+ }
+ get("note").value="";get("notice").textContent="";
+}
+get("cases").onchange=load;load();
+get("review").onsubmit=event=>{
+ event.preventDefault();
+ const entry=current(), after=Object.fromEntries(keys.map(k=>[k,get(k).value])),note=get("note").value.trim();
+ const cents=k=>Number(after[k].replace(".",""));
+ if(cents("subtotal")+cents("tax")!==cents("total")){get("notice").textContent="Subtotal plus tax must equal total.";return}
+ if(note.length<4){get("notice").textContent="Enter a specific review reason.";return}
+ const patch={case:entry.case,before:entry.fields,after,note};
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(patch,null,2)],{type:"application/json"}));
+ link.download=entry.case+"-review.json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ get("notice").textContent="Export requested. Validate the downloaded JSON with review.py.";
+}
+</script></body></html>
