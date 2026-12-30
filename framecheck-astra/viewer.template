@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameCheck · Replay inspector</title>
+<style>
+:root{color-scheme:dark;--ink:#edeee6;--mint:#99ebc2;--clay:#ff9e73;--fog:#9dacbe}
+*{box-sizing:border-box}body{background:#0e151c;color:var(--ink);margin:0;font:17px/1.5 system-ui}
+main{max-width:960px;margin:auto;padding:4vh 5vw}header,footer,.t,button,code,.tag{font:600 14px/1.5 monospace}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{color:var(--mint);padding-bottom:15px;border-bottom:1px solid #394858}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.06;margin:32px 0 12px}
+p{color:#bfccda;max-width:66ch;margin:0 0 25px}a{color:var(--mint)}button{cursor:pointer}
+#rail{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:12px 0 8px}
+button{color:#111820;background:var(--mint);border:0;border-radius:4px;height:54px;padding:0}
+.split,.drift{background:var(--clay)}.input-only{background:#c9b4ff}.rejoin{background:#f7f6c2}
+button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px dashed white!important;outline-offset:4px}
+input{accent-color:var(--mint);width:100%;margin:12px 0 18px}
+section{padding:22px 24px;background:#18242e;border-radius:10px}
+h2{margin:0;line-height:1.2;font-size:23px;letter-spacing:-.03em}
+.tag{color:#12181e;padding:3px 10px;border-radius:15px;text-transform:uppercase}
+.tag.match{background:var(--mint)}.t,footer{color:var(--fog)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+code{display:block;font-size:clamp(15px,2vw,20px);overflow-wrap:anywhere;margin-top:4px}
+#why{margin:12px 0 0;color:#e3ebf5}footer{margin-top:20px}#diff{border-top:1px solid #405064;padding-top:14px}
+@media(max-width:550px){.pair{grid-template-columns:1fr}#rail{gap:4px}button{font-size:12px;height:42px}section{padding:16px}header,footer,.t{font-size:12px}}
+</style>
+<main>
+<header><span>FRAMECHECK / REPLAY 01</span><span>LOCKSTEP v1 · SEED 73</span></header>
+<h1>Same finish. Four ticks apart.</h1>
+<p>Two runs end on the same checksum. Inspect the commands and verified states to see what a final comparison misses.</p>
+<div class="row t"><label for="scrub">Select a tick</label><span>← → to scrub with the slider</span></div>
+<div id="rail" role="group" aria-label="Replay ticks"></div>
+<input type="range" id="scrub" min="1" max="12" value="4">
+<section aria-live="polite">
+<div class="row"><h2 id="tick"></h2><span id="status" class="tag"></span></div>
+<div class="pair"><div><div class="t">BASELINE</div><code id="left"></code></div>
+<div><div class="t">CANDIDATE</div><code id="right"></code></div></div>
+<div class="t" id="diff"></div><code id="field"></code><p id="why"></p>
+</section>
+<footer><span>12 verified tick pairs · Linux / C++20</span><a href="evidence/timeline.tsv">Raw data</a><a href="evidence/rejected.log">Rejected checksum</a></footer>
+</main>
+<script>
+const rows=__ROWS__;
+const el=id=>document.getElementById(id);
+const notes={
+  'match':'Both runs have the same commands and checksum at this tick.',
+  'input-only':'The extra command refers to unit 888, which does not exist. The engine ignores it.',
+  'split':'Both attacks target missing units. The engine clears the attack order but keeps each target ID in state.',
+  'drift':'No new order arrives. The target ID from tick 4 is still stored in the unit.',
+  'rejoin':'Both traces now contain the same move. This resets the old target ID and the checksums agree again.'
+};
+function show(tick){
+  const row=rows[tick-1];
+  el('scrub').value=tick;
+  el('tick').textContent='Tick '+tick+' / '+rows.length;
+  el('status').textContent=row.status;
+  el('status').className='tag '+row.status;
+  el('left').textContent=row.baseline;
+  el('right').textContent=row.candidate;
+  el('diff').textContent=row.input_diff||'Identical commands ('+row.left_count+' per run)';
+  el('field').textContent=row.state_diff||'Checksums agree';
+  el('why').textContent=notes[row.status];
+  [...el('rail').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===tick)));
+}
+rows.forEach((r,i)=>{
+  const b=document.createElement('button');
+  b.className=r.status;b.textContent=r.tick;
+  b.setAttribute('aria-label','Tick '+r.tick+', '+r.status);
+  b.onclick=()=>show(i+1);
+  el('rail').appendChild(b);
+});
+el('scrub').oninput=event=>show(Number(event.target.value));
+show(4);
+</script>
+</html>
