@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>EdgeBench / CPU calibration</title>
+<style>
+body{margin:0 auto;max-width:860px;padding:5vw;background:#f1f4f2;color:#142b29;
+font:16px/1.6 system-ui;font-variant-numeric:tabular-nums}
+header{letter-spacing:.13em;color:#146149;font-weight:700;font-size:13px}
+h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.04em;line-height:1.15;margin:.45em 0}
+h2{font-size:19px;margin:0 0 14px}section,details{margin:20px 0;background:white;
+padding:clamp(16px,4vw,30px);border-radius:15px;border:1px solid #dce6df}
+table{width:100%;text-align:right;border-collapse:collapse}div,pre{overflow:auto}
+th,td{padding:10px;border-bottom:1px solid #e8ebe9}th:first-child{text-align:left}
+ol{padding:0}li{display:grid;grid-template-columns:2em 1fr 7em;align-items:center;gap:10px}
+meter{width:100%;height:20px}b{text-align:right}small,span{color:#486360}summary{cursor:pointer}
+</style><main><header>EDGEBENCH / PASSED</header>
+<h1>CPU calibration</h1><p>No AI model ran. Each sample compresses and decompresses a fixed buffer, then checks every byte. These measurements cannot predict model speed.</p><section><h2>Measured samples</h2><div><table><thead>
+        <tr><th>Metric</th><th>p50</th><th>p95</th><th>Mean</th><th>SD</th></tr></thead>
+        <tbody><tr><th>elapsed_ms</th><td>29.632</td><td>32.184</td><td>30.057</td><td>1.189</td></tr><tr><th>input_mib_per_s</th><td>34.278</td><td>35.856</td><td>34.363</td><td>1.335</td></tr></tbody></table></div></section>
+        <section><h2>Elapsed time per run</h2><ol><li><span>01</span><meter min="0" max="32.18358" value="28.761235"></meter><b>28.761 ms</b></li><li><span>02</span><meter min="0" max="32.18358" value="32.18358"></meter><b>32.184 ms</b></li><li><span>03</span><meter min="0" max="32.18358" value="30.332303"></meter><b>30.332 ms</b></li><li><span>04</span><meter min="0" max="32.18358" value="30.084754"></meter><b>30.085 ms</b></li><li><span>05</span><meter min="0" max="32.18358" value="28.838984"></meter><b>28.839 ms</b></li><li><span>06</span><meter min="0" max="32.18358" value="28.948174"></meter><b>28.948 ms</b></li><li><span>07</span><meter min="0" max="32.18358" value="29.631595"></meter><b>29.632 ms</b></li><li><span>08</span><meter min="0" max="32.18358" value="28.958431"></meter><b>28.958 ms</b></li><li><span>09</span><meter min="0" max="32.18358" value="31.599268"></meter><b>31.599 ms</b></li><li><span>10</span><meter min="0" max="32.18358" value="31.23268"></meter><b>31.233 ms</b></li></ol>
+        <small>Bars start at zero and end at the slowest run. Warmups excluded.</small></section>
+<details><summary>Workload and environment</summary><pre>{
+  &quot;schema&quot;: &quot;edgebench/1&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;mode&quot;: &quot;calibrate&quot;,
+  &quot;environment&quot;: {
+    &quot;os&quot;: &quot;Linux&quot;,
+    &quot;kernel&quot;: &quot;6.18.64&quot;,
+    &quot;arch&quot;: &quot;x86_64&quot;,
+    &quot;cpu&quot;: &quot;INTEL(R) XEON(R) PLATINUM 8573C&quot;,
+    &quot;logical_cpus&quot;: 9,
+    &quot;affinity_cpus&quot;: 9,
+    &quot;cgroup_cpu_cores&quot;: null,
+    &quot;cgroup_memory_limit_bytes&quot;: null,
+    &quot;drm_vendor_ids&quot;: null,
+    &quot;python&quot;: &quot;3.12.16&quot;,
+    &quot;timer&quot;: &quot;perf_counter_ns&quot;
+  },
+  &quot;config&quot;: {
+    &quot;warmups&quot;: 2,
+    &quot;repeats&quot;: 10,
+    &quot;concurrency&quot;: 1,
+    &quot;batch_size&quot;: 1
+  },
+  &quot;status&quot;: &quot;passed&quot;,
+  &quot;workload&quot;: {
+    &quot;name&quot;: &quot;zlib-roundtrip&quot;,
+    &quot;runtime&quot;: &quot;1.4&quot;,
+    &quot;level&quot;: 6,
+    &quot;bytes&quot;: 1081344,
+    &quot;input_crc32&quot;: &quot;3a05c981&quot;
+  },
+  &quot;client_process_peak_rss_bytes&quot;: 23330816
+}</pre></details>
+</main></html>
