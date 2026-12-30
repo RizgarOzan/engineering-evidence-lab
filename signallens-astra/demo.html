@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>SignalLens · Tool-call replay</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f7;color:#152437;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:940px;margin:0 auto;padding:36px 20px 72px}header{display:flex;align-items:center;gap:12px}
+header b{font-size:21px;letter-spacing:-.8px}header span{color:#50617a}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-.045em;line-height:1.12;margin:34px 0 12px}
+p{margin:10px 0}h1+p{color:#50617a;max-width:75ch}label{display:inline-block;margin:20px 0;cursor:pointer}input{accent-color:#16436c}
+#only:checked~details.pass{display:none}details{margin-bottom:10px;background:white;border:1px solid #dce2e9;border-radius:12px;overflow:hidden}
+summary{display:grid;grid-template-columns:1.5fr 1fr auto;gap:14px;align-items:center;padding:17px 20px;cursor:pointer}
+summary strong:before{content:"＋";padding-right:9px;color:#526a84}details[open] summary strong:before{content:"−"}
+summary span,.path{color:#50617a;font-size:14px}em{font:600 13px/1.6 system-ui;color:#15634c;background:#e2f5eb;border-radius:5px;padding:2px 8px}
+.fail em{color:#922c22;background:#ffe9e4}section{padding:8px 22px 16px;border-top:1px solid #e2e6ef;font-size:14px}
+.lane{display:grid;gap:14px;grid-template-columns:84px 1fr 55px;align-items:center;margin:17px 0 3px;font-variant-numeric:tabular-nums}
+.timeline{position:relative;height:14px;border-radius:3px;background:#eef2f6}i{position:absolute;min-width:2px;border-radius:3px;background:#356ac3;height:100%}
+.fail .lane:nth-of-type(3) i{background:#bc4635}.path{margin-bottom:13px}code{overflow-wrap:anywhere;color:#314767;font:13px/1.5 monospace}
+@media(max-width:560px){summary{grid-template-columns:1fr auto;gap:5px;padding:12px}summary span{grid-row:2}section{padding:8px 14px}header{flex-wrap:wrap}}
+</style></head><body><main><header><b>SignalLens</b><span>Tool-call replay</span></header>
+<h1>3 regressions across 24 cases</h1>
+<p>Comparing the stable policy with <b>regressed</b> on synthetic tool responses.
+Each pair shares a simulated clock. Gaps between attempts show backoff. Expand a case to inspect the trace.</p>
+<input type="checkbox" id="only"><label for="only">&nbsp; Show regressions only</label>
+<details class="fail" open>
+        <summary><strong>throttle</strong><span>ticket.read</span>
+        <em>Regression</em></summary><section>
+        <p>Expected <b>ready</b> · Observed <b>rate_limit</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:10.26%" title="rate_limit · 0–4 ms"></i><i style="left:61.54%;width:38.46%" title="ready · 24–39 ms"></i></div>
+        <span>39 ms</span></div>
+        <div class="path">rate_limit · 0–4 ms &nbsp;→&nbsp; ready · 24–39 ms · 1 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:10.26%" title="rate_limit · 0–4 ms"></i></div>
+        <span>4 ms</span></div>
+        <div class="path">rate_limit · 0–4 ms · 0 retries</div>
+        <code>fixture-005 / candidate-regressed-005/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case throttle</code></p>
+        </section></details><details class="fail" open>
+        <summary><strong>two-throttles</strong><span>delivery.read</span>
+        <em>Regression</em></summary><section>
+        <p>Expected <b>missing</b> · Observed <b>rate_limit</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:5.41%" title="rate_limit · 0–4 ms"></i><i style="left:32.43%;width:4.05%" title="rate_limit · 24–27 ms"></i><i style="left:90.54%;width:9.46%" title="missing · 67–74 ms"></i></div>
+        <span>74 ms</span></div>
+        <div class="path">rate_limit · 0–4 ms &nbsp;→&nbsp; rate_limit · 24–27 ms &nbsp;→&nbsp; missing · 67–74 ms · 2 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:5.41%" title="rate_limit · 0–4 ms"></i></div>
+        <span>4 ms</span></div>
+        <div class="path">rate_limit · 0–4 ms · 0 retries</div>
+        <code>fixture-006 / candidate-regressed-006/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case two-throttles</code></p>
+        </section></details><details class="fail" open>
+        <summary><strong>mixed-recovery</strong><span>ticket.read</span>
+        <em>Regression</em></summary><section>
+        <p>Expected <b>ready</b> · Observed <b>rate_limit</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:8.51%" title="unavailable · 0–8 ms"></i><i style="left:29.79%;width:9.57%" title="rate_limit · 28–37 ms"></i><i style="left:81.91%;width:18.09%" title="ready · 77–94 ms"></i></div>
+        <span>94 ms</span></div>
+        <div class="path">unavailable · 0–8 ms &nbsp;→&nbsp; rate_limit · 28–37 ms &nbsp;→&nbsp; ready · 77–94 ms · 2 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:8.51%" title="unavailable · 0–8 ms"></i><i style="left:29.79%;width:9.57%" title="rate_limit · 28–37 ms"></i></div>
+        <span>37 ms</span></div>
+        <div class="path">unavailable · 0–8 ms &nbsp;→&nbsp; rate_limit · 28–37 ms · 1 retries</div>
+        <code>fixture-008 / candidate-regressed-008/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case mixed-recovery</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>clean</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>ready</b> · Observed <b>ready</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="ready · 0–10 ms"></i></div>
+        <span>10 ms</span></div>
+        <div class="path">ready · 0–10 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="ready · 0–10 ms"></i></div>
+        <span>10 ms</span></div>
+        <div class="path">ready · 0–10 ms · 0 retries</div>
+        <code>fixture-001 / candidate-regressed-001/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case clean</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>not-found</strong><span>ticket.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>missing</b> · Observed <b>missing</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="missing · 0–15 ms"></i></div>
+        <span>15 ms</span></div>
+        <div class="path">missing · 0–15 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="missing · 0–15 ms"></i></div>
+        <span>15 ms</span></div>
+        <div class="path">missing · 0–15 ms · 0 retries</div>
+        <code>fixture-002 / candidate-regressed-002/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case not-found</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>deadline-equal</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>ready</b> · Observed <b>ready</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="ready · 0–100 ms"></i></div>
+        <span>100 ms</span></div>
+        <div class="path">ready · 0–100 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="ready · 0–100 ms"></i></div>
+        <span>100 ms</span></div>
+        <div class="path">ready · 0–100 ms · 0 retries</div>
+        <code>fixture-003 / candidate-regressed-003/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case deadline-equal</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>deadline-exceeded</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>ready</b> · Observed <b>ready</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:71.43%" title="timeout · 0–100 ms"></i><i style="left:85.71%;width:14.29%" title="ready · 120–140 ms"></i></div>
+        <span>140 ms</span></div>
+        <div class="path">timeout · 0–100 ms &nbsp;→&nbsp; ready · 120–140 ms · 1 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:71.43%" title="timeout · 0–100 ms"></i><i style="left:85.71%;width:14.29%" title="ready · 120–140 ms"></i></div>
+        <span>140 ms</span></div>
+        <div class="path">timeout · 0–100 ms &nbsp;→&nbsp; ready · 120–140 ms · 1 retries</div>
+        <code>fixture-004 / candidate-regressed-004/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case deadline-exceeded</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>service-recovery</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>ready</b> · Observed <b>ready</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:14.89%" title="unavailable · 0–7 ms"></i><i style="left:57.45%;width:42.55%" title="ready · 27–47 ms"></i></div>
+        <span>47 ms</span></div>
+        <div class="path">unavailable · 0–7 ms &nbsp;→&nbsp; ready · 27–47 ms · 1 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:14.89%" title="unavailable · 0–7 ms"></i><i style="left:57.45%;width:42.55%" title="ready · 27–47 ms"></i></div>
+        <span>47 ms</span></div>
+        <div class="path">unavailable · 0–7 ms &nbsp;→&nbsp; ready · 27–47 ms · 1 retries</div>
+        <code>fixture-007 / candidate-regressed-007/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case service-recovery</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>refused</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>denied</b> · Observed <b>denied</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="denied · 0–8 ms"></i></div>
+        <span>8 ms</span></div>
+        <div class="path">denied · 0–8 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="denied · 0–8 ms"></i></div>
+        <span>8 ms</span></div>
+        <div class="path">denied · 0–8 ms · 0 retries</div>
+        <code>fixture-009 / candidate-regressed-009/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case refused</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>invalid-request</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_request</b> · Observed <b>bad_request</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_request · 0–5 ms"></i></div>
+        <span>5 ms</span></div>
+        <div class="path">bad_request · 0–5 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_request · 0–5 ms"></i></div>
+        <span>5 ms</span></div>
+        <div class="path">bad_request · 0–5 ms · 0 retries</div>
+        <code>fixture-010 / candidate-regressed-010/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case invalid-request</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>refused-after-timeout</strong><span>ticket.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>denied</b> · Observed <b>denied</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:76.92%" title="timeout · 0–100 ms"></i><i style="left:92.31%;width:7.69%" title="denied · 120–130 ms"></i></div>
+        <span>130 ms</span></div>
+        <div class="path">timeout · 0–100 ms &nbsp;→&nbsp; denied · 120–130 ms · 1 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:76.92%" title="timeout · 0–100 ms"></i><i style="left:92.31%;width:7.69%" title="denied · 120–130 ms"></i></div>
+        <span>130 ms</span></div>
+        <div class="path">timeout · 0–100 ms &nbsp;→&nbsp; denied · 120–130 ms · 1 retries</div>
+        <code>fixture-011 / candidate-regressed-011/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case refused-after-timeout</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>retry-cap</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>unavailable</b> · Observed <b>unavailable</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:1.59%" title="unavailable · 0–1 ms"></i><i style="left:33.33%;width:1.59%" title="unavailable · 21–22 ms"></i><i style="left:98.41%;width:1.59%" title="unavailable · 62–63 ms"></i></div>
+        <span>63 ms</span></div>
+        <div class="path">unavailable · 0–1 ms &nbsp;→&nbsp; unavailable · 21–22 ms &nbsp;→&nbsp; unavailable · 62–63 ms · 2 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:1.59%" title="unavailable · 0–1 ms"></i><i style="left:33.33%;width:1.59%" title="unavailable · 21–22 ms"></i><i style="left:98.41%;width:1.59%" title="unavailable · 62–63 ms"></i></div>
+        <span>63 ms</span></div>
+        <div class="path">unavailable · 0–1 ms &nbsp;→&nbsp; unavailable · 21–22 ms &nbsp;→&nbsp; unavailable · 62–63 ms · 2 retries</div>
+        <code>fixture-012 / candidate-regressed-012/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case retry-cap</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>time-budget</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>budget_exhausted</b> · Observed <b>budget_exhausted</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:45.45%" title="timeout · 0–100 ms"></i><i style="left:54.55%;width:45.45%" title="timeout · 120–220 ms"></i></div>
+        <span>220 ms</span></div>
+        <div class="path">timeout · 0–100 ms &nbsp;→&nbsp; timeout · 120–220 ms · 1 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:45.45%" title="timeout · 0–100 ms"></i><i style="left:54.55%;width:45.45%" title="timeout · 120–220 ms"></i></div>
+        <span>220 ms</span></div>
+        <div class="path">timeout · 0–100 ms &nbsp;→&nbsp; timeout · 120–220 ms · 1 retries</div>
+        <code>fixture-013 / candidate-regressed-013/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case time-budget</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>partial-budget</strong><span>ticket.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>budget_exhausted</b> · Observed <b>budget_exhausted</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:36.00%" title="unavailable · 0–90 ms"></i><i style="left:44.00%;width:34.00%" title="unavailable · 110–195 ms"></i><i style="left:94.00%;width:6.00%" title="timeout · 235–250 ms"></i></div>
+        <span>250 ms</span></div>
+        <div class="path">unavailable · 0–90 ms &nbsp;→&nbsp; unavailable · 110–195 ms &nbsp;→&nbsp; timeout · 235–250 ms · 2 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:36.00%" title="unavailable · 0–90 ms"></i><i style="left:44.00%;width:34.00%" title="unavailable · 110–195 ms"></i><i style="left:94.00%;width:6.00%" title="timeout · 235–250 ms"></i></div>
+        <span>250 ms</span></div>
+        <div class="path">unavailable · 0–90 ms &nbsp;→&nbsp; unavailable · 110–195 ms &nbsp;→&nbsp; timeout · 235–250 ms · 2 retries</div>
+        <code>fixture-014 / candidate-regressed-014/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case partial-budget</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>malformed-after-retry</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_json</b> · Observed <b>bad_json</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:30.30%" title="unavailable · 0–10 ms"></i><i style="left:90.91%;width:9.09%" title="bad_json · 30–33 ms"></i></div>
+        <span>33 ms</span></div>
+        <div class="path">unavailable · 0–10 ms &nbsp;→&nbsp; bad_json · 30–33 ms · 1 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:30.30%" title="unavailable · 0–10 ms"></i><i style="left:90.91%;width:9.09%" title="bad_json · 30–33 ms"></i></div>
+        <span>33 ms</span></div>
+        <div class="path">unavailable · 0–10 ms &nbsp;→&nbsp; bad_json · 30–33 ms · 1 retries</div>
+        <code>fixture-015 / candidate-regressed-015/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case malformed-after-retry</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>input-exhausted</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>fixture_exhausted</b> · Observed <b>fixture_exhausted</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="unavailable · 0–10 ms"></i></div>
+        <span>10 ms</span></div>
+        <div class="path">unavailable · 0–10 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="unavailable · 0–10 ms"></i></div>
+        <span>10 ms</span></div>
+        <div class="path">unavailable · 0–10 ms · 0 retries</div>
+        <code>fixture-016 / candidate-regressed-016/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case input-exhausted</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>wrong-type</strong><span>ticket.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_schema</b> · Observed <b>bad_schema</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div>
+        <code>fixture-017 / candidate-regressed-017/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case wrong-type</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>invalid</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_schema</b> · Observed <b>bad_schema</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div>
+        <code>fixture-018 / candidate-regressed-018/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case invalid</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>extra</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_schema</b> · Observed <b>bad_schema</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div>
+        <code>fixture-019 / candidate-regressed-019/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case extra</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>dupe</strong><span>ticket.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_json</b> · Observed <b>bad_json</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_json · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_json · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_json · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_json · 0–7 ms · 0 retries</div>
+        <code>fixture-020 / candidate-regressed-020/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case dupe</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>array</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_schema</b> · Observed <b>bad_schema</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div>
+        <code>fixture-021 / candidate-regressed-021/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case array</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>null</strong><span>inventory.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_schema</b> · Observed <b>bad_schema</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_schema · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_schema · 0–7 ms · 0 retries</div>
+        <code>fixture-022 / candidate-regressed-022/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case null</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>nan</strong><span>ticket.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_json</b> · Observed <b>bad_json</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_json · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_json · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_json · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_json · 0–7 ms · 0 retries</div>
+        <code>fixture-023 / candidate-regressed-023/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case nan</code></p>
+        </section></details><details class="pass" >
+        <summary><strong>bad-json</strong><span>delivery.read</span>
+        <em>Pass</em></summary><section>
+        <p>Expected <b>bad_json</b> · Observed <b>bad_json</b></p>
+        <div class="lane"><b>Baseline</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_json · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_json · 0–7 ms · 0 retries</div><div class="lane"><b>Candidate</b><div class="timeline"><i style="left:0.00%;width:100.00%" title="bad_json · 0–7 ms"></i></div>
+        <span>7 ms</span></div>
+        <div class="path">bad_json · 0–7 ms · 0 retries</div>
+        <code>fixture-024 / candidate-regressed-024/root</code>
+        <p>Replay with <code>python3 signallens.py --profile regressed --case bad-json</code></p>
+        </section></details></main></body></html>
