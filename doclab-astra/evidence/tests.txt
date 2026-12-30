@@ -1,0 +1,16 @@
+test_determinism_and_perturbations (test_doclab.Experiment.test_determinism_and_perturbations) ... ok
+test_disjoint_groups_and_ids (test_doclab.Experiment.test_disjoint_groups_and_ids) ... ok
+test_micro_f1_and_missed_error (test_doclab.Experiment.test_micro_f1_and_missed_error) ... ok
+test_recorded_results_recompute (test_doclab.Experiment.test_recorded_results_recompute) ... ok
+test_tesseract_live_dev_clean_and_sideways (test_doclab.Experiment.test_tesseract_live_dev_clean_and_sideways) ... ok
+test_invalid_or_stale_change_refused (test_doclab.Review.test_invalid_or_stale_change_refused) ... ok
+test_patch_separate_from_prediction (test_doclab.Review.test_patch_separate_from_prediction) ... ok
+test_bad_date_and_bad_shape (test_doclab.Validation.test_bad_date_and_bad_shape) ... ok
+test_low_confidence_and_duplicate_key (test_doclab.Validation.test_low_confidence_and_duplicate_key) ... ok
+test_malformed_image_fails_cli (test_doclab.Validation.test_malformed_image_fails_cli) ... ok
+test_money_is_exact (test_doclab.Validation.test_money_is_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.902s
+
+OK
