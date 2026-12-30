@@ -1,0 +1,6 @@
+5000 paired ticks, 1 peak commands per tick per run, one warm-up
+Wall time includes startup, parsing, comparison and TSV generation to /dev/null.
+.build/framecheck: seven runs (ns) [7251396, 7712670, 7067290, 7837543, 8990354, 7253212, 7216755]
+Median 1450.6 ns per paired tick
+.build/engine-check: seven runs (ns) [47362875, 49989237, 152703823, 49431079, 77198993, 47416636, 47472108]
+Median 9886.2 ns per paired tick
