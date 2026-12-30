@@ -116,7 +116,7 @@
         "edgebench-astra/digits/infer.js": "bb4cb7bc3ecf52bbbc04592f7d80527dbc708e449dd4bf70fd0d91b246d8f6f3",
         "edgebench-astra/digits/screen.js": "f1eeacc678f11e0731c25ec83ad99ca52cc5c27b3f2bc2afc296676cef49c216"
       },
-      "sourceSha256": "b341590d86ea117d70a6bc04132c6694c53f31e320f067696af0473f5124d9b8",
+      "sourceSha256": "771a6a56a7e82ce1e9a760b82e25dbd13127c2c2a507c384deadfec45fdb4cc4",
       "image": "edgebench.jpg",
       "imageSha256": "097ea80e27d9687b16b9581e8145cba9dd0fb49aa312cf5599ad667d127a9864",
       "viewport": {
