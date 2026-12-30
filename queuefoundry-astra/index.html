@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QueueFoundry | Crash replay</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f1eb;color:#132c31;margin:0;font:17px/1.45 system-ui}
+main{max-width:760px;margin:auto;padding:42px 5%}header,footer,small,time{font:600 13px/1.55 monospace}
+header{display:flex;justify-content:space-between;color:#116654;flex-wrap:wrap;gap:6px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.055em;margin:32px 0 15px}
+section{margin:28px 0;border-top:2px solid #183832}details{border-bottom:1px solid #9db6af}
+summary{cursor:pointer;display:grid;grid-template-columns:50px 1fr auto 16px;gap:6px;align-items:center;padding:16px 0}
+summary:after{content:'+'}details[open] summary:after{content:'−'}
+details p{margin:0 28px 18px 56px;font-size:15px;color:#39585a}small{padding:1px 7px;border-radius:4px;background:#d4e6dd}
+time{color:#116654}details:nth-child(4) small{background:#f6d8b2}a{color:#116654}
+</style><main><header><span>QUEUEFOUNDRY / 01</span><span>OFFLINE REPLAY · SIMULATED DELIVERY</span></header>
+<h1>3 attempts.<br>1 provider receipt.</h1>
+What happens if a worker dies between a successful delivery and its acknowledgement?
+<section><details open><summary><time>+00s</time>
+      <strong>Redrive approved</strong><small>G0</small></summary>
+      <p>The original source ID is reserved. A repeated approval returns false.</p></details><details open><summary><time>+01s</time>
+      <strong>First worker claims the job</strong><small>G1</small></summary>
+      <p>Only the current generation may update the queue.</p></details><details open><summary><time>+02s</time>
+      <strong>A temporary failure</strong><small>G1</small></summary>
+      <p>A two-second delay lets the job become claimable at t+4.</p></details><details open><summary><time>+04s</time>
+      <strong>Receipt committed, worker lost</strong><small>G2</small></summary>
+      <p>The mock provider commits to its own database. The child then exits with code 42 before acknowledging the job.</p></details><details open><summary><time>+14s</time>
+      <strong>The lease runs out</strong><small>G2</small></summary>
+      <p>The queue still has no acknowledgement. A new claim observes the expired grant.</p></details><details open><summary><time>+14s</time>
+      <strong>Same key, fresh lease</strong><small>G3</small></summary>
+      <p>The mock provider sees the existing receipt. The queue rejects generation 2’s late write.</p></details><details open><summary><time>+16s</time>
+      <strong>Acknowledgement committed</strong><small>G3</small></summary>
+      <p>Generation 3 finishes the job. Repeating an approval cannot reset its state.</p></details></section>
+<footer>Logical seconds · G = lease generation · <a href="evidence/demo.json">View raw trace</a></footer></main></html>
