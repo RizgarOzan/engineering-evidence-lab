@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "metrics": [
+    {"name": "mae", "unit": "ticks", "atol": "0.005", "rtol": "0.01"},
+    {"name": "max_error", "unit": "ticks", "atol": "0", "rtol": "0"}
+  ]
+}

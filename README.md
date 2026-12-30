@@ -10,6 +10,10 @@ Original AI-assisted learning prototypes with reproducible synthetic engineering
 | [FrameCheck](framecheck-astra/README.md) | `cd framecheck-astra && make check` | 7 standalone and 8 engine-linked checks, actual C++20 build |
 | [EdgeBench](edgebench-astra/README.md) | `cd edgebench-astra && python3 -B -m unittest -v` | 14 tests, 10 CPU-only calibration rows; no local inference |
 
-All 83 standalone tests were independently rerun by the coordinating assistant across 30–31 December 2026. The HTML files show actual local run reports; they do not provide a live backend. Python/SQLite, Tesseract and C++20, with CPU-only calibration. PostgreSQL, Go, OpenTelemetry, inference and production systems were not validated.
+| [Safety Eval](safety-eval-astra/README.md) | `cd safety-eval-astra && python3 -B -m unittest -v` | 15 tests, 660 held-out synthetic cases, 177 reviews vs. 165 budget, 2 false-safe / 255 holds, 131 false-deny / 405 eligible; [report](safety-eval-astra/demo/index.html) |
+| [PolicyGate](policygate-astra/README.md) | `cd policygate-astra && python3 -B -m unittest -v` | 15 tests, 18 audit events, 2 committed local mock writes, concurrent replay deduplicated; [report](policygate-astra/index.html) |
+| [Research Audit](research-audit-astra/README.md) | `cd research-audit-astra && python3 -B -m unittest -v` | 15 tests, 9 synthetic scenarios, 17 actual CLI calls, reproducibility and content-addressed manifests; [report](research-audit-astra/evidence/report.html) |
+
+All 128 standalone tests were independently rerun by the coordinating assistant across 30–31 December 2026 (83 in the first wave and 45 in the three safety/research prototypes). The additional prototypes use simulated scores, synthetic fixtures, and local mock operations; no real AI model, account, production system or research publication is claimed. The HTML files show actual local run reports; they do not provide a live backend. Python/SQLite, Tesseract and C++20, with CPU-only calibration. PostgreSQL, Go, OpenTelemetry, inference and production systems were not validated.
 
 Open the [live evidence browser](https://rizgarozan.github.io/engineering-evidence-lab/), or open `index.html` locally. Each project has an implementation, tests, recorded runs and technical walkthrough. No private data, production claims or paid services.

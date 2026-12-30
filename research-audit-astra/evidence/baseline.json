@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "seed": 41,
+  "config": {
+    "estimator": "upper_median_bias",
+    "sensor": "synthetic"
+  },
+  "source_sha256": "28a3d4d41734548a91b981f663c8364ddeec2b51423ee7ab9e3a643cd382762d",
+  "data": [
+    {
+      "id": "sensor-00",
+      "split": "train",
+      "features": [
+        490
+      ],
+      "target": 497
+    },
+    {
+      "id": "sensor-01",
+      "split": "train",
+      "features": [
+        440
+      ],
+      "target": 447
+    },
+    {
+      "id": "sensor-02",
+      "split": "train",
+      "features": [
+        336
+      ],
+      "target": 343
+    },
+    {
+      "id": "sensor-03",
+      "split": "train",
+      "features": [
+        270
+      ],
+      "target": 277
+    },
+    {
+      "id": "sensor-04",
+      "split": "train",
+      "features": [
+        494
+      ],
+      "target": 501
+    },
+    {
+      "id": "sensor-05",
+      "split": "train",
+      "features": [
+        691
+      ],
+      "target": 698
+    },
+    {
+      "id": "sensor-06",
+      "split": "train",
+      "features": [
+        806
+      ],
+      "target": 813
+    },
+    {
+      "id": "sensor-07",
+      "split": "train",
+      "features": [
+        390
+      ],
+      "target": 397
+    },
+    {
+      "id": "sensor-08",
+      "split": "test",
+      "features": [
+        666
+      ],
+      "target": 672
+    },
+    {
+      "id": "sensor-09",
+      "split": "test",
+      "features": [
+        383
+      ],
+      "target": 388
+    },
+    {
+      "id": "sensor-10",
+      "split": "test",
+      "features": [
+        492
+      ],
+      "target": 500
+    },
+    {
+      "id": "sensor-11",
+      "split": "test",
+      "features": [
+        972
+      ],
+      "target": 977
+    },
+    {
+      "id": "sensor-12",
+      "split": "test",
+      "features": [
+        849
+      ],
+      "target": 855
+    },
+    {
+      "id": "sensor-13",
+      "split": "test",
+      "features": [
+        881
+      ],
+      "target": 890
+    },
+    {
+      "id": "sensor-14",
+      "split": "test",
+      "features": [
+        690
+      ],
+      "target": 696
+    },
+    {
+      "id": "sensor-15",
+      "split": "test",
+      "features": [
+        109
+      ],
+      "target": 118
+    }
+  ],
+  "metrics": [
+    {
+      "name": "mae",
+      "unit": "ticks",
+      "value": "1.5"
+    },
+    {
+      "name": "max_error",
+      "unit": "ticks",
+      "value": "2"
+    }
+  ]
+}

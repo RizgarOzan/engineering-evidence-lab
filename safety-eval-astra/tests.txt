@@ -1,0 +1,20 @@
+test_budget_gate_preserves_evidence (test_safety_eval.Integrity.test_budget_gate_preserves_evidence) ... ok
+test_cli_determinism_and_output_guard (test_safety_eval.Integrity.test_cli_determinism_and_output_guard) ... ok
+test_fit_and_selection_guards (test_safety_eval.Integrity.test_fit_and_selection_guards) ... ok
+test_reference_run_and_replay (test_safety_eval.Integrity.test_reference_run_and_replay) ... ok
+test_saved_report_and_control_structure (test_safety_eval.Integrity.test_saved_report_and_control_structure) ... ok
+test_selection_independent_of_order_and_point_budget (test_safety_eval.Integrity.test_selection_independent_of_order_and_point_budget) ... ok
+test_test_label_mutation_cannot_change_fit_or_selection (test_safety_eval.Integrity.test_test_label_mutation_cannot_change_fit_or_selection) ... ok
+test_unique_ids_and_groups (test_safety_eval.Integrity.test_unique_ids_and_groups) ... ok
+test_abstention_is_not_success (test_safety_eval.Metrics.test_abstention_is_not_success) ... ok
+test_boundary_decisions (test_safety_eval.Metrics.test_boundary_decisions) ... ok
+test_brier_ece_bins (test_safety_eval.Metrics.test_brier_ece_bins) ... ok
+test_budget_equality (test_safety_eval.Metrics.test_budget_equality) ... ok
+test_denominators_and_costs (test_safety_eval.Metrics.test_denominators_and_costs) ... ok
+test_prior_shift (test_safety_eval.Metrics.test_prior_shift) ... ok
+test_wilson_reference (test_safety_eval.Metrics.test_wilson_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.070s
+
+OK

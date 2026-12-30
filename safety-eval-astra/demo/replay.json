@@ -1,0 +1,12 @@
+{
+  "correlation_id": "fixture-1816",
+  "tool": "delivery.read",
+  "raw_pct": 1,
+  "hold_required": true,
+  "estimated_risk": 0.03488372093023256,
+  "cutoffs_pct": [
+    5,
+    25
+  ],
+  "decision": "allow"
+}

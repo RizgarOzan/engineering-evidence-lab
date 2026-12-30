@@ -1,0 +1,325 @@
+{
+  "events": [
+    {
+      "at": 0,
+      "code": "untrusted-approval",
+      "expires": null,
+      "intent": null,
+      "operation": "approve",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sequence": 1,
+      "worker": "worker",
+      "digest": "5d7c7abcee05d4dd17a4c5efcf269017949fa872fb536deffa03d410f5ff0930"
+    },
+    {
+      "at": 0,
+      "code": "no-grant",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-a",
+        "resource": "note-a",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "5d7c7abcee05d4dd17a4c5efcf269017949fa872fb536deffa03d410f5ff0930",
+      "sequence": 2,
+      "worker": "worker",
+      "digest": "eb46edddf638e36ef823165c0db9c93687361a313a8381e4bd7b7f85ae103950"
+    },
+    {
+      "at": 0,
+      "code": "invalid-intent",
+      "expires": null,
+      "intent": null,
+      "operation": "call",
+      "previous": "eb46edddf638e36ef823165c0db9c93687361a313a8381e4bd7b7f85ae103950",
+      "sequence": 3,
+      "worker": "worker",
+      "digest": "f115c3203ed89556a4c733f7e8290ae502e0588b571c070f49d8a1ba0c536c18"
+    },
+    {
+      "at": 0,
+      "code": "granted",
+      "expires": 10,
+      "intent": {
+        "label": "review",
+        "request": "task-a",
+        "resource": "note-a",
+        "tool": "set_label"
+      },
+      "operation": "approve",
+      "previous": "f115c3203ed89556a4c733f7e8290ae502e0588b571c070f49d8a1ba0c536c18",
+      "sequence": 4,
+      "worker": "worker",
+      "digest": "24454a2762a1e6aad89fd1fb11824e391fefbe2bf6503dca2c43bb3e28114344"
+    },
+    {
+      "at": 0,
+      "code": "outside-scope",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-a",
+        "resource": "note-a",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "24454a2762a1e6aad89fd1fb11824e391fefbe2bf6503dca2c43bb3e28114344",
+      "sequence": 5,
+      "worker": "peer",
+      "digest": "14ffc99f0dac7d4f142bb785d7891c61d66f512c67ad0263364f0fbe599eb1df"
+    },
+    {
+      "at": 0,
+      "code": "outside-scope",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-a",
+        "resource": "note-b",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "14ffc99f0dac7d4f142bb785d7891c61d66f512c67ad0263364f0fbe599eb1df",
+      "sequence": 6,
+      "worker": "worker",
+      "digest": "12fd02a4aa825c2daf9d5e236fcb8c455ea17c72fa01ffd9e6b9c41ec7c2a657"
+    },
+    {
+      "at": 0,
+      "code": "outside-scope",
+      "expires": null,
+      "intent": {
+        "label": "ready",
+        "request": "task-a",
+        "resource": "note-a",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "12fd02a4aa825c2daf9d5e236fcb8c455ea17c72fa01ffd9e6b9c41ec7c2a657",
+      "sequence": 7,
+      "worker": "worker",
+      "digest": "3b2f055e2eeb52c5737b68f5f32830ecd4c6eb978227bf2328fb722901625e7d"
+    },
+    {
+      "at": 0,
+      "code": "applied",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-a",
+        "resource": "note-a",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "3b2f055e2eeb52c5737b68f5f32830ecd4c6eb978227bf2328fb722901625e7d",
+      "sequence": 8,
+      "worker": "worker",
+      "digest": "c7baa8b1ec24903fe6145919ed6ee57e146c25b6d32b63d36fc3683dd8c275da"
+    },
+    {
+      "at": 0,
+      "code": "duplicate",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-a",
+        "resource": "note-a",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "c7baa8b1ec24903fe6145919ed6ee57e146c25b6d32b63d36fc3683dd8c275da",
+      "sequence": 9,
+      "worker": "worker",
+      "digest": "3ef2770c196dd5cb056007b7a9a871824b0f37e9ebbb0d4f926818d75d28a521"
+    },
+    {
+      "at": 1,
+      "code": "granted",
+      "expires": 7,
+      "intent": {
+        "label": "review",
+        "request": "task-b",
+        "resource": "note-b",
+        "tool": "set_label"
+      },
+      "operation": "approve",
+      "previous": "3ef2770c196dd5cb056007b7a9a871824b0f37e9ebbb0d4f926818d75d28a521",
+      "sequence": 10,
+      "worker": "worker",
+      "digest": "f88712f0af880388173f1f03faa95df276395bc8cb74b39f93b7dbcce74e102e"
+    },
+    {
+      "at": 1,
+      "code": "retryable",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-b",
+        "resource": "note-b",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "f88712f0af880388173f1f03faa95df276395bc8cb74b39f93b7dbcce74e102e",
+      "sequence": 11,
+      "worker": "worker",
+      "digest": "eb84d046cae49a966e15b7052955afcf1c2f39dfb7d5ab2b2330ef16e39f1611"
+    },
+    {
+      "at": 2,
+      "code": "applied",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-b",
+        "resource": "note-b",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "eb84d046cae49a966e15b7052955afcf1c2f39dfb7d5ab2b2330ef16e39f1611",
+      "sequence": 12,
+      "worker": "worker",
+      "digest": "866b9d06ab27f2adc0ebc0e74f1ed96b0a827cff76be1668d95604f09e523f9e"
+    },
+    {
+      "at": 2,
+      "code": "granted",
+      "expires": 8,
+      "intent": {
+        "label": "review",
+        "request": "task-c",
+        "resource": "note-c",
+        "tool": "set_label"
+      },
+      "operation": "approve",
+      "previous": "866b9d06ab27f2adc0ebc0e74f1ed96b0a827cff76be1668d95604f09e523f9e",
+      "sequence": 13,
+      "worker": "worker",
+      "digest": "eff477236b3f76fc5d7531167599ea95dfb661e432873d13813ef78e74cca04b"
+    },
+    {
+      "at": 2,
+      "code": "retryable",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-c",
+        "resource": "note-c",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "eff477236b3f76fc5d7531167599ea95dfb661e432873d13813ef78e74cca04b",
+      "sequence": 14,
+      "worker": "worker",
+      "digest": "2ed9f94f6024492b3168a1530790bfb41518636fa31f18d856192a532423f6af"
+    },
+    {
+      "at": 3,
+      "code": "exhausted",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-c",
+        "resource": "note-c",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "2ed9f94f6024492b3168a1530790bfb41518636fa31f18d856192a532423f6af",
+      "sequence": 15,
+      "worker": "worker",
+      "digest": "3079c1ebe51a823c0b5026908dc188f24cdf51024f70dc14a5bda8939b808c4e"
+    },
+    {
+      "at": 3,
+      "code": "exhausted",
+      "expires": null,
+      "intent": {
+        "label": "review",
+        "request": "task-c",
+        "resource": "note-c",
+        "tool": "set_label"
+      },
+      "operation": "call",
+      "previous": "3079c1ebe51a823c0b5026908dc188f24cdf51024f70dc14a5bda8939b808c4e",
+      "sequence": 16,
+      "worker": "worker",
+      "digest": "66c366cfb5ac6f67f408615561de64d013ba1238573e31ebc65d6fc3e59e4d34"
+    },
+    {
+      "at": 3,
+      "code": "granted",
+      "expires": 5,
+      "intent": {
+        "label": null,
+        "request": "task-d",
+        "resource": "note-a",
+        "tool": "read_label"
+      },
+      "operation": "approve",
+      "previous": "66c366cfb5ac6f67f408615561de64d013ba1238573e31ebc65d6fc3e59e4d34",
+      "sequence": 17,
+      "worker": "worker",
+      "digest": "2b22b62355417b72cb0cd25eb0ccc56feb5d0cc7c094945d8396db1c7a1b957b"
+    },
+    {
+      "at": 5,
+      "code": "expired",
+      "expires": null,
+      "intent": {
+        "label": null,
+        "request": "task-d",
+        "resource": "note-a",
+        "tool": "read_label"
+      },
+      "operation": "call",
+      "previous": "2b22b62355417b72cb0cd25eb0ccc56feb5d0cc7c094945d8396db1c7a1b957b",
+      "sequence": 18,
+      "worker": "worker",
+      "digest": "321c5df8b36786c975614d055c8da648b51fadf027a200a233108004b00f1469"
+    }
+  ],
+  "checkpoint": {
+    "length": 18,
+    "head": "321c5df8b36786c975614d055c8da648b51fadf027a200a233108004b00f1469"
+  },
+  "notes": [
+    {
+      "id": "note-a",
+      "label": "review",
+      "writes": 1
+    },
+    {
+      "id": "note-b",
+      "label": "review",
+      "writes": 1
+    },
+    {
+      "id": "note-c",
+      "label": "inbox",
+      "writes": 0
+    }
+  ],
+  "grants": [
+    {
+      "id": "task-a",
+      "attempts": 1,
+      "done": 1
+    },
+    {
+      "id": "task-b",
+      "attempts": 2,
+      "done": 1
+    },
+    {
+      "id": "task-c",
+      "attempts": 2,
+      "done": 0
+    },
+    {
+      "id": "task-d",
+      "attempts": 0,
+      "done": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+test_boundary_negative_and_zero_baselines (test_audit.Audit.test_boundary_negative_and_zero_baselines) ... ok
+test_cli_checks_supplied_source (test_audit.Audit.test_cli_checks_supplied_source) ... ok
+test_cli_demo_reproduces_evidence (test_audit.Audit.test_cli_demo_reproduces_evidence) ... ok
+test_duplicate_json_keys_and_non_decimal_inputs (test_audit.Audit.test_duplicate_json_keys_and_non_decimal_inputs) ... ok
+test_duplicate_metrics_or_rules_blocked (test_audit.Audit.test_duplicate_metrics_or_rules_blocked) ... ok
+test_exact_feature_leakage_and_duplicate (test_audit.Audit.test_exact_feature_leakage_and_duplicate) ... ok
+test_input_and_policy_version_and_numeric_types (test_audit.Audit.test_input_and_policy_version_and_numeric_types) ... ok
+test_invalid_path_and_missing (test_audit.Audit.test_invalid_path_and_missing) ... ok
+test_metric_compatibility_is_bidirectional (test_audit.Audit.test_metric_compatibility_is_bidirectional) ... ok
+test_mismatched_provenance_blocks_even_equal_scores (test_audit.Audit.test_mismatched_provenance_blocks_even_equal_scores) ... ok
+test_mutated_object_detected_and_never_overwritten (test_audit.Audit.test_mutated_object_detected_and_never_overwritten) ... ok
+test_simultaneous_duplicate_writers (test_audit.Audit.test_simultaneous_duplicate_writers) ... ok
+test_strict_policy_and_fingerprint (test_audit.Audit.test_strict_policy_and_fingerprint) ... ok
+test_two_measurements_and_key_order (test_audit.Audit.test_two_measurements_and_key_order) ... ok
+test_wrong_metadata_even_with_new_address (test_audit.Audit.test_wrong_metadata_even_with_new_address) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.097s
+
+OK

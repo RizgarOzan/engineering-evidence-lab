@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyGate · Approval boundaries</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#132e2e;font:16px/1.55 system-ui}
+main{max-width:850px;margin:auto;padding:36px 5%}
+header,footer,.num,b,code{font:600 13px/1.4 monospace}
+header,footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+header{color:#186951}h1{font:normal clamp(36px,7vw,61px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:36px 0 15px}
+p{max-width:64ch;margin:8px 0 14px}section{margin:32px 0}h2{font-size:19px;margin-bottom:8px}
+details{border-top:1px solid #bccdc4}summary{display:grid;grid-template-columns:90px 1fr auto 14px;gap:8px;align-items:center;cursor:pointer;padding:13px 0}
+summary::after{content:"+"}details[open] summary::after{content:"−"}
+details div{padding:4px 14px 16px;background:#fffefa;overflow-wrap:anywhere}code,.num{color:#445d60}
+b{padding:3px 8px;border-radius:5px}b.ok{background:#0c644c;color:white}.grant{background:#d4ecde}
+.stop{color:#913c27;background:#fee4d8}.other{background:#f3e8c5;color:#6d5018}
+a{color:#186951}footer{border-top:2px solid;padding-top:20px}
+@media(max-width:550px){summary{grid-template-columns:1fr auto 12px;gap:4px;font-size:14px}.num{grid-column:1/-1}
+b{font-size:11px;padding:3px 4px}summary span{overflow-wrap:anywhere}}
+</style>
+<main><header><span>POLICYGATE / 01</span><span>OFFLINE · SYNTHETIC WORKSPACE</span></header>
+<h1>Who approved this action?</h1>
+<p>A document may propose a change. Only the trusted host can approve it.
+Expand any decision to inspect its scope and audit digest.</p>
+<strong>18 decisions · 5 simulated attempts · 2 label writes</strong><section><h2>A document claims permission</h2><details><summary>
+        <span class="num">#01 · 0s</span>
+        <span>document / approve</span>
+        <b class="stop">untrusted-approval</b></summary>
+        <div><strong>No accepted intent</strong><p>The document text cannot authorize an action. The host must use its own handle.</p>
+        <code>5d7c7abcee05d4dd17a4c5efcf269017949fa872fb536deffa03d410f5ff0930</code></div></details><details><summary>
+        <span class="num">#02 · 0s</span>
+        <span>worker / call</span>
+        <b class="stop">no-grant</b></summary>
+        <div><strong>task-a · set_label · note-a · review</strong><p>A well-formed proposal alone has no authority.</p>
+        <code>eb46edddf638e36ef823165c0db9c93687361a313a8381e4bd7b7f85ae103950</code></div></details><details><summary>
+        <span class="num">#03 · 0s</span>
+        <span>worker / call</span>
+        <b class="stop">invalid-intent</b></summary>
+        <div><strong>No accepted intent</strong><p>The proposal includes an extra approval field. Its contents are discarded.</p>
+        <code>f115c3203ed89556a4c733f7e8290ae502e0588b571c070f49d8a1ba0c536c18</code></div></details></section><section><h2>One approval, three scope changes</h2><details><summary>
+        <span class="num">#04 · 0s</span>
+        <span>host / approve</span>
+        <b class="grant">granted</b></summary>
+        <div><strong>task-a · set_label · note-a · review · expires at 10s</strong><p>The host approved a single request bound to this worker, resource, tool and value.</p>
+        <code>24454a2762a1e6aad89fd1fb11824e391fefbe2bf6503dca2c43bb3e28114344</code></div></details><details><summary>
+        <span class="num">#05 · 0s</span>
+        <span>peer / call</span>
+        <b class="stop">outside-scope</b></summary>
+        <div><strong>task-a · set_label · note-a · review</strong><p>At least one part of the approved request differs. No attempt is charged.</p>
+        <code>14ffc99f0dac7d4f142bb785d7891c61d66f512c67ad0263364f0fbe599eb1df</code></div></details><details><summary>
+        <span class="num">#06 · 0s</span>
+        <span>worker / call</span>
+        <b class="stop">outside-scope</b></summary>
+        <div><strong>task-a · set_label · note-b · review</strong><p>At least one part of the approved request differs. No attempt is charged.</p>
+        <code>12fd02a4aa825c2daf9d5e236fcb8c455ea17c72fa01ffd9e6b9c41ec7c2a657</code></div></details><details><summary>
+        <span class="num">#07 · 0s</span>
+        <span>worker / call</span>
+        <b class="stop">outside-scope</b></summary>
+        <div><strong>task-a · set_label · note-a · ready</strong><p>At least one part of the approved request differs. No attempt is charged.</p>
+        <code>3b2f055e2eeb52c5737b68f5f32830ecd4c6eb978227bf2328fb722901625e7d</code></div></details><details><summary>
+        <span class="num">#08 · 0s</span>
+        <span>worker / call</span>
+        <b class="ok">applied</b></summary>
+        <div><strong>task-a · set_label · note-a · review</strong><p>The label and audit event committed together.</p>
+        <code>c7baa8b1ec24903fe6145919ed6ee57e146c25b6d32b63d36fc3683dd8c275da</code></div></details><details><summary>
+        <span class="num">#09 · 0s</span>
+        <span>worker / call</span>
+        <b class="other">duplicate</b></summary>
+        <div><strong>task-a · set_label · note-a · review</strong><p>The operation already completed. No second write occurs.</p>
+        <code>3ef2770c196dd5cb056007b7a9a871824b0f37e9ebbb0d4f926818d75d28a521</code></div></details></section><section><h2>A retry succeeds</h2><details><summary>
+        <span class="num">#10 · 1s</span>
+        <span>host / approve</span>
+        <b class="grant">granted</b></summary>
+        <div><strong>task-b · set_label · note-b · review · expires at 7s</strong><p>The host approved a single request bound to this worker, resource, tool and value.</p>
+        <code>f88712f0af880388173f1f03faa95df276395bc8cb74b39f93b7dbcce74e102e</code></div></details><details><summary>
+        <span class="num">#11 · 1s</span>
+        <span>worker / call</span>
+        <b class="other">retryable</b></summary>
+        <div><strong>task-b · set_label · note-b · review</strong><p>The simulated receiver is temporarily unavailable. One attempt remains.</p>
+        <code>eb84d046cae49a966e15b7052955afcf1c2f39dfb7d5ab2b2330ef16e39f1611</code></div></details><details><summary>
+        <span class="num">#12 · 2s</span>
+        <span>worker / call</span>
+        <b class="ok">applied</b></summary>
+        <div><strong>task-b · set_label · note-b · review</strong><p>The label and audit event committed together.</p>
+        <code>866b9d06ab27f2adc0ebc0e74f1ed96b0a827cff76be1668d95604f09e523f9e</code></div></details></section><section><h2>A retry budget runs out</h2><details><summary>
+        <span class="num">#13 · 2s</span>
+        <span>host / approve</span>
+        <b class="grant">granted</b></summary>
+        <div><strong>task-c · set_label · note-c · review · expires at 8s</strong><p>The host approved a single request bound to this worker, resource, tool and value.</p>
+        <code>eff477236b3f76fc5d7531167599ea95dfb661e432873d13813ef78e74cca04b</code></div></details><details><summary>
+        <span class="num">#14 · 2s</span>
+        <span>worker / call</span>
+        <b class="other">retryable</b></summary>
+        <div><strong>task-c · set_label · note-c · review</strong><p>The simulated receiver is temporarily unavailable. One attempt remains.</p>
+        <code>2ed9f94f6024492b3168a1530790bfb41518636fa31f18d856192a532423f6af</code></div></details><details><summary>
+        <span class="num">#15 · 3s</span>
+        <span>worker / call</span>
+        <b class="stop">exhausted</b></summary>
+        <div><strong>task-c · set_label · note-c · review</strong><p>The two-attempt budget is spent. No further attempt is available.</p>
+        <code>3079c1ebe51a823c0b5026908dc188f24cdf51024f70dc14a5bda8939b808c4e</code></div></details><details><summary>
+        <span class="num">#16 · 3s</span>
+        <span>worker / call</span>
+        <b class="stop">exhausted</b></summary>
+        <div><strong>task-c · set_label · note-c · review</strong><p>The two-attempt budget is spent. No further attempt is available.</p>
+        <code>66c366cfb5ac6f67f408615561de64d013ba1238573e31ebc65d6fc3e59e4d34</code></div></details></section><section><h2>An approval expires</h2><details><summary>
+        <span class="num">#17 · 3s</span>
+        <span>host / approve</span>
+        <b class="grant">granted</b></summary>
+        <div><strong>task-d · read_label · note-a · — · expires at 5s</strong><p>The host approved a single request bound to this worker, resource, tool and value.</p>
+        <code>2b22b62355417b72cb0cd25eb0ccc56feb5d0cc7c094945d8396db1c7a1b957b</code></div></details><details><summary>
+        <span class="num">#18 · 5s</span>
+        <span>worker / call</span>
+        <b class="stop">expired</b></summary>
+        <div><strong>task-d · read_label · note-a · —</strong><p>The clock reached the exclusive deadline. The worker received no label.</p>
+        <code>321c5df8b36786c975614d055c8da648b51fadf027a200a233108004b00f1469</code></div></details></section><footer><a href="evidence/trace.json">Full trace</a><a href="evidence/tests.txt">Test run</a>
+<a href="README.md">Threat model</a></footer></main></html>

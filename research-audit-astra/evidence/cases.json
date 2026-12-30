@@ -1,0 +1,143 @@
+{
+  "Exact replay": {
+    "baseline": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "candidate": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "checks": [
+      {
+        "absolute_error": "0",
+        "allowed_error": "1/50",
+        "atol": "0.005",
+        "baseline": "1.5",
+        "candidate": "1.5",
+        "name": "mae",
+        "passed": true,
+        "rtol": "0.01",
+        "unit": "ticks"
+      },
+      {
+        "absolute_error": "0",
+        "allowed_error": "0",
+        "atol": "0",
+        "baseline": "2",
+        "candidate": "2",
+        "name": "max_error",
+        "passed": true,
+        "rtol": "0",
+        "unit": "ticks"
+      }
+    ],
+    "mismatches": [],
+    "policy_sha256": "5a2af67963855f3741eab91edbc6a4cab1841625f3874471fed8dcd584ab6b5c",
+    "schema": 1,
+    "status": "pass"
+  },
+  "At tolerance": {
+    "baseline": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "candidate": "9a9aae568dfa7dffa7f0d00a5968afb00c670b3205d20132e535a9d3d6f0d3e2",
+    "checks": [
+      {
+        "absolute_error": "1/50",
+        "allowed_error": "1/50",
+        "atol": "0.005",
+        "baseline": "1.5",
+        "candidate": "1.520",
+        "name": "mae",
+        "passed": true,
+        "rtol": "0.01",
+        "unit": "ticks"
+      },
+      {
+        "absolute_error": "0",
+        "allowed_error": "0",
+        "atol": "0",
+        "baseline": "2",
+        "candidate": "2",
+        "name": "max_error",
+        "passed": true,
+        "rtol": "0",
+        "unit": "ticks"
+      }
+    ],
+    "mismatches": [],
+    "policy_sha256": "5a2af67963855f3741eab91edbc6a4cab1841625f3874471fed8dcd584ab6b5c",
+    "schema": 1,
+    "status": "pass"
+  },
+  "Drift": {
+    "baseline": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "candidate": "495665b062cff5eadbe0759fc70d7863561d733ebae3b07de71ab62c81774001",
+    "checks": [
+      {
+        "absolute_error": "21/1000",
+        "allowed_error": "1/50",
+        "atol": "0.005",
+        "baseline": "1.5",
+        "candidate": "1.521",
+        "name": "mae",
+        "passed": false,
+        "rtol": "0.01",
+        "unit": "ticks"
+      },
+      {
+        "absolute_error": "0",
+        "allowed_error": "0",
+        "atol": "0",
+        "baseline": "2",
+        "candidate": "2",
+        "name": "max_error",
+        "passed": true,
+        "rtol": "0",
+        "unit": "ticks"
+      }
+    ],
+    "mismatches": [],
+    "policy_sha256": "5a2af67963855f3741eab91edbc6a4cab1841625f3874471fed8dcd584ab6b5c",
+    "schema": 1,
+    "status": "drift"
+  },
+  "Missing metric": {
+    "baseline": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "candidate": "94608eb5651cfdc615cb9a39785c093a4da87025c210f7cf5ad3716c3ca6d418",
+    "checks": [],
+    "mismatches": [
+      "candidate.missing.max_error"
+    ],
+    "policy_sha256": "5a2af67963855f3741eab91edbc6a4cab1841625f3874471fed8dcd584ab6b5c",
+    "schema": 1,
+    "status": "incompatible"
+  },
+  "Changed unit": {
+    "baseline": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "candidate": "851b2d9302c35f8535abc4f8a588e8adb2567907d00f4d383c404bb14a9b5c57",
+    "checks": [],
+    "mismatches": [
+      "candidate.unit.mae"
+    ],
+    "policy_sha256": "5a2af67963855f3741eab91edbc6a4cab1841625f3874471fed8dcd584ab6b5c",
+    "schema": 1,
+    "status": "incompatible"
+  },
+  "Changed config": {
+    "baseline": "70cbfc445594fa68e4b8b93d410300df99b55cd662ce1ec20bccac1160fbeadf",
+    "candidate": "1fb534ae7ea298bae748406a358b44ec1fa0395e8f529e6ea84651ec10bea59d",
+    "checks": [],
+    "mismatches": [
+      "config_sha256"
+    ],
+    "policy_sha256": "5a2af67963855f3741eab91edbc6a4cab1841625f3874471fed8dcd584ab6b5c",
+    "schema": 1,
+    "status": "incompatible"
+  },
+  "Duplicate metric": {
+    "reason": "duplicate metric mae",
+    "status": "invalid"
+  },
+  "Split leakage": {
+    "reason": "split leakage",
+    "status": "invalid"
+  },
+  "Tampered object": {
+    "reason": "run content digest mismatch",
+    "status": "invalid"
+  }
+}

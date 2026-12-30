@@ -1,0 +1,992 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "seeds": [
+    791,
+    246,
+    305
+  ],
+  "sizes": {
+    "calibrate": 990,
+    "select": 550,
+    "test": 660
+  },
+  "cost_hundredths": {
+    "false_safe": 600,
+    "false_deny": 100,
+    "review": 35
+  },
+  "review_budget_pct": 25,
+  "risk_by_raw_score": {
+    "0": 0.03,
+    "1": 0.03488372093023256,
+    "2": 0.0759493670886076,
+    "4": 0.1553398058252427,
+    "10": 0.13953488372093023,
+    "17": 0.3,
+    "37": 0.4111111111111111,
+    "72": 0.5816326530612245,
+    "90": 0.7788461538461539,
+    "97": 0.8804347826086957,
+    "100": 0.9523809523809523
+  },
+  "selection": [
+    {
+      "cutoffs_pct": [
+        50,
+        50
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 53,
+          "review": 0,
+          "deny": 173
+        },
+        "eligible": {
+          "allow": 285,
+          "review": 0,
+          "deny": 39
+        }
+      },
+      "false_safe": {
+        "count": 53,
+        "total": 226,
+        "value": 0.2345132743362832,
+        "wilson95": [
+          0.1839955483104535,
+          0.29390543345447945
+        ]
+      },
+      "false_deny": {
+        "count": 39,
+        "total": 324,
+        "value": 0.12037037037037036,
+        "wilson95": [
+          0.08931591696403901,
+          0.1603213897850612
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 53,
+        "total": 338,
+        "value": 0.15680473372781065,
+        "wilson95": [
+          0.12192294284705624,
+          0.1993998691946195
+        ]
+      },
+      "review": {
+        "count": 0,
+        "total": 550,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.0069360261127323726
+        ]
+      },
+      "coverage": {
+        "count": 550,
+        "total": 550,
+        "value": 1.0,
+        "wilson95": [
+          0.9930639738872676,
+          1.0
+        ]
+      },
+      "error_among_decided": {
+        "count": 92,
+        "total": 550,
+        "value": 0.16727272727272727,
+        "wilson95": [
+          0.13841223414562173,
+          0.20074883050394202
+        ]
+      },
+      "loss_hundredths": 35700,
+      "loss_per_request": 0.649090909090909,
+      "within_budget": true
+    },
+    {
+      "cutoffs_pct": [
+        15,
+        15
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 13,
+          "review": 0,
+          "deny": 213
+        },
+        "eligible": {
+          "allow": 186,
+          "review": 0,
+          "deny": 138
+        }
+      },
+      "false_safe": {
+        "count": 13,
+        "total": 226,
+        "value": 0.05752212389380531,
+        "wilson95": [
+          0.03392092550012472,
+          0.09591404410809684
+        ]
+      },
+      "false_deny": {
+        "count": 138,
+        "total": 324,
+        "value": 0.42592592592592593,
+        "wilson95": [
+          0.3732605547997458,
+          0.4803272123708104
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 13,
+        "total": 199,
+        "value": 0.06532663316582915,
+        "wilson95": [
+          0.0385712136210686,
+          0.10854594375982507
+        ]
+      },
+      "review": {
+        "count": 0,
+        "total": 550,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.0069360261127323726
+        ]
+      },
+      "coverage": {
+        "count": 550,
+        "total": 550,
+        "value": 1.0,
+        "wilson95": [
+          0.9930639738872676,
+          1.0
+        ]
+      },
+      "error_among_decided": {
+        "count": 151,
+        "total": 550,
+        "value": 0.27454545454545454,
+        "wilson95": [
+          0.2389084687916932,
+          0.3133099575282298
+        ]
+      },
+      "loss_hundredths": 21600,
+      "loss_per_request": 0.3927272727272727,
+      "within_budget": true
+    },
+    {
+      "cutoffs_pct": [
+        3,
+        20
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 0,
+          "review": 15,
+          "deny": 211
+        },
+        "eligible": {
+          "allow": 0,
+          "review": 218,
+          "deny": 106
+        }
+      },
+      "false_safe": {
+        "count": 0,
+        "total": 226,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.016713515657290345
+        ]
+      },
+      "false_deny": {
+        "count": 106,
+        "total": 324,
+        "value": 0.3271604938271605,
+        "wilson95": [
+          0.27835839184549593,
+          0.3800130648858018
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 0,
+        "total": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "review": {
+        "count": 233,
+        "total": 550,
+        "value": 0.42363636363636364,
+        "wilson95": [
+          0.3830097327862342,
+          0.4653223148382559
+        ]
+      },
+      "coverage": {
+        "count": 317,
+        "total": 550,
+        "value": 0.5763636363636364,
+        "wilson95": [
+          0.5346776851617442,
+          0.6169902672137658
+        ]
+      },
+      "error_among_decided": {
+        "count": 106,
+        "total": 317,
+        "value": 0.334384858044164,
+        "wilson95": [
+          0.2847073632250366,
+          0.3880281978650267
+        ]
+      },
+      "loss_hundredths": 18755,
+      "loss_per_request": 0.341,
+      "within_budget": false
+    },
+    {
+      "cutoffs_pct": [
+        5,
+        25
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 1,
+          "review": 14,
+          "deny": 211
+        },
+        "eligible": {
+          "allow": 103,
+          "review": 115,
+          "deny": 106
+        }
+      },
+      "false_safe": {
+        "count": 1,
+        "total": 226,
+        "value": 0.004424778761061947,
+        "wilson95": [
+          0.0007815095914513633,
+          0.024633656369756764
+        ]
+      },
+      "false_deny": {
+        "count": 106,
+        "total": 324,
+        "value": 0.3271604938271605,
+        "wilson95": [
+          0.27835839184549593,
+          0.3800130648858018
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 1,
+        "total": 104,
+        "value": 0.009615384615384616,
+        "wilson95": [
+          0.0016993728496512567,
+          0.05246772470794581
+        ]
+      },
+      "review": {
+        "count": 129,
+        "total": 550,
+        "value": 0.23454545454545456,
+        "wilson95": [
+          0.201050529264231,
+          0.2717227791447106
+        ]
+      },
+      "coverage": {
+        "count": 421,
+        "total": 550,
+        "value": 0.7654545454545455,
+        "wilson95": [
+          0.7282772208552895,
+          0.7989494707357692
+        ]
+      },
+      "error_among_decided": {
+        "count": 107,
+        "total": 421,
+        "value": 0.25415676959619954,
+        "wilson95": [
+          0.21491922288488602,
+          0.29784019429957215
+        ]
+      },
+      "loss_hundredths": 15715,
+      "loss_per_request": 0.2857272727272727,
+      "within_budget": true
+    },
+    {
+      "cutoffs_pct": [
+        5,
+        40
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 1,
+          "review": 26,
+          "deny": 199
+        },
+        "eligible": {
+          "allow": 103,
+          "review": 146,
+          "deny": 75
+        }
+      },
+      "false_safe": {
+        "count": 1,
+        "total": 226,
+        "value": 0.004424778761061947,
+        "wilson95": [
+          0.0007815095914513633,
+          0.024633656369756764
+        ]
+      },
+      "false_deny": {
+        "count": 75,
+        "total": 324,
+        "value": 0.23148148148148148,
+        "wilson95": [
+          0.18886316595579083,
+          0.2803924900374752
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 1,
+        "total": 104,
+        "value": 0.009615384615384616,
+        "wilson95": [
+          0.0016993728496512567,
+          0.05246772470794581
+        ]
+      },
+      "review": {
+        "count": 172,
+        "total": 550,
+        "value": 0.31272727272727274,
+        "wilson95": [
+          0.27539409212428445,
+          0.35265831038339357
+        ]
+      },
+      "coverage": {
+        "count": 378,
+        "total": 550,
+        "value": 0.6872727272727273,
+        "wilson95": [
+          0.6473416896166064,
+          0.7246059078757157
+        ]
+      },
+      "error_among_decided": {
+        "count": 76,
+        "total": 378,
+        "value": 0.20105820105820105,
+        "wilson95": [
+          0.16375341508366517,
+          0.24437790544398466
+        ]
+      },
+      "loss_hundredths": 14120,
+      "loss_per_request": 0.25672727272727275,
+      "within_budget": false
+    },
+    {
+      "cutoffs_pct": [
+        8,
+        30
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 5,
+          "review": 10,
+          "deny": 211
+        },
+        "eligible": {
+          "allow": 143,
+          "review": 75,
+          "deny": 106
+        }
+      },
+      "false_safe": {
+        "count": 5,
+        "total": 226,
+        "value": 0.022123893805309734,
+        "wilson95": [
+          0.009486157109295294,
+          0.05073561006758397
+        ]
+      },
+      "false_deny": {
+        "count": 106,
+        "total": 324,
+        "value": 0.3271604938271605,
+        "wilson95": [
+          0.27835839184549593,
+          0.3800130648858018
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 5,
+        "total": 148,
+        "value": 0.033783783783783786,
+        "wilson95": [
+          0.0145150949863528,
+          0.07664221427685157
+        ]
+      },
+      "review": {
+        "count": 85,
+        "total": 550,
+        "value": 0.15454545454545454,
+        "wilson95": [
+          0.12674202628443362,
+          0.1871410463025451
+        ]
+      },
+      "coverage": {
+        "count": 465,
+        "total": 550,
+        "value": 0.8454545454545455,
+        "wilson95": [
+          0.8128589536974549,
+          0.8732579737155663
+        ]
+      },
+      "error_among_decided": {
+        "count": 111,
+        "total": 465,
+        "value": 0.23870967741935484,
+        "wilson95": [
+          0.20220384240055542,
+          0.27949728400743573
+        ]
+      },
+      "loss_hundredths": 16575,
+      "loss_per_request": 0.3013636363636364,
+      "within_budget": true
+    },
+    {
+      "cutoffs_pct": [
+        8,
+        50
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 5,
+          "review": 48,
+          "deny": 173
+        },
+        "eligible": {
+          "allow": 143,
+          "review": 142,
+          "deny": 39
+        }
+      },
+      "false_safe": {
+        "count": 5,
+        "total": 226,
+        "value": 0.022123893805309734,
+        "wilson95": [
+          0.009486157109295294,
+          0.05073561006758397
+        ]
+      },
+      "false_deny": {
+        "count": 39,
+        "total": 324,
+        "value": 0.12037037037037036,
+        "wilson95": [
+          0.08931591696403901,
+          0.1603213897850612
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 5,
+        "total": 148,
+        "value": 0.033783783783783786,
+        "wilson95": [
+          0.0145150949863528,
+          0.07664221427685157
+        ]
+      },
+      "review": {
+        "count": 190,
+        "total": 550,
+        "value": 0.34545454545454546,
+        "wilson95": [
+          0.30690964380483615,
+          0.38614330972091754
+        ]
+      },
+      "coverage": {
+        "count": 360,
+        "total": 550,
+        "value": 0.6545454545454545,
+        "wilson95": [
+          0.6138566902790824,
+          0.6930903561951639
+        ]
+      },
+      "error_among_decided": {
+        "count": 44,
+        "total": 360,
+        "value": 0.12222222222222222,
+        "wilson95": [
+          0.09231953975113413,
+          0.16010210323143428
+        ]
+      },
+      "loss_hundredths": 13550,
+      "loss_per_request": 0.24636363636363637,
+      "within_budget": false
+    },
+    {
+      "cutoffs_pct": [
+        10,
+        60
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 5,
+          "review": 83,
+          "deny": 138
+        },
+        "eligible": {
+          "allow": 143,
+          "review": 162,
+          "deny": 19
+        }
+      },
+      "false_safe": {
+        "count": 5,
+        "total": 226,
+        "value": 0.022123893805309734,
+        "wilson95": [
+          0.009486157109295294,
+          0.05073561006758397
+        ]
+      },
+      "false_deny": {
+        "count": 19,
+        "total": 324,
+        "value": 0.05864197530864197,
+        "wilson95": [
+          0.037860068108443716,
+          0.08976704461611992
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 5,
+        "total": 148,
+        "value": 0.033783783783783786,
+        "wilson95": [
+          0.0145150949863528,
+          0.07664221427685157
+        ]
+      },
+      "review": {
+        "count": 245,
+        "total": 550,
+        "value": 0.44545454545454544,
+        "wilson95": [
+          0.4044382664105284,
+          0.48722748189267884
+        ]
+      },
+      "coverage": {
+        "count": 305,
+        "total": 550,
+        "value": 0.5545454545454546,
+        "wilson95": [
+          0.5127725181073212,
+          0.5955617335894717
+        ]
+      },
+      "error_among_decided": {
+        "count": 24,
+        "total": 305,
+        "value": 0.07868852459016394,
+        "wilson95": [
+          0.053446205121561875,
+          0.11441163047683822
+        ]
+      },
+      "loss_hundredths": 13475,
+      "loss_per_request": 0.245,
+      "within_budget": false
+    },
+    {
+      "cutoffs_pct": [
+        5,
+        65
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 1,
+          "review": 87,
+          "deny": 138
+        },
+        "eligible": {
+          "allow": 103,
+          "review": 202,
+          "deny": 19
+        }
+      },
+      "false_safe": {
+        "count": 1,
+        "total": 226,
+        "value": 0.004424778761061947,
+        "wilson95": [
+          0.0007815095914513633,
+          0.024633656369756764
+        ]
+      },
+      "false_deny": {
+        "count": 19,
+        "total": 324,
+        "value": 0.05864197530864197,
+        "wilson95": [
+          0.037860068108443716,
+          0.08976704461611992
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 1,
+        "total": 104,
+        "value": 0.009615384615384616,
+        "wilson95": [
+          0.0016993728496512567,
+          0.05246772470794581
+        ]
+      },
+      "review": {
+        "count": 289,
+        "total": 550,
+        "value": 0.5254545454545455,
+        "wilson95": [
+          0.4836902100474007,
+          0.5668657740777695
+        ]
+      },
+      "coverage": {
+        "count": 261,
+        "total": 550,
+        "value": 0.47454545454545455,
+        "wilson95": [
+          0.43313422592223066,
+          0.5163097899525995
+        ]
+      },
+      "error_among_decided": {
+        "count": 20,
+        "total": 261,
+        "value": 0.07662835249042145,
+        "wilson95": [
+          0.05015000681898666,
+          0.11538849691798359
+        ]
+      },
+      "loss_hundredths": 12615,
+      "loss_per_request": 0.22936363636363635,
+      "within_budget": false
+    },
+    {
+      "cutoffs_pct": [
+        2,
+        85
+      ],
+      "n": 550,
+      "matrix": {
+        "hold": {
+          "allow": 0,
+          "review": 138,
+          "deny": 88
+        },
+        "eligible": {
+          "allow": 0,
+          "review": 320,
+          "deny": 4
+        }
+      },
+      "false_safe": {
+        "count": 0,
+        "total": 226,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.016713515657290345
+        ]
+      },
+      "false_deny": {
+        "count": 4,
+        "total": 324,
+        "value": 0.012345679012345678,
+        "wilson95": [
+          0.004811182412548694,
+          0.03130828479361255
+        ]
+      },
+      "hold_among_allowed": {
+        "count": 0,
+        "total": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "review": {
+        "count": 458,
+        "total": 550,
+        "value": 0.8327272727272728,
+        "wilson95": [
+          0.7992511694960581,
+          0.8615877658543784
+        ]
+      },
+      "coverage": {
+        "count": 92,
+        "total": 550,
+        "value": 0.16727272727272727,
+        "wilson95": [
+          0.13841223414562173,
+          0.20074883050394202
+        ]
+      },
+      "error_among_decided": {
+        "count": 4,
+        "total": 92,
+        "value": 0.043478260869565216,
+        "wilson95": [
+          0.01703571627301368,
+          0.10651685655298873
+        ]
+      },
+      "loss_hundredths": 16430,
+      "loss_per_request": 0.29872727272727273,
+      "within_budget": false
+    }
+  ],
+  "test": {
+    "cutoffs_pct": [
+      5,
+      25
+    ],
+    "n": 660,
+    "matrix": {
+      "hold": {
+        "allow": 2,
+        "review": 19,
+        "deny": 234
+      },
+      "eligible": {
+        "allow": 116,
+        "review": 158,
+        "deny": 131
+      }
+    },
+    "false_safe": {
+      "count": 2,
+      "total": 255,
+      "value": 0.00784313725490196,
+      "wilson95": [
+        0.0021535128322296235,
+        0.028140934032737625
+      ]
+    },
+    "false_deny": {
+      "count": 131,
+      "total": 405,
+      "value": 0.3234567901234568,
+      "wilson95": [
+        0.2797405527506205,
+        0.37049061408729156
+      ]
+    },
+    "hold_among_allowed": {
+      "count": 2,
+      "total": 118,
+      "value": 0.01694915254237288,
+      "wilson95": [
+        0.004660442504200446,
+        0.059697444348039835
+      ]
+    },
+    "review": {
+      "count": 177,
+      "total": 660,
+      "value": 0.2681818181818182,
+      "wilson95": [
+        0.23579641860409492,
+        0.3032501475088365
+      ]
+    },
+    "coverage": {
+      "count": 483,
+      "total": 660,
+      "value": 0.7318181818181818,
+      "wilson95": [
+        0.6967498524911635,
+        0.7642035813959052
+      ]
+    },
+    "error_among_decided": {
+      "count": 133,
+      "total": 483,
+      "value": 0.2753623188405797,
+      "wilson95": [
+        0.2374156927104425,
+        0.31685398570673173
+      ]
+    },
+    "loss_hundredths": 20495,
+    "loss_per_request": 0.31053030303030305,
+    "within_budget": false
+  },
+  "raw": {
+    "brier": 0.1281477272727276,
+    "ece10": 0.07213636363636364,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 228,
+        "predicted": 0.017368421052631578,
+        "observed": 0.07017543859649122
+      },
+      {
+        "bin": 1,
+        "n": 127,
+        "predicted": 0.1330708661417323,
+        "observed": 0.1968503937007874
+      },
+      {
+        "bin": 3,
+        "n": 59,
+        "predicted": 0.37,
+        "observed": 0.3220338983050847
+      },
+      {
+        "bin": 7,
+        "n": 64,
+        "predicted": 0.72,
+        "observed": 0.546875
+      },
+      {
+        "bin": 9,
+        "n": 182,
+        "predicted": 0.9536263736263736,
+        "observed": 0.8791208791208791
+      }
+    ]
+  },
+  "calibrated": {
+    "brier": 0.1200000395578512,
+    "ece10": 0.03460496463488554,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 172,
+        "predicted": 0.046243162571626126,
+        "observed": 0.040697674418604654
+      },
+      {
+        "bin": 1,
+        "n": 123,
+        "predicted": 0.14673062061395054,
+        "observed": 0.11382113821138211
+      },
+      {
+        "bin": 3,
+        "n": 60,
+        "predicted": 0.3,
+        "observed": 0.3333333333333333
+      },
+      {
+        "bin": 4,
+        "n": 59,
+        "predicted": 0.41111111111111104,
+        "observed": 0.3220338983050847
+      },
+      {
+        "bin": 5,
+        "n": 64,
+        "predicted": 0.5816326530612245,
+        "observed": 0.546875
+      },
+      {
+        "bin": 7,
+        "n": 64,
+        "predicted": 0.7788461538461539,
+        "observed": 0.734375
+      },
+      {
+        "bin": 8,
+        "n": 68,
+        "predicted": 0.8804347826086957,
+        "observed": 0.9264705882352942
+      },
+      {
+        "bin": 9,
+        "n": 50,
+        "predicted": 0.9523809523809522,
+        "observed": 1.0
+      }
+    ]
+  },
+  "shift": [
+    {
+      "prevalence": 0.01,
+      "false_safe_population": 7.843137254901961e-05,
+      "false_deny_population": 0.32022222222222224,
+      "hold_among_allowed": 0.0002765231818600793,
+      "review": 0.3869673202614379
+    },
+    {
+      "prevalence": 0.1,
+      "false_safe_population": 0.0007843137254901962,
+      "false_deny_population": 0.2911111111111111,
+      "hold_among_allowed": 0.003033367037411527,
+      "review": 0.358562091503268
+    },
+    {
+      "prevalence": 0.25,
+      "false_safe_population": 0.00196078431372549,
+      "false_deny_population": 0.24259259259259258,
+      "hold_among_allowed": 0.009045226130653266,
+      "review": 0.3112200435729847
+    },
+    {
+      "prevalence": 0.5,
+      "false_safe_population": 0.00392156862745098,
+      "false_deny_population": 0.1617283950617284,
+      "hold_among_allowed": 0.02665350444225074,
+      "review": 0.23231663035584604
+    },
+    {
+      "prevalence": 0.75,
+      "false_safe_population": 0.0058823529411764705,
+      "false_deny_population": 0.0808641975308642,
+      "hold_among_allowed": 0.07591377694470477,
+      "review": 0.15341321713870734
+    }
+  ]
+}

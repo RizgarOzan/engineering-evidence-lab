@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [dataforge-astra, signallens-astra, queuefoundry-astra, doclab-astra, framecheck-astra, edgebench-astra]
+        project: [dataforge-astra, signallens-astra, queuefoundry-astra, doclab-astra, framecheck-astra, edgebench-astra, safety-eval-astra, policygate-astra, research-audit-astra]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

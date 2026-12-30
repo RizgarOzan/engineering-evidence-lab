@@ -1,0 +1,20 @@
+test_audit_insert_failure_rolls_back_effect_and_attempt (test_policygate.GateTests.test_audit_insert_failure_rolls_back_effect_and_attempt) ... ok
+test_audit_mutation_and_removal_are_blocked (test_policygate.GateTests.test_audit_mutation_and_removal_are_blocked) ... ok
+test_audit_sequence_only_advances_one_step (test_policygate.GateTests.test_audit_sequence_only_advances_one_step) ... ok
+test_authority_cannot_be_supplied_by_text (test_policygate.GateTests.test_authority_cannot_be_supplied_by_text) ... ok
+test_clock_rollback_fails_closed (test_policygate.GateTests.test_clock_rollback_fails_closed) ... ok
+test_expiration_is_exclusive_and_cannot_be_reset (test_policygate.GateTests.test_expiration_is_exclusive_and_cannot_be_reset) ... ok
+test_export_tampering_and_truncation (test_policygate.GateTests.test_export_tampering_and_truncation) ... ok
+test_fixture_is_repeatable (test_policygate.GateTests.test_fixture_is_repeatable) ... ok
+test_parallel_replays_one_effect (test_policygate.GateTests.test_parallel_replays_one_effect) ... ok
+test_read_grant_returns_value_only_once (test_policygate.GateTests.test_read_grant_returns_value_only_once) ... ok
+test_retry_budget_survives_restart (test_policygate.GateTests.test_retry_budget_survives_restart) ... ok
+test_retry_rechecks_expiration (test_policygate.GateTests.test_retry_rechecks_expiration) ... ok
+test_schema_fails_closed (test_policygate.GateTests.test_schema_fails_closed) ... ok
+test_scope_is_exact_and_bad_calls_do_not_consume_grant (test_policygate.GateTests.test_scope_is_exact_and_bad_calls_do_not_consume_grant) ... ok
+test_unknown_note_and_invalid_ttl (test_policygate.GateTests.test_unknown_note_and_invalid_ttl) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.076s
+
+OK
