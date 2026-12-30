@@ -1,0 +1,20 @@
+test_abort_rolls_back_receipts_cursor_and_quarantine (test_dataforge.Pipeline.test_abort_rolls_back_receipts_cursor_and_quarantine) ... ok
+test_changed_offset_preserves_original (test_dataforge.Pipeline.test_changed_offset_preserves_original) ... ok
+test_detect_tampering (test_dataforge.Pipeline.test_detect_tampering) ... ok
+test_empty_and_invalid_batch_size (test_dataforge.Pipeline.test_empty_and_invalid_batch_size) ... ok
+test_full_replay_keeps_all_durable_state (test_dataforge.Pipeline.test_full_replay_keeps_all_durable_state) ... ok
+test_gap_late_delivery_and_independent_sources (test_dataforge.Pipeline.test_gap_late_delivery_and_independent_sources) ... ok
+test_migration_rollback_on_ddl_error (test_dataforge.Pipeline.test_migration_rollback_on_ddl_error) ... ok
+test_missing_projected_record (test_dataforge.Pipeline.test_missing_projected_record) ... ok
+test_readonly_check_never_initializes_or_writes (test_dataforge.Pipeline.test_readonly_check_never_initializes_or_writes) ... ok
+test_schema_drift_and_poison_rows (test_dataforge.Pipeline.test_schema_drift_and_poison_rows) ... ok
+test_subprocess_death_after_checkpoint_before_commit (test_dataforge.Pipeline.test_subprocess_death_after_checkpoint_before_commit) ... ok
+test_two_connections_serialized_writers (test_dataforge.Pipeline.test_two_connections_serialized_writers) ... ok
+test_version_conflicts_and_old_timestamp (test_dataforge.Pipeline.test_version_conflicts_and_old_timestamp) ... ok
+test_fixture_and_html (test_demo.Experiment.test_fixture_and_html) ... ok
+test_partial_group_refused (test_demo.Experiment.test_partial_group_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.114s
+
+OK
