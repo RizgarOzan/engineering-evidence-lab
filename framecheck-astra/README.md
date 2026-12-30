@@ -1,5 +1,7 @@
 # FrameCheck · Detect a desync that disappears
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/framecheck-astra/index.html) · [Project index](../README.md)
+
 Two runs of the same deterministic simulation finish with checksum `632c3f148b0ddb09`. Did they agree along the way? Open [the offline inspector](index.html) and choose ticks 2, 4 and 8.
 
 This C++20 companion to [Lockstep Tactics](https://github.com/RizgarOzan/lockstep-tactics) compares *two separately recorded runs*. The existing engine can already replay a single recording, verify its checksums and name the first divergent state field. FrameCheck uses those capabilities to distinguish a harmless input discrepancy, a period of state divergence and a later recovery. A final-hash comparison would pass this experiment.
@@ -53,7 +55,7 @@ The report target runs both test suites, re-records the pair in memory for a byt
 - Streams, vectors and arrays own their storage through RAII. The comparison buffers both traces and its output so a corrupt final frame cannot leave a plausible partial report. Space scales with ticks, command count and output length. Checksum equality is a diagnostic signal, not proof of identical state or authenticity.
 - [Test log](evidence/test.log) includes 7 standalone tests and 8 engine-linked tests, with malformed-input subcases. [AddressSanitizer and UndefinedBehaviorSanitizer](evidence/sanitizer.log) passed the 8 linked tests. LeakSanitizer could not operate in this environment, so leak detection was disabled. The recorder was built normally.
 - [Benchmark](evidence/benchmark.log) measures the whole process on a deliberately quiet scenario with a maximum of one command per tick per trace. Seven timed runs, one warm-up and 5,000 paired ticks gave median costs of 1.45 µs per pair standalone and 9.89 µs with the engine. These include process startup, file reads and formatting. They are local observations, unsuitable for predicting interactive latency or production throughput.
-- The offline viewer uses native HTML buttons and a keyboard-operable range input. [Node checks](evidence/viewer.log) exercise event handling against a minimal DOM substitute. Chromium was unavailable for layout checks. No Qt, CMake, browser rendering, multi-platform builds or hosted deployment were tested here.
+- The offline viewer uses native HTML buttons and a keyboard-operable range input. [Node checks](evidence/viewer.log) exercise event handling against a minimal DOM substitute. A subsequent live Chromium QA pass on 31 December 2026 rendered the published report and selected tick 8, verifying equal checksums and the rejoin state. No Qt, CMake, or multi-platform builds were tested; the hosted report is static, not the engine running in a browser.
 
 ## Candidate walkthrough
 

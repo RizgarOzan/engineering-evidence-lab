@@ -22,22 +22,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-eng fonts-dejavu-core
           python -m pip install -r doclab-astra/requirements.txt
-      - if: matrix.project == 'doclab-astra'
-        working-directory: doclab-astra
-        run: |
-          python - <<'PYCODE'
-          import json
-          from pathlib import Path
-          from fixtures import originals, receipt, variants
-          report = json.loads(Path("evidence/report.json").read_text())
-          seed = report["seed"]
-          scans = Path("evidence/scans")
-          scans.mkdir(exist_ok=True)
-          for i, (split, group, fields) in enumerate(originals(seed)):
-              for condition, image in variants(receipt(split, fields), seed + i):
-                  image.save(scans / f"{group}-{condition}.png")
-          assert len(list(scans.glob("*.png"))) == 64
-          PYCODE
       - if: matrix.project != 'framecheck-astra'
         working-directory: ${{ matrix.project }}
         run: python -B -m unittest -v
@@ -47,3 +31,17 @@ jobs:
       - if: matrix.project == 'edgebench-astra'
         working-directory: edgebench-astra
         run: python -B verify.py calibration
+      - if: matrix.project == 'doclab-astra'
+        working-directory: doclab-astra
+        run: node check_dashboard.cjs
+      - if: matrix.project == 'framecheck-astra'
+        working-directory: framecheck-astra
+        run: node check_view.mjs
+  artifact-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B tools/check_artifacts.py

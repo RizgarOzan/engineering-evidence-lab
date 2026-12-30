@@ -1,5 +1,7 @@
 # PolicyGate · Who approved this action?
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/policygate-astra/index.html) · [Project index](../README.md)
+
 A document says a change was approved. Can a tool-using agent act on that sentence? This small Python/SQLite experiment separates the source of authority from the content of a tool proposal. A scripted worker can read or label three synthetic notes. Only the trusted host can issue an approval.
 
 Open [the offline walkthrough](index.html), inspect the [18-event trace](evidence/trace.json) or read the [15-test run](evidence/tests.txt). Everything stays local. There is no language model, account access, external tool execution or network connection.

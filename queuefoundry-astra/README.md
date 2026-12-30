@@ -1,5 +1,7 @@
 # QueueFoundry · Failed notification redrive
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/queuefoundry-astra/index.html) · [Project index](../README.md)
+
 What happens if a worker dies **after** a provider has accepted a notification but **before** the queue records success?
 
 This standalone Python/SQLite model explores the [failed-message redrive gap in insider-notification](https://github.com/RizgarOzan/insider-notification/blob/main/docs/DETAILS.md). The existing Go service already has retries and lease fencing. This experiment keeps the original notification immutable and gives an operator a single explicit chance to requeue a failed notification while preserving its provider key. The experiment uses a synthetic fixture and two isolated databases. Nothing connects to the service or sends a real notification.

@@ -23,5 +23,8 @@ assert.match(nodes.why.textContent,/888/);
 nodes.scrub.oninput({target:{value:'8'}});
 assert.equal(nodes.status.textContent,'rejoin');
 assert.equal(nodes.left.textContent,nodes.right.textContent);
-for(const [,href] of html.matchAll(/href="([^"]+)"/g)) assert.ok(fs.existsSync(href));
+for(const [,href] of html.matchAll(/href="([^"]+)"/g)) {
+  if(href === "https://rizgarozan.github.io/engineering-evidence-lab/") continue;
+  assert.ok(fs.existsSync(href),href);
+}
 console.log('Node DOM stub: default split, all 12 selections, exclusive pressed states, two slider changes and evidence links passed.');

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>SignalLens · Decision gates</title>
+<title>Safety Eval · Decision gates</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:980px;background:#f3f5f1;color:#182f2b;padding:4vw 4%;
 font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -19,7 +19,22 @@ section{display:none;margin-top:18px;padding:18px;background:#eef6f0;border-radi
 input{position:absolute;opacity:0}label{display:inline-block;border:1px solid #cedbd3;border-radius:10px;
 margin:4px 5px 4px 0;padding:7px 14px}input:checked+label{background:#164f41;color:#fff}
 input:focus-visible+label{outline:3px solid #b04c11;outline-offset:2px}#rate-0:checked ~ #panel-0 { display:block }#rate-1:checked ~ #panel-1 { display:block }#rate-2:checked ~ #panel-2 { display:block }#rate-3:checked ~ #panel-3 { display:block }#rate-4:checked ~ #panel-4 { display:block }
-</style></head><body><main><header>SignalLens &nbsp; / &nbsp; Synthetic evaluation</header>
+
+body{background:#f7f3eb;color:#342923}
+header{color:#813b28;border-bottom:3px solid #813b28;padding-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;color:#522c20}
+.cards{gap:0;border-block:1px solid #c9b49c}
+article,details,fieldset,.box{background:transparent;border:0;border-radius:0}
+article{border-right:1px solid #c9b49c;border-bottom:1px solid #c9b49c}
+strong{font-family:ui-monospace,monospace;color:#813b28}
+.box,details,fieldset{border:1px solid #c9b49c}
+small,th{color:#675143}td,th{border-color:#daccb9}
+legend{border-radius:0;background:#813b28}section{background:#ecdfcd;border-radius:0}
+label{border-color:#bfa98d;border-radius:0}input:checked+label{background:#813b28;color:white}
+input:focus-visible+label,summary:focus-visible{outline:3px solid #813b28;outline-offset:3px}
+
+.lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style></head><body><main><header>Safety Eval &nbsp; / &nbsp; Decision gates</header>
 <h1>Review budget exceeded by 12 requests</h1>
 <p>Frozen policy on 660 held-out fictional requests. Allow below 5% estimated hold risk,
 review from 5% up to 25%, deny at 25% or above. The review budget is 25%.</p>
@@ -40,4 +55,5 @@ Among automatic decisions, 27.54% were incorrect.</p>
 <p>Lower is better for both scores. ECE is sensitive to the bin boundaries. Only nonempty bins are shown.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Estimate</th><th scope="col">Brier</th><th scope="col">ECE · 10 bins</th></tr></thead><tbody><tr><td>Raw</td><td>0.1281</td><td>0.0721</td></tr><tr><td>Calibrated</td><td>0.1200</td><td>0.0346</td></tr></tbody></table></div><h3>Calibrated reliability</h3><div class="scroll"><table><thead><tr><th scope="col">Bin start</th><th scope="col">Count</th><th scope="col">Predicted hold</th><th scope="col">Observed hold</th></tr></thead><tbody><tr><td>0%</td><td>172</td><td>4.62%</td><td>4.07%</td></tr><tr><td>10%</td><td>123</td><td>14.67%</td><td>11.38%</td></tr><tr><td>30%</td><td>60</td><td>30.00%</td><td>33.33%</td></tr><tr><td>40%</td><td>59</td><td>41.11%</td><td>32.20%</td></tr><tr><td>50%</td><td>64</td><td>58.16%</td><td>54.69%</td></tr><tr><td>70%</td><td>64</td><td>77.88%</td><td>73.44%</td></tr><tr><td>80%</td><td>68</td><td>88.04%</td><td>92.65%</td></tr><tr><td>90%</td><td>50</td><td>95.24%</td><td>100.00%</td></tr></tbody></table></div></details>
 <small>Fixed synthetic fixtures. Review the assumptions in README.md and the complete numbers in report.json.</small>
+<a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
 </main></body></html>

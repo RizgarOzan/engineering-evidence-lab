@@ -1,5 +1,7 @@
 # Research Audit
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/research-audit-astra/evidence/report.html) · [Project index](../README.md)
+
 When two runs disagree, first ask whether they measured the same thing. This offline Python tool checks experiment provenance and metric compatibility before calculating a tolerance decision. A missing metric cannot silently shrink the denominator.
 
 [Offline report](evidence/report.html) · [17 recorded CLI results](evidence/cli.jsonl) · [Machine-readable decisions](evidence/cases.json) · [15 tests](evidence/tests.txt) · [Turkish walkthrough](WALKTHROUGH.tr.md)

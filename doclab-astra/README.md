@@ -1,5 +1,7 @@
 # DocLab • When a confident receipt reader loses a digit
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/doclab-astra/evidence/report.html) · [Project index](../README.md)
+
 A damaged receipt showed a subtotal of **112.52** and tax of **9.00**. Tesseract returned **21.52** for the total with a confidence score of **95.57**. Decimal arithmetic flagged the mismatch. The paired clean scan confirmed **121.52**.
 
 [Open the offline review dashboard](evidence/report.html) after downloading • [Raw results](evidence/report.json) • [Turkish walkthrough](WALKTHROUGH.tr.md)
@@ -16,13 +18,15 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 tesseract --list-langs
 python -B -m unittest -v
+node check_dashboard.cjs # optional, Node.js
+python -B dashboard.py evidence/report.json --public-sample --out public-replay.html
 python -B benchmark.py --seed 57 --out rerun
 python -B extract.py rerun/scans/heldout-00-faded.png
 python -B dashboard.py rerun/report.json
 python -B review.py evidence/report.json evidence/example-patch.json reviewed.json
 ```
 
-Open rerun/report.html locally. The separate [example patch](evidence/example-patch.json) simulates a review by consulting the clean paired image. It was created after scoring. The validated [audit record](evidence/reviewed.json) preserves the previous value and flags. The report and measurements stay immutable. To try the UI, use the first flagged case, inspect the paired clean scan, enter 121.52, give a reason and export. Validate the exported JSON by substituting its path for the example patch and choosing a fresh output filename. The command rejects stale values, unknown cases, invalid schemas and unbalanced totals. A review is a local record, not authenticated approval.
+Open `public-replay.html` for the compact public edition (rebuilt from the existing measurements, no OCR rerun), or `rerun/report.html` for the complete fresh run. Test the full report with `node check_dashboard.cjs rerun/report.html 48`. No generated scan files are required for the unit tests. The regenerated compact payload was compared to the previously published payload in the recorded environment and was identical. A fresh run on 31 Dec 2026 repeated all 128 OCR calls and reproduced the held-out quality totals (148 and 228 exact fields); timings changed. The full 48-scan HTML also passed the Node smoke check. Results may vary across environments. The separate [example patch](evidence/example-patch.json) simulates a review by consulting the clean paired image. It was created after scoring. The validated [audit record](evidence/reviewed.json) preserves the previous value and flags. The report and measurements stay immutable. To try the UI, use the first flagged case, inspect the paired clean scan, enter 121.52, give a reason and export. Validate the exported JSON by substituting its path for the example patch and choosing a fresh output filename. The command rejects stale values, unknown cases, invalid schemas and unbalanced totals. A review is a local record, not authenticated approval.
 
 ## Experiment
 
@@ -52,7 +56,7 @@ Median / nearest-rank p95 latency was 181.351 / 285.289 ms raw and 176.930 / 217
 
 ## Tests, boundaries and provenance
 
-[11 unittest cases](evidence/tests.txt) exercise actual OCR on clean and sideways development scans, bad files, confidence and ambiguity, calendar and amount validation, correction isolation, deterministic fixtures and score recomputation. With Node available, run `node check_dashboard.cjs` for a separate script-flow check using DOM doubles. The Chromium executable was unavailable here. Visual layout and browser download behavior need a real browser check.
+[Original 11 unittest cases](evidence/tests.txt) exercise actual OCR on clean and sideways development scans, bad files, confidence and ambiguity, calendar and amount validation, correction isolation, deterministic fixtures and score recomputation. With Node available, run `node check_dashboard.cjs` for a separate script-flow check using DOM doubles. The published four-scan dashboard was checked in a live Chromium browser on 31 December 2026: the scan rendered, the incorrect total could be edited and a review JSON download was issued. The Node smoke test also checks invalid amounts and reset behavior; the browser download contents were not separately parsed in that session.
 
 The figures only cover two related English layouts, four controlled conditions and synthetic amounts. Arbitrary orientation, multi-page PDFs, hostile uploads, other currencies, locale parsing, background queues, production access control and calibrated confidence are outside scope. The single-image CLI accepts trusted local raster files up to six megapixels. Reports include OCR text and images. Keep real customer content out of this demo. Before wider use, test more vendors split by vendor and source, mixed rotation directions and several confidence thresholds on a dedicated validation set. Compare multiple OCR engines only with untouched independent test data.
 
@@ -60,4 +64,4 @@ All fixture content comes from fixtures.py, with no external customer dataset. T
 
 ## Additional paired evaluation
 
-See [paired bootstrap report](paired_evidence/comparison.md) and [numeric evidence](paired_evidence/comparison.json). 11 additional tests cover pairing and reproducibility (22 total). The result is +33.33 percentage points [29.58, 37.08] in this fixed synthetic mix, or +11.11 [6.11, 16.11] without the fixed sideways condition. No generalization to real receipts.
+See [paired bootstrap report](paired_evidence/comparison.md) and [numeric evidence](paired_evidence/comparison.json). 11 additional tests cover pairing and reproducibility. Two more tests cover the public dashboard reconstruction and wrong-truth rejection (24 total; [latest run](evidence/qa-tests.txt)). The result is +33.33 percentage points [29.58, 37.08] in this fixed synthetic mix, or +11.11 [6.11, 16.11] without the fixed sideways condition. No generalization to real receipts.

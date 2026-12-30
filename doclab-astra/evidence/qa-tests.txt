@@ -1,0 +1,29 @@
+test_determinism_and_perturbations (test_doclab.Experiment.test_determinism_and_perturbations) ... ok
+test_disjoint_groups_and_ids (test_doclab.Experiment.test_disjoint_groups_and_ids) ... ok
+test_micro_f1_and_missed_error (test_doclab.Experiment.test_micro_f1_and_missed_error) ... ok
+test_public_dashboard_from_clean_checkout (test_doclab.Experiment.test_public_dashboard_from_clean_checkout) ... ok
+test_public_dashboard_rejects_wrong_truth (test_doclab.Experiment.test_public_dashboard_rejects_wrong_truth) ... ok
+test_recorded_results_recompute (test_doclab.Experiment.test_recorded_results_recompute) ... ok
+test_tesseract_live_dev_clean_and_sideways (test_doclab.Experiment.test_tesseract_live_dev_clean_and_sideways) ... ok
+test_invalid_or_stale_change_refused (test_doclab.Review.test_invalid_or_stale_change_refused) ... ok
+test_patch_separate_from_prediction (test_doclab.Review.test_patch_separate_from_prediction) ... ok
+test_bad_date_and_bad_shape (test_doclab.Validation.test_bad_date_and_bad_shape) ... ok
+test_low_confidence_and_duplicate_key (test_doclab.Validation.test_low_confidence_and_duplicate_key) ... ok
+test_malformed_image_fails_cli (test_doclab.Validation.test_malformed_image_fails_cli) ... ok
+test_money_is_exact (test_doclab.Validation.test_money_is_exact) ... ok
+test_identical_methods_have_zero_difference (test_paired_eval.Bootstrap.test_identical_methods_have_zero_difference) ... ok
+test_negative_effect_and_denominator (test_paired_eval.Bootstrap.test_negative_effect_and_denominator) ... ok
+test_opposing_conditions_cancel_only_when_sampled_together (test_paired_eval.Bootstrap.test_opposing_conditions_cancel_only_when_sampled_together) ... ok
+test_reproduce_checked_in_results (test_paired_eval.Bootstrap.test_reproduce_checked_in_results) ... ok
+test_seed_and_row_order_invariance (test_paired_eval.Bootstrap.test_seed_and_row_order_invariance) ... ok
+test_mismatched_truth_and_case (test_paired_eval.Pairing.test_mismatched_truth_and_case) ... ok
+test_missing_and_duplicate_variant (test_paired_eval.Pairing.test_missing_and_duplicate_variant) ... ok
+test_missing_method_is_not_a_miss (test_paired_eval.Pairing.test_missing_method_is_not_a_miss) ... ok
+test_missing_ocr_field_is_a_miss (test_paired_eval.Pairing.test_missing_ocr_field_is_a_miss) ... ok
+test_saved_counts_must_agree (test_paired_eval.Pairing.test_saved_counts_must_agree) ... ok
+test_split_or_receipt_leakage (test_paired_eval.Pairing.test_split_or_receipt_leakage) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.202s
+
+OK

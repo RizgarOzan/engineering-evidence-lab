@@ -8,6 +8,7 @@ import unittest
 from pydantic import ValidationError
 
 from benchmark import evaluate, summarize
+from dashboard import build
 from extract import extract, issues, parse_tsv
 from fixtures import originals, receipt, variants
 from review import apply
@@ -88,8 +89,42 @@ class Experiment(unittest.TestCase):
         self.assertEqual(len({r["case"] for r in records}),64)
         self.assertEqual(len({(r["group"],r["split"]) for r in records}),16)
         self.assertEqual(len({r["group"] for r in records}),16)
+        # The public checkout intentionally omits generated PNGs. Reconstruct
+        # the fixture identities and truth instead of requiring ignored files.
+        generated = {}
+        for index, (split, group, truth) in enumerate(originals(report["seed"])):
+            for condition, image in variants(receipt(split, truth), report["seed"] + index):
+                generated[f"{group}-{condition}"] = (group, split, condition, truth)
+                self.assertGreater(image.width * image.height, 0)
+        self.assertEqual(set(generated), {r["case"] for r in records})
         for r in records:
-            self.assertTrue((ROOT/"evidence/scans"/(r["case"]+".png")).is_file())
+            self.assertEqual(generated[r["case"]],
+                             (r["group"], r["split"], r["condition"], r["truth"]))
+
+
+    def test_public_dashboard_from_clean_checkout(self):
+        with tempfile.TemporaryDirectory() as t:
+            target = Path(t) / "public.html"
+            build(ROOT / "evidence/report.json", sample=True, output=target)
+            page = target.read_text()
+            payload = json.loads(page.split("const data=", 1)[1].split(";\nconst get", 1)[0])
+            stored = json.loads((ROOT / "evidence/report.json").read_text())
+            self.assertEqual(payload["scores"], stored["scores"]["heldout"])
+            self.assertEqual({r["case"] for r in payload["rows"]},
+                             {f"heldout-00-{cond}" for cond in ("clean", "skew", "sideways", "faded")})
+            self.assertTrue(all(r["image"] for r in payload["rows"]))
+            self.assertIn("four variants of one original", page)
+
+    def test_public_dashboard_rejects_wrong_truth(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            data = json.loads((ROOT / "evidence/report.json").read_text())
+            next(r for r in data["records"] if r["case"] == "heldout-00-clean")["truth"]["total"] = "0.00"
+            source = root / "report.json"
+            source.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "truth does not match"):
+                build(source, sample=True)
+            self.assertFalse(source.with_suffix(".html").exists())
 
 
 class Review(unittest.TestCase):

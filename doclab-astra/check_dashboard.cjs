@@ -2,7 +2,9 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const html = fs.readFileSync(__dirname+"/evidence/report.html", "utf8");
+const html = fs.readFileSync(process.argv[2] || __dirname+"/evidence/report.html", "utf8");
+const expectedScans = Number(process.argv[3] || 4);
+assert.ok([4,48].includes(expectedScans));
 const code = html.split("<script>")[1].split("</script>")[0];
 const controls = new Map();
 let exported;
@@ -28,7 +30,7 @@ vm.runInNewContext(code,{
   URL: {createObjectURL(){return "blob:mock";},revokeObjectURL(){}},
   setTimeout(fn){fn();}
 });
-assert.equal(get("cases").children.length,48);
+assert.equal(get("cases").children.length,expectedScans);
 assert.equal(get("total").value,"21.52");
 get("note").value="Demo cross-check";
 get("review").onsubmit({preventDefault(){}});
@@ -39,7 +41,7 @@ get("review").onsubmit({preventDefault(){}});
 assert.equal(exported,"heldout-00-faded-review.json");
 assert.equal(patch.before.total,"21.52");
 assert.equal(patch.after.total,"121.52");
-get("cases").value="15";
+get("cases").value=String(expectedScans-1);
 get("cases").onchange();
 assert.equal(get("note").value,"");
-console.log("JS control flow passed: 48 scans, invalid balance rejected, corrected patch prepared, form reset.");
+console.log(`JS control flow passed: ${expectedScans} scans, invalid balance rejected, corrected patch prepared, form reset.`);

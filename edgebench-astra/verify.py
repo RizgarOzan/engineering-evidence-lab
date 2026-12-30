@@ -1,10 +1,41 @@
 """Audit saved calibration artifacts independently of the CLI summary functions."""
 import csv
 import json
+from html.parser import HTMLParser
 import math
 from pathlib import Path
 import statistics
 import sys
+
+
+class ReportRows(HTMLParser):
+    """Read visual evidence without relying on the report generator."""
+    def __init__(self):
+        super().__init__()
+        self.meters = []
+        self.rows = []
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "meter":
+            self.meters.append(dict(attrs))
+        elif tag == "tr":
+            self.row = []
+        elif tag in ("th", "td") and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("th", "td") and self.cell is not None:
+            self.row.append("".join(self.cell).strip())
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
 
 
 def verify(directory):
@@ -12,10 +43,15 @@ def verify(directory):
     if (report["schema"], report["mode"], report["status"]) != ("edgebench/1", "calibrate", "passed"):
         raise ValueError("A completed CPU calibration is required")
     with (directory / "samples.csv").open(encoding="utf-8", newline="") as handle:
-        samples = list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != ["run", "elapsed_ms", "input_mib_per_s"]:
+            raise ValueError("Unexpected CSV schema")
+        samples = list(reader)
     if not len(samples) == len(report["samples"]) == report["config"]["repeats"] or not samples:
         raise ValueError("Invalid sample count")
-    if report["workload"]["input_crc32"] != "3a05c981" or report["workload"]["bytes"] != 1081344:
+    workload = report["workload"]
+    if (workload["name"], workload["level"], workload["bytes"], workload["input_crc32"]) != (
+            "zlib-roundtrip", 6, 1081344, "3a05c981"):
         raise ValueError("Calibration workload changed")
     for run, (raw, sample) in enumerate(zip(samples, report["samples"]), 1):
         if int(raw["run"]) != run or sample["run"] != run:
@@ -36,8 +72,19 @@ def verify(directory):
         if any(not math.isclose(value, report["summary"][field][k]) for k, value in expected.items()):
             raise ValueError("Inconsistent summary")
     page = (directory / "index.html").read_text(encoding="utf-8")
-    if "No AI model ran" not in page or page.count("<meter ") != len(samples):
-        raise ValueError("Missing disclaimer or bars")
+    visual = ReportRows()
+    visual.feed(page)
+    peak = max(float(s["elapsed_ms"]) for s in samples)
+    expected_meters = [(0.0, peak, float(s["elapsed_ms"])) for s in samples]
+    observed_meters = [tuple(float(m[k]) for k in ("min", "max", "value")) for m in visual.meters]
+    if "No AI model ran" not in page or observed_meters != expected_meters:
+        raise ValueError("Missing disclaimer or inconsistent chart samples")
+    expected_rows = [["Metric", "p50", "p95", "Mean", "SD"]]
+    for field in ("elapsed_ms", "input_mib_per_s"):
+        expected_rows.append([field] + [f"{report['summary'][field][k]:.3f}"
+                              for k in ("p50", "p95", "mean", "population_sd")])
+    if visual.rows != expected_rows:
+        raise ValueError("Inconsistent visual summary")
     return len(samples)
 
 

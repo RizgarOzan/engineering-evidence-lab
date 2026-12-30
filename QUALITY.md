@@ -1,0 +1,27 @@
+# Verification and claim boundaries
+
+The evidence reports are case-study artifacts rather than product demos backed by production services. All fixtures are synthetic. An experiment can report a failure even when its implementation tests pass.
+
+## Reproduction checklist
+
+1. Follow the individual README's prerequisites and run its standalone test suite in a fresh checkout.
+2. For a measured result, use the provided command with a fresh output path. Keep the original saved evidence separate. Compare the recorded method and data, not just a headline number.
+3. Run `python -B tools/check_artifacts.py` from the root to verify local links, navigation, and report identity. The root [CI workflow](.github/workflows/checks.yml) reproduces the standalone suite and two Node UI smoke tests. FrameCheck's extra engine-backed suite requires the pinned engine revision; it is separate from the root CI. EdgeBench's CPU verification validates a saved run, rather than asserting the same latency on every machine.
+4. All nine original static reports were opened on the public site in Chromium at desktop width on 31 Dec 2026. Interactions exercised: SignalLens regression filter (3 visible cases), FrameCheck tick 8 rejoin, Safety Eval 75% prevalence scenario, DocLab corrected total and JSON download, and PolicyGate event expansion. The original deployment showed no horizontal overflow at that viewport. Full mobile and accessibility audits have not been performed. The source and saved report designs have been refined separately; see [DESIGN.md](DESIGN.md).
+5. For DocLab, the public example intentionally embeds four variants of one held-out receipt and shows aggregate results from the entire experiment. `dashboard.py --public-sample` regenerates this compact report from saved numeric evidence plus the generator. The full benchmark creates its own scan files; tests do not require unpublished binaries. Run both Node smoke-test variants as documented.
+
+## What can and cannot be inferred
+
+| Case study | Demonstrated | Not demonstrated |
+|---|---|---|
+| DataForge | SQLite transactions, replay and independent SQL reconciliation, synthetic corpus | Real source API, PostgreSQL, production ingestion throughput |
+| QueueFoundry | Process crash, lock, and fenced recovery on a single SQLite host | Real notification delivery, distributed queue or exactly-once external side effects |
+| DocLab | Real Tesseract OCR, exact money validation and paired evaluation | Real customer receipts, general rotation detection, production extraction SLA |
+| FrameCheck | C++20 standalone comparison; earlier independent engine-linked verification with deliberately different inputs | Engine nondeterminism, cryptographic integrity, cross-platform verified benchmark |
+| SignalLens | Deterministic trace differences and deliberately introduced regressions | Real LLM or tool endpoint behavior |
+| Safety Eval | Calibration, threshold selection and held-out synthetic negative results | Actual model safety, calibrated live probabilities, safety guarantees |
+| PolicyGate | Exact in-process authorization and transactional local audit under a stated threat model | Arbitrary Python isolation, network authentication, signature-backed audit |
+| Research Audit | Manifest and compatibility checks, exact tolerance arithmetic and synthetic sensor measurement | Signed provenance, real research reproducibility of arbitrary workloads or evidence of model safety |
+| EdgeBench | Real local CPU calibration, stream parser against mock and loopback responses | Model inference, GPU/phone performance, validated model licensing |
+
+The code, reports and fixture data are provided for inspection. A formal reuse license has not been selected. None of these case studies should be represented as professional employment, independent authorship without AI assistance, or a production service.

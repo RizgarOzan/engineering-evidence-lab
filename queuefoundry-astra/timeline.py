@@ -37,10 +37,25 @@ summary{cursor:pointer;display:grid;grid-template-columns:50px 1fr auto 16px;gap
 summary:after{content:'+'}details[open] summary:after{content:'−'}
 details p{margin:0 28px 18px 56px;font-size:15px;color:#39585a}small{padding:1px 7px;border-radius:4px;background:#d4e6dd}
 time{color:#116654}details:nth-child(4) small{background:#f6d8b2}a{color:#116654}
-</style><main><header><span>QUEUEFOUNDRY / 01</span><span>OFFLINE REPLAY · SIMULATED DELIVERY</span></header>
+
+body{background:#161b22;color:#f0efe8}main{max-width:880px}
+header{border-top:4px solid #f2b96a;padding-top:16px;color:#f2b96a}
+h1{font-weight:750;letter-spacing:-.05em}section{border-top:1px solid #4b515b;position:relative}
+details{border-bottom:1px solid #4b515b}
+summary{grid-template-columns:62px 1fr auto 18px;position:relative;gap:14px}
+time{color:#f2b96a;border-left:2px solid #f2b96a;padding-left:9px}
+small{background:#f1d7ac;color:#2e281d;border-radius:2px}details:nth-child(4) small{background:#f08d71}
+details p{color:#bdc5d0;margin-left:78px;max-width:64ch}
+details[open] summary strong{color:#fff}summary:focus-visible{outline:2px solid #f2b96a;outline-offset:3px}
+footer{color:#b7c1cc}a{color:#f2b96a}
+@media(max-width:500px){summary{grid-template-columns:50px 1fr auto 12px;gap:7px}details p{margin-left:57px}main{padding-top:24px}}
+
+.lab-home{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}.lab-home:hover{text-decoration:underline}.lab-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style><main><header><span>QUEUEFOUNDRY / CRASH REPLAY</span><span>OFFLINE REPLAY · SIMULATED DELIVERY</span></header>
 """
 page += f"""<h1>{job['generation']} attempts.<br>{data['simulated_receipts']} provider receipt.</h1>
 What happens if a worker dies between a successful delivery and its acknowledgement?
 <section>{''.join(items)}</section>
-<footer>Logical seconds · G = lease generation · <a href="evidence/demo.json">View raw trace</a></footer></main></html>"""
+<footer>Logical seconds · G = lease generation · <a href="evidence/demo.json">View raw trace</a></footer><a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
+</main></html>"""
 (ROOT / "index.html").write_text(page, encoding="utf-8")

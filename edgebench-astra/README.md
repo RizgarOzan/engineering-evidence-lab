@@ -1,5 +1,7 @@
 # EdgeBench
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/edgebench-astra/calibration/index.html) · [Project index](../README.md)
+
 A Python CLI for checking whether repeated local benchmark samples can be trusted. It separates a real CPU calibration from a local Ollama adapter tested with synthetic responses. Run it with Python 3.10+ and the standard library.
 
 **Evidence boundary.** The only measured workload included here is a zlib compression and decompression cycle on the workspace CPU. No model weights, inference runtime, GPU benchmark or phone measurements were available. The mock stream exercises parsing and failure handling. It provides no inference performance evidence.
@@ -25,7 +27,7 @@ python3 -B edgebench.py calibrate --warmups 2 --repeats 10 --out my-cpu-run
 python3 -B verify.py my-cpu-run
 ```
 
-The saved [test log](test-results.txt) covers 14 local tests. The CI workflow is configured for Python 3.10 and 3.12. It has not been run on GitHub. The test server binds only to ephemeral IPv4 loopback. The independent verifier checks the sample order, workload fingerprint, units, CSV/JSON agreement, statistics, report disclaimer and chart row count.
+The original [test log](test-results.txt) covers 14 local tests; the [QA log](qa-test-results.txt) adds four evidence-verifier tests (18 total). The standalone workflow file is retained as a template for Python 3.10 and 3.12; the repository root CI has successfully run this project on Python 3.12. The 3.10 matrix has not been verified here. The test server binds only to ephemeral IPv4 loopback. The independent verifier checks the sample order, workload fingerprint, units, CSV/JSON agreement, statistics, report disclaimer, every chart meter value and rendered summary table; tampered visuals and workload parameters are rejected.
 
 ## Try a user-provided local model
 

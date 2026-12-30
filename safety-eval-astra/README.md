@@ -1,5 +1,7 @@
 # SignalLens · Decision gates
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/safety-eval-astra/demo/index.html) · [Project index](../README.md)
+
 **Can an abstention policy stay inside a fixed review budget?** This standalone SignalLens extension examines the decision before a fictional read-only tool request. A gate can allow the request, deny it or abstain and request human review. The original SignalLens looked at tool responses and retries. This experiment reuses its fixed tool vocabulary, correlation IDs, per-case replay and explicit failure gates. It requires no previous checkout.
 
 Every event, score and label is synthetic. No language model, safety classifier, human reviewer, deployed system, user data or live tool was evaluated.
@@ -51,6 +53,6 @@ Open `demo/index.html` directly. Select an assumed hold rate to see how the comp
 
 ## Verification and next experiment
 
-All 15 standard-library tests passed locally. They exercise denominator choices, cutoff boundaries, class absence, all-review policies, calibration bins, failure exits, deterministic outputs, data separation, a known replay and the HTML's control structure. The optional `check_demo.py` needs Playwright and an installed Chromium binary. It could not run in the build environment because the Chromium launcher had no browser binary. Visual layout and browser interaction remain unverified.
+All 15 standard-library tests passed locally. They exercise denominator choices, cutoff boundaries, class absence, all-review policies, calibration bins, failure exits, deterministic outputs, data separation, a known replay and the HTML's control structure. The optional `check_demo.py` needs Playwright and an installed Chromium binary. It could not run in the build environment because the Chromium launcher had no browser binary. The published static report was subsequently opened in Chromium on 31 December 2026; selecting 75% assumed prevalence updated the displayed held-among-allowed rate to 7.59%. The local automated Playwright check remains unavailable.
 
 A useful follow-up is to preregister a policy requiring the **upper** review-rate confidence bound to fit the budget, then reserve a fresh independent test set. Decide in advance what to do when no policy qualifies. Compare review workload, false safes and false denials side by side. The selected policy in this report used the point estimate only.

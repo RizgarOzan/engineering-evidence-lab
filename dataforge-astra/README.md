@@ -1,5 +1,7 @@
 # DataForge
 
+[Live demo](https://rizgarozan.github.io/engineering-evidence-lab/dataforge-astra/evidence/run.html) · [Project index](../README.md)
+
 What happens if a crawl feed sends offset 3 before 2, reuses a version with different content, or crashes after updating its cursor? DataForge is an offline Python/SQLite reference implementation for these three failure modes. The checked-in evidence uses only synthetic input.
 
 **Start with [the audit report](evidence/run.html)** (download and open offline), [raw measurements](evidence/run.json), [15 test results](evidence/tests.txt) or [the Turkish walkthrough](WALKTHROUGH.tr.md).

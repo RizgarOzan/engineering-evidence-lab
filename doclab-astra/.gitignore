@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 rerun/
 reviewed.json
+evidence/scans/
+public-replay.html

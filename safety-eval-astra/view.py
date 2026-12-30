@@ -60,7 +60,7 @@ def render(report):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>SignalLens · Decision gates</title>
+<title>Safety Eval · Decision gates</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:auto;max-width:980px;background:#f3f5f1;color:#182f2b;padding:4vw 4%;
 font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}}
@@ -78,7 +78,22 @@ section{{display:none;margin-top:18px;padding:18px;background:#eef6f0;border-rad
 input{{position:absolute;opacity:0}}label{{display:inline-block;border:1px solid #cedbd3;border-radius:10px;
 margin:4px 5px 4px 0;padding:7px 14px}}input:checked+label{{background:#164f41;color:#fff}}
 input:focus-visible+label{{outline:3px solid #b04c11;outline-offset:2px}}{''.join(styles)}
-</style></head><body><main><header>SignalLens &nbsp; / &nbsp; Synthetic evaluation</header>
+
+body{{background:#f7f3eb;color:#342923}}
+header{{color:#813b28;border-bottom:3px solid #813b28;padding-bottom:12px}}
+h1{{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;color:#522c20}}
+.cards{{gap:0;border-block:1px solid #c9b49c}}
+article,details,fieldset,.box{{background:transparent;border:0;border-radius:0}}
+article{{border-right:1px solid #c9b49c;border-bottom:1px solid #c9b49c}}
+strong{{font-family:ui-monospace,monospace;color:#813b28}}
+.box,details,fieldset{{border:1px solid #c9b49c}}
+small,th{{color:#675143}}td,th{{border-color:#daccb9}}
+legend{{border-radius:0;background:#813b28}}section{{background:#ecdfcd;border-radius:0}}
+label{{border-color:#bfa98d;border-radius:0}}input:checked+label{{background:#813b28;color:white}}
+input:focus-visible+label,summary:focus-visible{{outline:3px solid #813b28;outline-offset:3px}}
+
+.lab-home{{display:block;width:fit-content;margin:36px 0 0;border-top:1px solid currentColor;padding:11px 0 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:inherit}}.lab-home:hover{{text-decoration:underline}}.lab-home:focus-visible{{outline:2px solid currentColor;outline-offset:4px}}
+</style></head><body><main><header>Safety Eval &nbsp; / &nbsp; Decision gates</header>
 <h1>{headline}</h1>
 <p>Frozen policy on {t["n"]} held-out fictional requests. Allow below {lo}% estimated hold risk,
 review from {lo}% up to {hi}%, deny at {hi}% or above. The review budget is {limit}%.</p>
@@ -99,4 +114,5 @@ Among automatic decisions, {pct(t["error_among_decided"]["value"])} were incorre
 <p>Lower is better for both scores. ECE is sensitive to the bin boundaries. Only nonempty bins are shown.</p>
 {cal}<h3>Calibrated reliability</h3>{reliability}</details>
 <small>Fixed synthetic fixtures. Review the assumptions in README.md and the complete numbers in report.json.</small>
+<a class="lab-home" href="https://rizgarozan.github.io/engineering-evidence-lab/">Rızgar Ozan <span aria-hidden="true">/</span> Engineering Evidence Lab</a>
 </main></body></html>"""
