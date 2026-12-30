@@ -1,0 +1,4 @@
+{"model":"fixture:tiny","response":"","done":false}
+{"model":"fixture:tiny","response":"RE","done":false}
+{"model":"fixture:tiny","response":"ADY","done":false}
+{"model":"fixture:tiny","response":"","done":true,"eval_count":2,"eval_duration":40000000}
