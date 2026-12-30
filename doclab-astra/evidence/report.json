@@ -1,0 +1,5167 @@
+{
+  "seed": 57,
+  "environment": {
+    "engine": "tesseract 5.5.0",
+    "language": "eng",
+    "traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "psm": 6,
+    "confidence_threshold": 80.0,
+    "python": "3.12.16",
+    "system": "Linux",
+    "arch": "x86_64",
+    "pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "pydantic": "2.13.4"
+  },
+  "scores": {
+    "dev": {
+      "all": {
+        "raw": {
+          "scans": 16,
+          "exact_fields": 52,
+          "expected": 80,
+          "predicted": 58,
+          "field_accuracy": 0.65,
+          "exact_docs": 6,
+          "micro_f1": 0.75362,
+          "by_field": {
+            "receipt": 11,
+            "date": 12,
+            "subtotal": 11,
+            "tax": 10,
+            "total": 8
+          },
+          "errors": {
+            "wrong": 6,
+            "missing": 22
+          },
+          "review": 10,
+          "auto_accepted": 6,
+          "wrong_auto_accepted": 0,
+          "median_ms": 172.994,
+          "p95_ms": 348.748
+        },
+        "prepared": {
+          "scans": 16,
+          "exact_fields": 76,
+          "expected": 80,
+          "predicted": 80,
+          "field_accuracy": 0.95,
+          "exact_docs": 12,
+          "micro_f1": 0.95,
+          "by_field": {
+            "receipt": 16,
+            "date": 16,
+            "subtotal": 16,
+            "tax": 16,
+            "total": 12
+          },
+          "errors": {
+            "wrong": 4
+          },
+          "review": 5,
+          "auto_accepted": 11,
+          "wrong_auto_accepted": 0,
+          "median_ms": 175.152,
+          "p95_ms": 282.007
+        }
+      },
+      "clean": {
+        "raw": {
+          "scans": 4,
+          "exact_fields": 20,
+          "expected": 20,
+          "predicted": 20,
+          "field_accuracy": 1.0,
+          "exact_docs": 4,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 4,
+            "date": 4,
+            "subtotal": 4,
+            "tax": 4,
+            "total": 4
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 4,
+          "wrong_auto_accepted": 0,
+          "median_ms": 224.608,
+          "p95_ms": 274.595
+        },
+        "prepared": {
+          "scans": 4,
+          "exact_fields": 20,
+          "expected": 20,
+          "predicted": 20,
+          "field_accuracy": 1.0,
+          "exact_docs": 4,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 4,
+            "date": 4,
+            "subtotal": 4,
+            "tax": 4,
+            "total": 4
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 4,
+          "wrong_auto_accepted": 0,
+          "median_ms": 177.733,
+          "p95_ms": 191.407
+        }
+      },
+      "skew": {
+        "raw": {
+          "scans": 4,
+          "exact_fields": 16,
+          "expected": 20,
+          "predicted": 18,
+          "field_accuracy": 0.8,
+          "exact_docs": 2,
+          "micro_f1": 0.84211,
+          "by_field": {
+            "receipt": 3,
+            "date": 4,
+            "subtotal": 3,
+            "tax": 2,
+            "total": 4
+          },
+          "errors": {
+            "wrong": 2,
+            "missing": 2
+          },
+          "review": 2,
+          "auto_accepted": 2,
+          "wrong_auto_accepted": 0,
+          "median_ms": 149.146,
+          "p95_ms": 160.163
+        },
+        "prepared": {
+          "scans": 4,
+          "exact_fields": 20,
+          "expected": 20,
+          "predicted": 20,
+          "field_accuracy": 1.0,
+          "exact_docs": 4,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 4,
+            "date": 4,
+            "subtotal": 4,
+            "tax": 4,
+            "total": 4
+          },
+          "errors": {},
+          "review": 1,
+          "auto_accepted": 3,
+          "wrong_auto_accepted": 0,
+          "median_ms": 233.623,
+          "p95_ms": 282.007
+        }
+      },
+      "sideways": {
+        "raw": {
+          "scans": 4,
+          "exact_fields": 0,
+          "expected": 20,
+          "predicted": 0,
+          "field_accuracy": 0.0,
+          "exact_docs": 0,
+          "micro_f1": 0.0,
+          "by_field": {
+            "receipt": 0,
+            "date": 0,
+            "subtotal": 0,
+            "tax": 0,
+            "total": 0
+          },
+          "errors": {
+            "missing": 20
+          },
+          "review": 4,
+          "auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "median_ms": 333.139,
+          "p95_ms": 348.748
+        },
+        "prepared": {
+          "scans": 4,
+          "exact_fields": 20,
+          "expected": 20,
+          "predicted": 20,
+          "field_accuracy": 1.0,
+          "exact_docs": 4,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 4,
+            "date": 4,
+            "subtotal": 4,
+            "tax": 4,
+            "total": 4
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 4,
+          "wrong_auto_accepted": 0,
+          "median_ms": 174.812,
+          "p95_ms": 180.537
+        }
+      },
+      "faded": {
+        "raw": {
+          "scans": 4,
+          "exact_fields": 16,
+          "expected": 20,
+          "predicted": 20,
+          "field_accuracy": 0.8,
+          "exact_docs": 0,
+          "micro_f1": 0.8,
+          "by_field": {
+            "receipt": 4,
+            "date": 4,
+            "subtotal": 4,
+            "tax": 4,
+            "total": 0
+          },
+          "errors": {
+            "wrong": 4
+          },
+          "review": 4,
+          "auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "median_ms": 168.488,
+          "p95_ms": 173.64
+        },
+        "prepared": {
+          "scans": 4,
+          "exact_fields": 16,
+          "expected": 20,
+          "predicted": 20,
+          "field_accuracy": 0.8,
+          "exact_docs": 0,
+          "micro_f1": 0.8,
+          "by_field": {
+            "receipt": 4,
+            "date": 4,
+            "subtotal": 4,
+            "tax": 4,
+            "total": 0
+          },
+          "errors": {
+            "wrong": 4
+          },
+          "review": 4,
+          "auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "median_ms": 171.757,
+          "p95_ms": 172.216
+        }
+      }
+    },
+    "heldout": {
+      "all": {
+        "raw": {
+          "scans": 48,
+          "exact_fields": 148,
+          "expected": 240,
+          "predicted": 169,
+          "field_accuracy": 0.61667,
+          "exact_docs": 15,
+          "micro_f1": 0.72372,
+          "by_field": {
+            "receipt": 33,
+            "date": 33,
+            "subtotal": 34,
+            "tax": 31,
+            "total": 17
+          },
+          "errors": {
+            "wrong": 21,
+            "missing": 71
+          },
+          "review": 34,
+          "auto_accepted": 14,
+          "wrong_auto_accepted": 0,
+          "median_ms": 181.351,
+          "p95_ms": 285.289
+        },
+        "prepared": {
+          "scans": 48,
+          "exact_fields": 228,
+          "expected": 240,
+          "predicted": 240,
+          "field_accuracy": 0.95,
+          "exact_docs": 36,
+          "micro_f1": 0.95,
+          "by_field": {
+            "receipt": 48,
+            "date": 48,
+            "subtotal": 48,
+            "tax": 48,
+            "total": 36
+          },
+          "errors": {
+            "wrong": 12
+          },
+          "review": 12,
+          "auto_accepted": 36,
+          "wrong_auto_accepted": 0,
+          "median_ms": 176.93,
+          "p95_ms": 217.728
+        }
+      },
+      "clean": {
+        "raw": {
+          "scans": 12,
+          "exact_fields": 60,
+          "expected": 60,
+          "predicted": 60,
+          "field_accuracy": 1.0,
+          "exact_docs": 12,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 12,
+            "date": 12,
+            "subtotal": 12,
+            "tax": 12,
+            "total": 12
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 12,
+          "wrong_auto_accepted": 0,
+          "median_ms": 167.381,
+          "p95_ms": 182.097
+        },
+        "prepared": {
+          "scans": 12,
+          "exact_fields": 60,
+          "expected": 60,
+          "predicted": 60,
+          "field_accuracy": 1.0,
+          "exact_docs": 12,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 12,
+            "date": 12,
+            "subtotal": 12,
+            "tax": 12,
+            "total": 12
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 12,
+          "wrong_auto_accepted": 0,
+          "median_ms": 172.365,
+          "p95_ms": 182.221
+        }
+      },
+      "skew": {
+        "raw": {
+          "scans": 12,
+          "exact_fields": 40,
+          "expected": 60,
+          "predicted": 49,
+          "field_accuracy": 0.66667,
+          "exact_docs": 3,
+          "micro_f1": 0.73394,
+          "by_field": {
+            "receipt": 9,
+            "date": 9,
+            "subtotal": 10,
+            "tax": 7,
+            "total": 5
+          },
+          "errors": {
+            "wrong": 9,
+            "missing": 11
+          },
+          "review": 10,
+          "auto_accepted": 2,
+          "wrong_auto_accepted": 0,
+          "median_ms": 182.81,
+          "p95_ms": 212.983
+        },
+        "prepared": {
+          "scans": 12,
+          "exact_fields": 60,
+          "expected": 60,
+          "predicted": 60,
+          "field_accuracy": 1.0,
+          "exact_docs": 12,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 12,
+            "date": 12,
+            "subtotal": 12,
+            "tax": 12,
+            "total": 12
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 12,
+          "wrong_auto_accepted": 0,
+          "median_ms": 205.43,
+          "p95_ms": 222.987
+        }
+      },
+      "sideways": {
+        "raw": {
+          "scans": 12,
+          "exact_fields": 0,
+          "expected": 60,
+          "predicted": 0,
+          "field_accuracy": 0.0,
+          "exact_docs": 0,
+          "micro_f1": 0.0,
+          "by_field": {
+            "receipt": 0,
+            "date": 0,
+            "subtotal": 0,
+            "tax": 0,
+            "total": 0
+          },
+          "errors": {
+            "missing": 60
+          },
+          "review": 12,
+          "auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "median_ms": 273.867,
+          "p95_ms": 311.88
+        },
+        "prepared": {
+          "scans": 12,
+          "exact_fields": 60,
+          "expected": 60,
+          "predicted": 60,
+          "field_accuracy": 1.0,
+          "exact_docs": 12,
+          "micro_f1": 1.0,
+          "by_field": {
+            "receipt": 12,
+            "date": 12,
+            "subtotal": 12,
+            "tax": 12,
+            "total": 12
+          },
+          "errors": {},
+          "review": 0,
+          "auto_accepted": 12,
+          "wrong_auto_accepted": 0,
+          "median_ms": 176.793,
+          "p95_ms": 197.928
+        }
+      },
+      "faded": {
+        "raw": {
+          "scans": 12,
+          "exact_fields": 48,
+          "expected": 60,
+          "predicted": 60,
+          "field_accuracy": 0.8,
+          "exact_docs": 0,
+          "micro_f1": 0.8,
+          "by_field": {
+            "receipt": 12,
+            "date": 12,
+            "subtotal": 12,
+            "tax": 12,
+            "total": 0
+          },
+          "errors": {
+            "wrong": 12
+          },
+          "review": 12,
+          "auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "median_ms": 170.017,
+          "p95_ms": 190.385
+        },
+        "prepared": {
+          "scans": 12,
+          "exact_fields": 48,
+          "expected": 60,
+          "predicted": 60,
+          "field_accuracy": 0.8,
+          "exact_docs": 0,
+          "micro_f1": 0.8,
+          "by_field": {
+            "receipt": 12,
+            "date": 12,
+            "subtotal": 12,
+            "tax": 12,
+            "total": 0
+          },
+          "errors": {
+            "wrong": 12
+          },
+          "review": 12,
+          "auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "median_ms": 173.637,
+          "p95_ms": 200.347
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "dev-00-clean",
+      "group": "dev-00",
+      "split": "dev",
+      "condition": "clean",
+      "truth": {
+        "receipt": "174077",
+        "date": "2025-06-10",
+        "subtotal": "829.78",
+        "tax": "41.49",
+        "total": "871.27"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "174077",
+          "date": "2025-06-10",
+          "subtotal": "829.78",
+          "tax": "41.49",
+          "total": "871.27"
+        },
+        "confidence": {
+          "receipt": 95.8,
+          "date": 95.32,
+          "subtotal": 95.15,
+          "tax": 95.78,
+          "total": 96.24
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 174077",
+          "DATE 2025-06-10",
+          "SUBTOTAL 829.78",
+          "TAX 41.49",
+          "TOTAL 871.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 205.774
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "174077",
+          "date": "2025-06-10",
+          "subtotal": "829.78",
+          "tax": "41.49",
+          "total": "871.27"
+        },
+        "confidence": {
+          "receipt": 95.68,
+          "date": 94.65,
+          "subtotal": 95.39,
+          "tax": 94.91,
+          "total": 96.06
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 174077",
+          "DATE 2025-06-10",
+          "SUBTOTAL 829.78",
+          "TAX 41.49",
+          "TOTAL 871.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 174.165
+      }
+    },
+    {
+      "case": "dev-00-skew",
+      "group": "dev-00",
+      "split": "dev",
+      "condition": "skew",
+      "truth": {
+        "receipt": "174077",
+        "date": "2025-06-10",
+        "subtotal": "829.78",
+        "tax": "41.49",
+        "total": "871.27"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "ty4975",
+          "date": "2025-06-10",
+          "subtotal": "ee",
+          "total": "871.27"
+        },
+        "confidence": {
+          "receipt": 0.0,
+          "date": 94.25,
+          "subtotal": 38.77,
+          "total": 90.42
+        },
+        "lines": [
+          "HARBOR / suppLy a",
+          "RECEIPT ty 4975",
+          "DATE 2025-06-10",
+          "SUBTOTAL ee",
+          "Tx 41.49",
+          "TOTAL 871.27"
+        ],
+        "review": [
+          "receipt:string_pattern_mismatch",
+          "subtotal:string_pattern_mismatch",
+          "tax:missing",
+          "receipt:uncertain",
+          "subtotal:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 152.762
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "174077",
+          "date": "2025-06-10",
+          "subtotal": "829.78",
+          "tax": "41.49",
+          "total": "871.27"
+        },
+        "confidence": {
+          "receipt": 96.48,
+          "date": 96.72,
+          "subtotal": 96.48,
+          "tax": 96.12,
+          "total": 95.46
+        },
+        "lines": [
+          "HARBOR / SUPPLY uso",
+          "RECEIPT 174077",
+          "DATE 2025-06-10",
+          "SUBTOTAL 829.78",
+          "TAX 41.49",
+          "TOTAL 871.27",
+          "Swhencrest /NomameNT"
+        ],
+        "review": [],
+        "deskew_degrees": 4,
+        "ms": 267.056
+      }
+    },
+    {
+      "case": "dev-00-sideways",
+      "group": "dev-00",
+      "split": "dev",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "174077",
+        "date": "2025-06-10",
+        "subtotal": "829.78",
+        "tax": "41.49",
+        "total": "871.27"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "a",
+          "=)",
+          "(>)",
+          "a",
+          "1",
+          "(Ce)",
+          "BR OO KR",
+          "Ren ON",
+          "om: tt",
+          "+tTAN DO + \u00abA",
+          "~NOonanri,",
+          ">| oN wo + |e",
+          "o =",
+          "2 ig",
+          "\u2014) fe}",
+          "7) 2",
+          "x\u00ab}lre- << ry",
+          "o;/& -& 5",
+          "H oO J];",
+          "Qu uw \u2014 t]h",
+          "ChrorkmxK KFIez",
+          "GieuatoaetojezZ",
+          "Tier anerei!a"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 346.377
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "174077",
+          "date": "2025-06-10",
+          "subtotal": "829.78",
+          "tax": "41.49",
+          "total": "871.27"
+        },
+        "confidence": {
+          "receipt": 95.68,
+          "date": 94.65,
+          "subtotal": 95.39,
+          "tax": 94.91,
+          "total": 96.06
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 174077",
+          "DATE 2025-06-10",
+          "SUBTOTAL 829.78",
+          "TAX 41.49",
+          "TOTAL 871.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 180.537
+      }
+    },
+    {
+      "case": "dev-00-faded",
+      "group": "dev-00",
+      "split": "dev",
+      "condition": "faded",
+      "truth": {
+        "receipt": "174077",
+        "date": "2025-06-10",
+        "subtotal": "829.78",
+        "tax": "41.49",
+        "total": "871.27"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "174077",
+          "date": "2025-06-10",
+          "subtotal": "829.78",
+          "tax": "41.49",
+          "total": ".27"
+        },
+        "confidence": {
+          "receipt": 95.8,
+          "date": 95.32,
+          "subtotal": 95.15,
+          "tax": 95.78,
+          "total": 36.23
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 174077",
+          "DATE 2025-06-10",
+          "SUBTOTAL 829.78",
+          "TAX 41.49",
+          "TOTAL .27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 168.46
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "174077",
+          "date": "2025-06-10",
+          "subtotal": "829.78",
+          "tax": "41.49",
+          "total": ".27"
+        },
+        "confidence": {
+          "receipt": 95.68,
+          "date": 94.65,
+          "subtotal": 95.39,
+          "tax": 94.91,
+          "total": 27.29
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 174077",
+          "DATE 2025-06-10",
+          "SUBTOTAL 829.78",
+          "TAX 41.49",
+          "TOTAL .27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 169.602
+      }
+    },
+    {
+      "case": "dev-01-clean",
+      "group": "dev-01",
+      "split": "dev",
+      "condition": "clean",
+      "truth": {
+        "receipt": "154282",
+        "date": "2025-04-29",
+        "subtotal": "485.35",
+        "tax": "24.27",
+        "total": "509.62"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "509.62"
+        },
+        "confidence": {
+          "receipt": 95.77,
+          "date": 96.17,
+          "subtotal": 84.27,
+          "tax": 94.98,
+          "total": 95.26
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 509.62",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 173.58
+      },
+      "raw": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "509.62"
+        },
+        "confidence": {
+          "receipt": 96.0,
+          "date": 96.32,
+          "subtotal": 82.67,
+          "tax": 95.04,
+          "total": 95.26
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 509.62",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 274.595
+      }
+    },
+    {
+      "case": "dev-01-skew",
+      "group": "dev-01",
+      "split": "dev",
+      "condition": "skew",
+      "truth": {
+        "receipt": "154282",
+        "date": "2025-04-29",
+        "subtotal": "485.35",
+        "tax": "24.27",
+        "total": "509.62"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "509.62"
+        },
+        "confidence": {
+          "receipt": 95.87,
+          "date": 96.85,
+          "subtotal": 79.11,
+          "tax": 96.46,
+          "total": 96.21
+        },
+        "lines": [
+          "HARBOR / SUPPLY uso",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 509.62",
+          "Smemenciest /NOPRMENT"
+        ],
+        "review": [
+          "subtotal:uncertain"
+        ],
+        "deskew_degrees": 5,
+        "ms": 197.882
+      },
+      "raw": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "509.62"
+        },
+        "confidence": {
+          "receipt": 95.37,
+          "date": 93.68,
+          "subtotal": 87.11,
+          "tax": 88.6,
+          "total": 85.04
+        },
+        "lines": [
+          "HARBOR / \u2018SUPPLY us",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 509.62",
+          "FONT komme"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 160.163
+      }
+    },
+    {
+      "case": "dev-01-sideways",
+      "group": "dev-01",
+      "split": "dev",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "154282",
+        "date": "2025-04-29",
+        "subtotal": "485.35",
+        "tax": "24.27",
+        "total": "509.62"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "509.62"
+        },
+        "confidence": {
+          "receipt": 95.77,
+          "date": 96.17,
+          "subtotal": 84.27,
+          "tax": 94.98,
+          "total": 95.26
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 509.62",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 173.486
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "a",
+          "=)",
+          "fe)",
+          "N",
+          "1",
+          "t",
+          "NOW RN",
+          "orwnmnn o",
+          "Num - N",
+          "+tTN HN +: Oo",
+          "noo tO],",
+          ">/AoAn tN 1B",
+          "o =",
+          "2 ig",
+          "\u2014) fe}",
+          "wn Zz",
+          "x\u00ab}lre- << rH",
+          "o;/& -& 5",
+          "H oO J];",
+          "Qu uw \u2014 t]h",
+          "ChrorkmxK KFIez",
+          "GieuatoaetojezZ",
+          "Tier anerei!a"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 319.902
+      }
+    },
+    {
+      "case": "dev-01-faded",
+      "group": "dev-01",
+      "split": "dev",
+      "condition": "faded",
+      "truth": {
+        "receipt": "154282",
+        "date": "2025-04-29",
+        "subtotal": "485.35",
+        "tax": "24.27",
+        "total": "509.62"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "62"
+        },
+        "confidence": {
+          "receipt": 95.77,
+          "date": 96.17,
+          "subtotal": 84.27,
+          "tax": 94.98,
+          "total": 13.38
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 62",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 172.216
+      },
+      "raw": {
+        "fields": {
+          "receipt": "154282",
+          "date": "2025-04-29",
+          "subtotal": "485.35",
+          "tax": "24.27",
+          "total": "62"
+        },
+        "confidence": {
+          "receipt": 96.0,
+          "date": 96.32,
+          "subtotal": 82.67,
+          "tax": 95.04,
+          "total": 14.9
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 154282",
+          "DATE 2025-04-29",
+          "SUBTOTAL 485.35",
+          "TAX 24.27",
+          "TOTAL 62",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 173.64
+      }
+    },
+    {
+      "case": "dev-02-clean",
+      "group": "dev-02",
+      "split": "dev",
+      "condition": "clean",
+      "truth": {
+        "receipt": "161967",
+        "date": "2025-07-18",
+        "subtotal": "248.63",
+        "tax": "29.84",
+        "total": "278.47"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "278.47"
+        },
+        "confidence": {
+          "receipt": 95.87,
+          "date": 96.38,
+          "subtotal": 88.55,
+          "tax": 93.62,
+          "total": 94.62
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 278.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 172.349
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "278.47"
+        },
+        "confidence": {
+          "receipt": 96.02,
+          "date": 96.17,
+          "subtotal": 88.35,
+          "tax": 93.69,
+          "total": 94.52
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 278.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 191.407
+      }
+    },
+    {
+      "case": "dev-02-skew",
+      "group": "dev-02",
+      "split": "dev",
+      "condition": "skew",
+      "truth": {
+        "receipt": "161967",
+        "date": "2025-07-18",
+        "subtotal": "248.63",
+        "tax": "29.84",
+        "total": "278.47"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "278.47"
+        },
+        "confidence": {
+          "receipt": 84.75,
+          "date": 95.89,
+          "subtotal": 91.07,
+          "tax": 93.52,
+          "total": 93.96
+        },
+        "lines": [
+          "HARBOR / SUPPLY uso",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 278.47"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 145.53
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "278.47"
+        },
+        "confidence": {
+          "receipt": 95.96,
+          "date": 95.11,
+          "subtotal": 92.2,
+          "tax": 95.18,
+          "total": 89.99
+        },
+        "lines": [
+          "HARBOR / SUPPLY uso",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 278.47",
+          "SET TEST /NOMAMNT"
+        ],
+        "review": [],
+        "deskew_degrees": -3,
+        "ms": 200.19
+      }
+    },
+    {
+      "case": "dev-02-sideways",
+      "group": "dev-02",
+      "split": "dev",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "161967",
+        "date": "2025-07-18",
+        "subtotal": "248.63",
+        "tax": "29.84",
+        "total": "278.47"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "a",
+          "=)",
+          "00",
+          "a",
+          "'",
+          "~",
+          "~ OM ~f",
+          "ot Oot +",
+          "oO mm - oO -",
+          "odo N \u00a9 + \u00a9",
+          "ootanyi],",
+          "> /ANNN Ne",
+          "o =",
+          "2 ig",
+          "\u2014) fe}",
+          "7) 2",
+          "x\u00ab}lre- << ry",
+          "o;/& -& 5",
+          "H oO +2/\u00a2%",
+          "Qu uw \u2014 t]h",
+          "ChrorkmxK KFIez",
+          "GieuatoaetojezZ",
+          "Tier anerei!a"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 319.29
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "278.47"
+        },
+        "confidence": {
+          "receipt": 96.02,
+          "date": 96.17,
+          "subtotal": 88.35,
+          "tax": 93.69,
+          "total": 94.52
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 278.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 176.139
+      }
+    },
+    {
+      "case": "dev-02-faded",
+      "group": "dev-02",
+      "split": "dev",
+      "condition": "faded",
+      "truth": {
+        "receipt": "161967",
+        "date": "2025-07-18",
+        "subtotal": "248.63",
+        "tax": "29.84",
+        "total": "278.47"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "47"
+        },
+        "confidence": {
+          "receipt": 95.87,
+          "date": 96.38,
+          "subtotal": 88.55,
+          "tax": 93.62,
+          "total": 16.43
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 168.517
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "161967",
+          "date": "2025-07-18",
+          "subtotal": "248.63",
+          "tax": "29.84",
+          "total": "47"
+        },
+        "confidence": {
+          "receipt": 96.02,
+          "date": 96.17,
+          "subtotal": 88.35,
+          "tax": 93.69,
+          "total": 22.81
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 161967",
+          "DATE 2025-07-18",
+          "SUBTOTAL 248.63",
+          "TAX 29.84",
+          "TOTAL 47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 171.431
+      }
+    },
+    {
+      "case": "dev-03-clean",
+      "group": "dev-03",
+      "split": "dev",
+      "condition": "clean",
+      "truth": {
+        "receipt": "187248",
+        "date": "2025-12-08",
+        "subtotal": "200.97",
+        "tax": "10.05",
+        "total": "211.02"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "tax": "10.05",
+          "total": "211.02"
+        },
+        "confidence": {
+          "receipt": 96.73,
+          "date": 96.17,
+          "subtotal": 96.02,
+          "tax": 85.15,
+          "total": 96.25
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAX 10.05",
+          "TOTAL 211.02",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 181.3
+      },
+      "raw": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "tax": "10.05",
+          "total": "211.02"
+        },
+        "confidence": {
+          "receipt": 96.75,
+          "date": 96.38,
+          "subtotal": 95.87,
+          "tax": 84.6,
+          "total": 96.15
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAX 10.05",
+          "TOTAL 211.02",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 243.443
+      }
+    },
+    {
+      "case": "dev-03-skew",
+      "group": "dev-03",
+      "split": "dev",
+      "condition": "skew",
+      "truth": {
+        "receipt": "187248",
+        "date": "2025-12-08",
+        "subtotal": "200.97",
+        "tax": "10.05",
+        "total": "211.02"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "tax": "10.05",
+          "total": "211.02"
+        },
+        "confidence": {
+          "receipt": 95.95,
+          "date": 96.78,
+          "subtotal": 94.38,
+          "tax": 93.19,
+          "total": 95.6
+        },
+        "lines": [
+          "HARBOR / SUPPLY uso",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAX 10.05",
+          "TOTAL 211.02"
+        ],
+        "review": [],
+        "deskew_degrees": -3,
+        "ms": 282.007
+      },
+      "raw": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "total": "211.02"
+        },
+        "confidence": {
+          "receipt": 49.18,
+          "date": 82.29,
+          "subtotal": 93.97,
+          "total": 91.94
+        },
+        "lines": [
+          "HARBOR / SUPPLY Laas",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAK 10.05",
+          "TOTAL 211.02"
+        ],
+        "review": [
+          "tax:missing",
+          "receipt:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 144.427
+      }
+    },
+    {
+      "case": "dev-03-sideways",
+      "group": "dev-03",
+      "split": "dev",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "187248",
+        "date": "2025-12-08",
+        "subtotal": "200.97",
+        "tax": "10.05",
+        "total": "211.02"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "tax": "10.05",
+          "total": "211.02"
+        },
+        "confidence": {
+          "receipt": 96.73,
+          "date": 96.17,
+          "subtotal": 96.02,
+          "tax": 85.15,
+          "total": 96.25
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAX 10.05",
+          "TOTAL 211.02",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 172.722
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "a",
+          "=)",
+          "00",
+          "fo)",
+          "1",
+          "N",
+          "odnr AN",
+          "tT \u00a7' OM Oo",
+          "Num - oO -",
+          "NN O fF a",
+          "\u00a9 OOO A],",
+          "> /ANN ANNs",
+          "o =",
+          "2 ig",
+          "\u2014) fe}",
+          "wn Zz",
+          "x\u00ab}lre- << rH",
+          "o;/& -& 5",
+          "H oO J];",
+          "Qu uw \u2014 t]h",
+          "ChrorkmxK KFIez",
+          "GieuatoaetojezZ",
+          "Tier anerei!a"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 348.748
+      }
+    },
+    {
+      "case": "dev-03-faded",
+      "group": "dev-03",
+      "split": "dev",
+      "condition": "faded",
+      "truth": {
+        "receipt": "187248",
+        "date": "2025-12-08",
+        "subtotal": "200.97",
+        "tax": "10.05",
+        "total": "211.02"
+      },
+      "prepared": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "tax": "10.05",
+          "total": ".02"
+        },
+        "confidence": {
+          "receipt": 96.73,
+          "date": 96.17,
+          "subtotal": 96.02,
+          "tax": 85.15,
+          "total": 45.87
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAX 10.05",
+          "TOTAL .02",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 172.084
+      },
+      "raw": {
+        "fields": {
+          "receipt": "187248",
+          "date": "2025-12-08",
+          "subtotal": "200.97",
+          "tax": "10.05",
+          "total": "02"
+        },
+        "confidence": {
+          "receipt": 96.75,
+          "date": 96.38,
+          "subtotal": 95.87,
+          "tax": 84.6,
+          "total": 5.35
+        },
+        "lines": [
+          "HARBOR / SUPPLY USD",
+          "RECEIPT 187248",
+          "DATE 2025-12-08",
+          "SUBTOTAL 200.97",
+          "TAX 10.05",
+          "TOTAL 02",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 167.104
+      }
+    },
+    {
+      "case": "heldout-00-clean",
+      "group": "heldout-00",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "710767",
+        "date": "2025-07-30",
+        "subtotal": "112.52",
+        "tax": "9.00",
+        "total": "121.52"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "121.52"
+        },
+        "confidence": {
+          "date": 96.79,
+          "receipt": 96.07,
+          "subtotal": 96.6,
+          "tax": 96.84,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 121.52",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 162.798
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "121.52"
+        },
+        "confidence": {
+          "date": 96.82,
+          "receipt": 96.09,
+          "subtotal": 96.71,
+          "tax": 96.87,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 121.52",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 170.17
+      }
+    },
+    {
+      "case": "heldout-00-skew",
+      "group": "heldout-00",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "710767",
+        "date": "2025-07-30",
+        "subtotal": "112.52",
+        "tax": "9.00",
+        "total": "121.52"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "121,52"
+        },
+        "confidence": {
+          "date": 93.55,
+          "receipt": 90.35,
+          "subtotal": 83.46,
+          "tax": 81.94,
+          "total": 68.91
+        },
+        "lines": [
+          "BIRCH / MaRKeT sp",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 121,52",
+          "PONTE honing"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 161.493
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "121.52"
+        },
+        "confidence": {
+          "date": 96.18,
+          "receipt": 96.4,
+          "subtotal": 95.49,
+          "tax": 96.32,
+          "total": 96.17
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 121.52",
+          "SMMENCTEST /NOPAMMENT ="
+        ],
+        "review": [],
+        "deskew_degrees": 5,
+        "ms": 197.296
+      }
+    },
+    {
+      "case": "heldout-00-sideways",
+      "group": "heldout-00",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "710767",
+        "date": "2025-07-30",
+        "subtotal": "112.52",
+        "tax": "9.00",
+        "total": "121.52"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "\u00b0",
+          "Bn",
+          "oRN N",
+          "mr 9",
+          "16",
+          "NON 6c",
+          "On A ON",
+          "NN ~ A oO et",
+          "5",
+          "be =",
+          "4 z",
+          "7",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "al|OenNFEF IS"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 261.768
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "121.52"
+        },
+        "confidence": {
+          "date": 96.82,
+          "receipt": 96.09,
+          "subtotal": 96.71,
+          "tax": 96.87,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 121.52",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 178.462
+      }
+    },
+    {
+      "case": "heldout-00-faded",
+      "group": "heldout-00",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "710767",
+        "date": "2025-07-30",
+        "subtotal": "112.52",
+        "tax": "9.00",
+        "total": "121.52"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "21.52"
+        },
+        "confidence": {
+          "date": 96.79,
+          "receipt": 96.07,
+          "subtotal": 96.6,
+          "tax": 96.84,
+          "total": 95.48
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 21.52",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 163.803
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-07-30",
+          "receipt": "710767",
+          "subtotal": "112.52",
+          "tax": "9.00",
+          "total": "21.52"
+        },
+        "confidence": {
+          "date": 96.82,
+          "receipt": 96.09,
+          "subtotal": 96.71,
+          "tax": 96.87,
+          "total": 95.57
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-07-30",
+          "RECEIPT 710767",
+          "SUBTOTAL 112.52",
+          "TAX 9.00",
+          "TOTAL 21.52",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 200.347
+      }
+    },
+    {
+      "case": "heldout-01-clean",
+      "group": "heldout-01",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "717368",
+        "date": "2025-05-19",
+        "subtotal": "864.86",
+        "tax": "43.24",
+        "total": "908.10"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-05-19",
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "tax": "43.24",
+          "total": "908.10"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 96.48,
+          "tax": 90.88,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "TAX 43.24",
+          "TOTAL 908.10",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 174.644
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-05-19",
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "tax": "43.24",
+          "total": "908.10"
+        },
+        "confidence": {
+          "date": 96.67,
+          "receipt": 96.07,
+          "subtotal": 96.61,
+          "tax": 83.73,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "TAX 43.24",
+          "TOTAL 908.10",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 168.742
+      }
+    },
+    {
+      "case": "heldout-01-skew",
+      "group": "heldout-01",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "717368",
+        "date": "2025-05-19",
+        "subtotal": "864.86",
+        "tax": "43.24",
+        "total": "908.10"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-05-19",
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "tax": "43.24",
+          "total": "908.10"
+        },
+        "confidence": {
+          "date": 96.56,
+          "receipt": 95.94,
+          "subtotal": 96.16,
+          "tax": 95.0,
+          "total": 95.88
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "TAX 43.24",
+          "TOTAL 908.10",
+          "SnmerctstiNommeT"
+        ],
+        "review": [],
+        "deskew_degrees": 4,
+        "ms": 222.987
+      },
+      "raw": {
+        "fields": {
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "total": "908.10"
+        },
+        "confidence": {
+          "receipt": 95.37,
+          "subtotal": 95.97,
+          "total": 95.44
+        },
+        "lines": [
+          "BIRCH / MARKET pe",
+          "melee",
+          "DATE, 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "~ 43.24",
+          "TOTAL 908.10",
+          "he",
+          "Sromene Ty nope"
+        ],
+        "review": [
+          "date:missing",
+          "tax:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 192.056
+      }
+    },
+    {
+      "case": "heldout-01-sideways",
+      "group": "heldout-01",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "717368",
+        "date": "2025-05-19",
+        "subtotal": "864.86",
+        "tax": "43.24",
+        "total": "908.10"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-05-19",
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "tax": "43.24",
+          "total": "908.10"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 96.48,
+          "tax": 90.88,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "TAX 43.24",
+          "TOTAL 908.10",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 173.455
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "a",
+          "q",
+          "a)",
+          "o 8 \u00ab\u00a9 fo)",
+          "nmodta",
+          "2 vo",
+          "Nn t NY",
+          "oH OMO",
+          "Nnodt \u00ae",
+          "5",
+          "be =",
+          "7",
+          "~ - \u00a3\u00ab< io",
+          "ane) a|e",
+          "G/Hba x ele",
+          "xr",
+          "el/emu5 2 olk",
+          "al/AekHEFE IS"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 253.037
+      }
+    },
+    {
+      "case": "heldout-01-faded",
+      "group": "heldout-01",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "717368",
+        "date": "2025-05-19",
+        "subtotal": "864.86",
+        "tax": "43.24",
+        "total": "908.10"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-05-19",
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "tax": "43.24",
+          "total": "08.10"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 96.48,
+          "tax": 90.88,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "TAX 43.24",
+          "TOTAL 08.10",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch"
+        ],
+        "deskew_degrees": 0,
+        "ms": 174.006
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-05-19",
+          "receipt": "717368",
+          "subtotal": "864.86",
+          "tax": "43.24",
+          "total": "08.10"
+        },
+        "confidence": {
+          "date": 96.67,
+          "receipt": 96.07,
+          "subtotal": 96.61,
+          "tax": 83.73,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-05-19",
+          "RECEIPT 717368",
+          "SUBTOTAL 864.86",
+          "TAX 43.24",
+          "TOTAL 08.10",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch"
+        ],
+        "deskew_degrees": 0,
+        "ms": 190.385
+      }
+    },
+    {
+      "case": "heldout-02-clean",
+      "group": "heldout-02",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "733108",
+        "date": "2025-06-28",
+        "subtotal": "392.10",
+        "tax": "19.61",
+        "total": "411.71"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "733108",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "411.71"
+        },
+        "confidence": {
+          "date": 96.72,
+          "receipt": 96.07,
+          "subtotal": 96.34,
+          "tax": 96.73,
+          "total": 92.63
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-28",
+          "RECEIPT 733108",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 411.71",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 166.363
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "733108",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "411.71"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 96.52,
+          "tax": 96.73,
+          "total": 93.28
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-28",
+          "RECEIPT 733108",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 411.71",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 171.996
+      }
+    },
+    {
+      "case": "heldout-02-skew",
+      "group": "heldout-02",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "733108",
+        "date": "2025-06-28",
+        "subtotal": "392.10",
+        "tax": "19.61",
+        "total": "411.71"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "Tasl08",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "411.71"
+        },
+        "confidence": {
+          "date": 95.83,
+          "receipt": 0.0,
+          "subtotal": 86.34,
+          "tax": 92.46,
+          "total": 95.16
+        },
+        "lines": [
+          "BIRCH / MARKET =",
+          "DATE 2025-06-28",
+          "RECEIPT Tasl08",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 411.71"
+        ],
+        "review": [
+          "receipt:string_pattern_mismatch",
+          "receipt:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 159.845
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "733108",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "411.71"
+        },
+        "confidence": {
+          "date": 96.62,
+          "receipt": 96.53,
+          "subtotal": 95.04,
+          "tax": 94.27,
+          "total": 94.53
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-06-28",
+          "RECEIPT 733108",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 411.71",
+          "Somancest /NOmMOT"
+        ],
+        "review": [],
+        "deskew_degrees": -3,
+        "ms": 206.539
+      }
+    },
+    {
+      "case": "heldout-02-sideways",
+      "group": "heldout-02",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "733108",
+        "date": "2025-06-28",
+        "subtotal": "392.10",
+        "tax": "19.61",
+        "total": "411.71"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "0",
+          "%",
+          "[Ce",
+          "o 80 q",
+          "mata er",
+          "toh",
+          "NOM N \u201c\u2122",
+          "omMmMm on oO 4",
+          "Nn M A Tt",
+          "5",
+          "be =",
+          "4 z",
+          ">",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "a/OneHDFEF/S"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 292.173
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "733108",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "411.71"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 96.52,
+          "tax": 96.73,
+          "total": 93.28
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-28",
+          "RECEIPT 733108",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 411.71",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 172.353
+      }
+    },
+    {
+      "case": "heldout-02-faded",
+      "group": "heldout-02",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "733108",
+        "date": "2025-06-28",
+        "subtotal": "392.10",
+        "tax": "19.61",
+        "total": "411.71"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "733108",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "11.71"
+        },
+        "confidence": {
+          "date": 96.72,
+          "receipt": 96.07,
+          "subtotal": 96.34,
+          "tax": 96.73,
+          "total": 95.76
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-28",
+          "RECEIPT 733108",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 11.71",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 167.11
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-28",
+          "receipt": "733108",
+          "subtotal": "392.10",
+          "tax": "19.61",
+          "total": "11.71"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 96.52,
+          "tax": 96.73,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-28",
+          "RECEIPT 733108",
+          "SUBTOTAL 392.10",
+          "TAX 19.61",
+          "TOTAL 11.71",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 172.437
+      }
+    },
+    {
+      "case": "heldout-03-clean",
+      "group": "heldout-03",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "755946",
+        "date": "2025-08-25",
+        "subtotal": "426.70",
+        "tax": "34.14",
+        "total": "460.84"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "460.84"
+        },
+        "confidence": {
+          "date": 96.78,
+          "receipt": 96.09,
+          "subtotal": 96.7,
+          "tax": 82.48,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 460.84",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 172.733
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "460.84"
+        },
+        "confidence": {
+          "date": 96.74,
+          "receipt": 96.07,
+          "subtotal": 96.61,
+          "tax": 81.34,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 460.84",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 169.729
+      }
+    },
+    {
+      "case": "heldout-03-skew",
+      "group": "heldout-03",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "755946",
+        "date": "2025-08-25",
+        "subtotal": "426.70",
+        "tax": "34.14",
+        "total": "460.84"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "460.84"
+        },
+        "confidence": {
+          "date": 96.04,
+          "receipt": 96.65,
+          "subtotal": 96.51,
+          "tax": 95.28,
+          "total": 96.71
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 460.84",
+          "SUMETCTEST /NOPAMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 4,
+        "ms": 199.19
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "460.84"
+        },
+        "confidence": {
+          "date": 95.99,
+          "receipt": 93.36,
+          "subtotal": 95.39,
+          "tax": 86.7,
+          "total": 95.62
+        },
+        "lines": [
+          "BIRCH / MARKET Go",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 460.84",
+          "Peo ERONT cap nee i ee",
+          "StIENETE TEST / no parma"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 181.477
+      }
+    },
+    {
+      "case": "heldout-03-sideways",
+      "group": "heldout-03",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "755946",
+        "date": "2025-08-25",
+        "subtotal": "426.70",
+        "tax": "34.14",
+        "total": "460.84"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "460.84"
+        },
+        "confidence": {
+          "date": 96.78,
+          "receipt": 96.09,
+          "subtotal": 96.7,
+          "tax": 82.48,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 460.84",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 197.928
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "ive)",
+          "%",
+          "0",
+          "oY o st",
+          "nor t wo",
+          "7 FH \u00a9",
+          "N Mm O *. Oo",
+          "OoMON tT OO",
+          "XCNntm ct",
+          "5",
+          "be =",
+          "7",
+          "~ - \u00a3\u00ab< io",
+          "ane) a|e",
+          "G/Hba x ele",
+          "xr",
+          "el/emu5 2 olk",
+          "al|OenNFEF IS"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 246.4
+      }
+    },
+    {
+      "case": "heldout-03-faded",
+      "group": "heldout-03",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "755946",
+        "date": "2025-08-25",
+        "subtotal": "426.70",
+        "tax": "34.14",
+        "total": "460.84"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "60.84"
+        },
+        "confidence": {
+          "date": 96.78,
+          "receipt": 96.09,
+          "subtotal": 96.7,
+          "tax": 82.48,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 60.84",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 176.498
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-08-25",
+          "receipt": "755946",
+          "subtotal": "426.70",
+          "tax": "34.14",
+          "total": "60.84"
+        },
+        "confidence": {
+          "date": 96.74,
+          "receipt": 96.07,
+          "subtotal": 96.61,
+          "tax": 81.34,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-25",
+          "RECEIPT 755946",
+          "SUBTOTAL 426.70",
+          "TAX 34.14",
+          "TOTAL 60.84",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 166.228
+      }
+    },
+    {
+      "case": "heldout-04-clean",
+      "group": "heldout-04",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "761624",
+        "date": "2025-03-02",
+        "subtotal": "588.38",
+        "tax": "70.61",
+        "total": "658.99"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "761624",
+          "subtotal": "588.38",
+          "tax": "70.61",
+          "total": "658.99"
+        },
+        "confidence": {
+          "date": 96.83,
+          "receipt": 96.0,
+          "subtotal": 96.37,
+          "tax": 96.67,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-02",
+          "RECEIPT 761624",
+          "SUBTOTAL 588.38",
+          "TAX 70.61",
+          "TOTAL 658.99",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 163.1
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "761624",
+          "subtotal": "588.38",
+          "tax": "70.61",
+          "total": "658.99"
+        },
+        "confidence": {
+          "date": 96.83,
+          "receipt": 95.97,
+          "subtotal": 96.24,
+          "tax": 96.66,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-02",
+          "RECEIPT 761624",
+          "SUBTOTAL 588.38",
+          "TAX 70.61",
+          "TOTAL 658.99",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 179.249
+      }
+    },
+    {
+      "case": "heldout-04-skew",
+      "group": "heldout-04",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "761624",
+        "date": "2025-03-02",
+        "subtotal": "588.38",
+        "tax": "70.61",
+        "total": "658.99"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "Tees",
+          "subtotal": "588.38"
+        },
+        "confidence": {
+          "date": 92.37,
+          "receipt": 5.78,
+          "subtotal": 94.76
+        },
+        "lines": [
+          "BIRCH / MARKET oe",
+          "ee",
+          "DATE 2025-03-02",
+          "RECEIPT Tees",
+          "SUBTOTAL 588.38",
+          "hen 70.61",
+          "IOTAL 658.99",
+          "Sinan nes) tonnage"
+        ],
+        "review": [
+          "receipt:string_pattern_mismatch",
+          "tax:missing",
+          "total:missing",
+          "receipt:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 190.63
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "761624",
+          "subtotal": "588.38",
+          "tax": "70.61",
+          "total": "658.99"
+        },
+        "confidence": {
+          "date": 96.08,
+          "receipt": 95.92,
+          "subtotal": 96.16,
+          "tax": 96.7,
+          "total": 96.13
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-03-02",
+          "RECEIPT 761624",
+          "SUBTOTAL 588.38",
+          "TAX 70.61",
+          "TOTAL 658.99",
+          "SOMETC TEST HOMME"
+        ],
+        "review": [],
+        "deskew_degrees": 4,
+        "ms": 217.728
+      }
+    },
+    {
+      "case": "heldout-04-sideways",
+      "group": "heldout-04",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "761624",
+        "date": "2025-03-02",
+        "subtotal": "588.38",
+        "tax": "70.61",
+        "total": "658.99"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "8",
+          "N",
+          "\u00b0",
+          "\u201d",
+          "oO XT \u00a9 a",
+          "\u00bb Boman",
+          ",g om",
+          "NH Oo 2",
+          "oo MO MN",
+          "ann KR \u00a9",
+          "5",
+          "be =",
+          "v4 x",
+          "Es a :",
+          "-",
+          "~ r & i",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "L",
+          "el/emu5 2 olk",
+          "al/QOenFF la"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 278.017
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "761624",
+          "subtotal": "588.38",
+          "tax": "70.61",
+          "total": "658.99"
+        },
+        "confidence": {
+          "date": 96.83,
+          "receipt": 95.97,
+          "subtotal": 96.24,
+          "tax": 96.66,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-02",
+          "RECEIPT 761624",
+          "SUBTOTAL 588.38",
+          "TAX 70.61",
+          "TOTAL 658.99",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 176.225
+      }
+    },
+    {
+      "case": "heldout-04-faded",
+      "group": "heldout-04",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "761624",
+        "date": "2025-03-02",
+        "subtotal": "588.38",
+        "tax": "70.61",
+        "total": "658.99"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "761624",
+          "subtotal": "588.38",
+          "tax": "70.61",
+          "total": "58.99"
+        },
+        "confidence": {
+          "date": 96.83,
+          "receipt": 96.0,
+          "subtotal": 96.37,
+          "tax": 96.67,
+          "total": 95.63
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-02",
+          "RECEIPT 761624",
+          "SUBTOTAL 588.38",
+          "TAX 70.61",
+          "TOTAL 58.99",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 184.72
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-02",
+          "receipt": "761624",
+          "subtotal": "588.38",
+          "tax": "70.61",
+          "total": "58.99"
+        },
+        "confidence": {
+          "date": 96.83,
+          "receipt": 95.97,
+          "subtotal": 96.24,
+          "tax": 96.66,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-02",
+          "RECEIPT 761624",
+          "SUBTOTAL 588.38",
+          "TAX 70.61",
+          "TOTAL 58.99",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 199.612
+      }
+    },
+    {
+      "case": "heldout-05-clean",
+      "group": "heldout-05",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "711277",
+        "date": "2025-01-26",
+        "subtotal": "24.07",
+        "tax": "1.20",
+        "total": "25.27"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "25.27"
+        },
+        "confidence": {
+          "date": 96.73,
+          "receipt": 96.09,
+          "subtotal": 93.57,
+          "tax": 95.82,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 25.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 171.094
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "25.27"
+        },
+        "confidence": {
+          "date": 96.76,
+          "receipt": 95.83,
+          "subtotal": 92.1,
+          "tax": 96.36,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 25.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 167.325
+      }
+    },
+    {
+      "case": "heldout-05-skew",
+      "group": "heldout-05",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "711277",
+        "date": "2025-01-26",
+        "subtotal": "24.07",
+        "tax": "1.20",
+        "total": "25.27"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "25.27"
+        },
+        "confidence": {
+          "date": 96.21,
+          "receipt": 96.31,
+          "subtotal": 96.55,
+          "tax": 95.91,
+          "total": 96.4
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 25.27",
+          "gomerctest;nomar"
+        ],
+        "review": [],
+        "deskew_degrees": -5,
+        "ms": 210.118
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "25.27"
+        },
+        "confidence": {
+          "date": 89.23,
+          "receipt": 88.92,
+          "subtotal": 86.83,
+          "tax": 88.94,
+          "total": 77.61
+        },
+        "lines": [
+          "BIRCH / MARKET v0",
+          "Sk aE",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 25.27",
+          "Sormuaric Test | NOPAYHENT Re"
+        ],
+        "review": [
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 196.267
+      }
+    },
+    {
+      "case": "heldout-05-sideways",
+      "group": "heldout-05",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "711277",
+        "date": "2025-01-26",
+        "subtotal": "24.07",
+        "tax": "1.20",
+        "total": "25.27"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "25.27"
+        },
+        "confidence": {
+          "date": 96.73,
+          "receipt": 96.09,
+          "subtotal": 93.57,
+          "tax": 95.82,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 25.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 171.107
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "oo",
+          "%",
+          "a",
+          "OR",
+          "mane ~~",
+          "nQNCOOnN",
+          "2 ON",
+          "(ot ne ee a}",
+          "NnEO~ N ADE",
+          "5",
+          "be =",
+          "4 z",
+          ">",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "ai, OneNHnNF EL!"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 285.289
+      }
+    },
+    {
+      "case": "heldout-05-faded",
+      "group": "heldout-05",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "711277",
+        "date": "2025-01-26",
+        "subtotal": "24.07",
+        "tax": "1.20",
+        "total": "25.27"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "5.27"
+        },
+        "confidence": {
+          "date": 96.73,
+          "receipt": 96.09,
+          "subtotal": 93.57,
+          "tax": 95.82,
+          "total": 95.05
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 5.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 170.801
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-01-26",
+          "receipt": "711277",
+          "subtotal": "24.07",
+          "tax": "1.20",
+          "total": "5.27"
+        },
+        "confidence": {
+          "date": 96.76,
+          "receipt": 95.83,
+          "subtotal": 92.1,
+          "tax": 96.36,
+          "total": 94.4
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-26",
+          "RECEIPT 711277",
+          "SUBTOTAL 24.07",
+          "TAX 1.20",
+          "TOTAL 5.27",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 163.403
+      }
+    },
+    {
+      "case": "heldout-06-clean",
+      "group": "heldout-06",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "722273",
+        "date": "2025-12-23",
+        "subtotal": "214.33",
+        "tax": "10.72",
+        "total": "225.05"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "225.05"
+        },
+        "confidence": {
+          "date": 96.59,
+          "receipt": 96.07,
+          "subtotal": 94.92,
+          "tax": 96.86,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 225.05",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 182.097
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "225.05"
+        },
+        "confidence": {
+          "date": 96.68,
+          "receipt": 96.09,
+          "subtotal": 95.07,
+          "tax": 96.87,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 225.05",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 182.221
+      }
+    },
+    {
+      "case": "heldout-06-skew",
+      "group": "heldout-06",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "722273",
+        "date": "2025-12-23",
+        "subtotal": "214.33",
+        "tax": "10.72",
+        "total": "225.05"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "225,05"
+        },
+        "confidence": {
+          "date": 51.36,
+          "receipt": 95.45,
+          "subtotal": 94.68,
+          "tax": 96.01,
+          "total": 73.78
+        },
+        "lines": [
+          "BIRCH / Market uso",
+          "fe Panes coed",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 225,05",
+          "Sooner Test | ao ona"
+        ],
+        "review": [
+          "total:string_pattern_mismatch",
+          "date:uncertain",
+          "total:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 183.102
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "225.05"
+        },
+        "confidence": {
+          "date": 96.28,
+          "receipt": 96.0,
+          "subtotal": 94.59,
+          "tax": 96.71,
+          "total": 95.98
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 225.05"
+        ],
+        "review": [],
+        "deskew_degrees": 5,
+        "ms": 189.108
+      }
+    },
+    {
+      "case": "heldout-06-sideways",
+      "group": "heldout-06",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "722273",
+        "date": "2025-12-23",
+        "subtotal": "214.33",
+        "tax": "10.72",
+        "total": "225.05"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "~m",
+          "%",
+          "N",
+          "da Um Ta)",
+          "nnmnmao",
+          "\u00bbN Oo",
+          "NN tT Ww",
+          "ON A ON",
+          "NnEO~ N ANE",
+          "5",
+          "be =",
+          ">",
+          "~ - \u00a3\u00ab< io",
+          "ane) a|e",
+          "o/H# bb. ele",
+          "xr",
+          "el/emu5 2 olk",
+          "a/OneHDFEF/S"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 266.44
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "225.05"
+        },
+        "confidence": {
+          "date": 96.68,
+          "receipt": 96.09,
+          "subtotal": 95.07,
+          "tax": 96.87,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 225.05",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 177.464
+      }
+    },
+    {
+      "case": "heldout-06-faded",
+      "group": "heldout-06",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "722273",
+        "date": "2025-12-23",
+        "subtotal": "214.33",
+        "tax": "10.72",
+        "total": "225.05"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "25.05"
+        },
+        "confidence": {
+          "date": 96.59,
+          "receipt": 96.07,
+          "subtotal": 94.92,
+          "tax": 96.86,
+          "total": 95.72
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 25.05",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 168.137
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-23",
+          "receipt": "722273",
+          "subtotal": "214.33",
+          "tax": "10.72",
+          "total": "25.05"
+        },
+        "confidence": {
+          "date": 96.68,
+          "receipt": 96.09,
+          "subtotal": 95.07,
+          "tax": 96.87,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-23",
+          "RECEIPT 722273",
+          "SUBTOTAL 214.33",
+          "TAX 10.72",
+          "TOTAL 25.05",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 171.902
+      }
+    },
+    {
+      "case": "heldout-07-clean",
+      "group": "heldout-07",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "703693",
+        "date": "2025-01-10",
+        "subtotal": "375.54",
+        "tax": "30.04",
+        "total": "405.58"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "703693",
+          "subtotal": "375.54",
+          "tax": "30.04",
+          "total": "405.58"
+        },
+        "confidence": {
+          "date": 96.82,
+          "receipt": 96.09,
+          "subtotal": 96.27,
+          "tax": 96.53,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-10",
+          "RECEIPT 703693",
+          "SUBTOTAL 375.54",
+          "TAX 30.04",
+          "TOTAL 405.58",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 174.828
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "703693",
+          "subtotal": "375.54",
+          "tax": "30.04",
+          "total": "405.58"
+        },
+        "confidence": {
+          "date": 96.73,
+          "receipt": 96.07,
+          "subtotal": 96.34,
+          "tax": 96.44,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-10",
+          "RECEIPT 703693",
+          "SUBTOTAL 375.54",
+          "TAX 30.04",
+          "TOTAL 405.58",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 167.431
+      }
+    },
+    {
+      "case": "heldout-07-skew",
+      "group": "heldout-07",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "703693",
+        "date": "2025-01-10",
+        "subtotal": "375.54",
+        "tax": "30.04",
+        "total": "405.58"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "703693",
+          "subtotal": "375.54",
+          "tax": "30.04",
+          "total": "405.58"
+        },
+        "confidence": {
+          "date": 96.76,
+          "receipt": 96.5,
+          "subtotal": 96.46,
+          "tax": 96.58,
+          "total": 95.78
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-01-10",
+          "RECEIPT 703693",
+          "SUBTOTAL 375.54",
+          "TAX 30.04",
+          "TOTAL 405.58",
+          "Shemerictest /MOPMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 4,
+        "ms": 222.186
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "Moses",
+          "subtotal": "375.54"
+        },
+        "confidence": {
+          "date": 66.98,
+          "receipt": 0.0,
+          "subtotal": 95.26
+        },
+        "lines": [
+          "BIRCH / MARKET io.",
+          "eee",
+          "DATE 2025-01-10",
+          "RECEIPT Moses",
+          "SUBTOTAL 375.54",
+          "\u2018 30.04",
+          "JOTAL 405.58",
+          "Srna re) Noma"
+        ],
+        "review": [
+          "receipt:string_pattern_mismatch",
+          "tax:missing",
+          "total:missing",
+          "date:uncertain",
+          "receipt:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 209.389
+      }
+    },
+    {
+      "case": "heldout-07-sideways",
+      "group": "heldout-07",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "703693",
+        "date": "2025-01-10",
+        "subtotal": "375.54",
+        "tax": "30.04",
+        "total": "405.58"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "703693",
+          "subtotal": "375.54",
+          "tax": "30.04",
+          "total": "405.58"
+        },
+        "confidence": {
+          "date": 96.82,
+          "receipt": 96.09,
+          "subtotal": 96.27,
+          "tax": 96.53,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-10",
+          "RECEIPT 703693",
+          "SUBTOTAL 375.54",
+          "TAX 30.04",
+          "TOTAL 405.58",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 173.788
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "oO",
+          "ql",
+          "ea",
+          "ogst co",
+          "not 1",
+          ",e 4",
+          "Nm WM = LW",
+          "oor OO O",
+          "NnNn~ MM FT",
+          "5",
+          "be =",
+          "4 z",
+          "7",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "al|OenNFEF IS"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 274.89
+      }
+    },
+    {
+      "case": "heldout-07-faded",
+      "group": "heldout-07",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "703693",
+        "date": "2025-01-10",
+        "subtotal": "375.54",
+        "tax": "30.04",
+        "total": "405.58"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "703693",
+          "subtotal": "375.54",
+          "tax": "30.04",
+          "total": "05.58"
+        },
+        "confidence": {
+          "date": 96.82,
+          "receipt": 96.09,
+          "subtotal": 96.27,
+          "tax": 96.53,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-10",
+          "RECEIPT 703693",
+          "SUBTOTAL 375.54",
+          "TAX 30.04",
+          "TOTAL 05.58",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch"
+        ],
+        "deskew_degrees": 0,
+        "ms": 173.269
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-01-10",
+          "receipt": "703693",
+          "subtotal": "375.54",
+          "tax": "30.04",
+          "total": "05.58"
+        },
+        "confidence": {
+          "date": 96.73,
+          "receipt": 96.07,
+          "subtotal": 96.34,
+          "tax": 96.44,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-01-10",
+          "RECEIPT 703693",
+          "SUBTOTAL 375.54",
+          "TAX 30.04",
+          "TOTAL 05.58",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "total:string_pattern_mismatch"
+        ],
+        "deskew_degrees": 0,
+        "ms": 181.401
+      }
+    },
+    {
+      "case": "heldout-08-clean",
+      "group": "heldout-08",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "780991",
+        "date": "2025-12-25",
+        "subtotal": "164.74",
+        "tax": "13.18",
+        "total": "177.92"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "177.92"
+        },
+        "confidence": {
+          "date": 96.74,
+          "receipt": 96.07,
+          "subtotal": 95.03,
+          "tax": 96.65,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 177.92",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 167.331
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "177.92"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 95.31,
+          "tax": 96.67,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 177.92",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 171.707
+      }
+    },
+    {
+      "case": "heldout-08-skew",
+      "group": "heldout-08",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "780991",
+        "date": "2025-12-25",
+        "subtotal": "164.74",
+        "tax": "13.18",
+        "total": "177.92"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "177.92"
+        },
+        "confidence": {
+          "date": 87.94,
+          "receipt": 92.89,
+          "subtotal": 91.78,
+          "tax": 95.92,
+          "total": 94.11
+        },
+        "lines": [
+          "BIRCH / MaRKeT os",
+          "mo",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 177.92",
+          "Swen Test / nope eae"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 182.518
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "177.92"
+        },
+        "confidence": {
+          "date": 96.57,
+          "receipt": 96.54,
+          "subtotal": 96.3,
+          "tax": 96.75,
+          "total": 96.46
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 177.92",
+          "SOMENCTEST /NOPAMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 5,
+        "ms": 204.322
+      }
+    },
+    {
+      "case": "heldout-08-sideways",
+      "group": "heldout-08",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "780991",
+        "date": "2025-12-25",
+        "subtotal": "164.74",
+        "tax": "13.18",
+        "total": "177.92"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "ive)",
+          "%",
+          "N",
+          "dnt N",
+          "nama on",
+          "7 OD",
+          "N OO FT TLRS",
+          "oon mMm re",
+          "N ~ A A et",
+          "5",
+          "be =",
+          "4 z",
+          ">",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "a/OneHDFEF/S"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 311.88
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "177.92"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 95.31,
+          "tax": 96.67,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 177.92",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 177.362
+      }
+    },
+    {
+      "case": "heldout-08-faded",
+      "group": "heldout-08",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "780991",
+        "date": "2025-12-25",
+        "subtotal": "164.74",
+        "tax": "13.18",
+        "total": "177.92"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "77.92"
+        },
+        "confidence": {
+          "date": 96.74,
+          "receipt": 96.07,
+          "subtotal": 95.03,
+          "tax": 96.65,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 77.92",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 173.666
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-12-25",
+          "receipt": "780991",
+          "subtotal": "164.74",
+          "tax": "13.18",
+          "total": "77.92"
+        },
+        "confidence": {
+          "date": 96.7,
+          "receipt": 96.09,
+          "subtotal": 95.31,
+          "tax": 96.67,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-12-25",
+          "RECEIPT 780991",
+          "SUBTOTAL 164.74",
+          "TAX 13.18",
+          "TOTAL 77.92",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 175.896
+      }
+    },
+    {
+      "case": "heldout-09-clean",
+      "group": "heldout-09",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "705805",
+        "date": "2025-03-03",
+        "subtotal": "527.22",
+        "tax": "52.72",
+        "total": "579.94"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "527.22",
+          "tax": "52.72",
+          "total": "579.94"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.09,
+          "subtotal": 96.33,
+          "tax": 96.08,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL 527.22",
+          "TAX 52.72",
+          "TOTAL 579.94",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 170.62
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "527.22",
+          "tax": "52.72",
+          "total": "579.94"
+        },
+        "confidence": {
+          "date": 96.75,
+          "receipt": 96.07,
+          "subtotal": 96.51,
+          "tax": 96.03,
+          "total": 95.92
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL 527.22",
+          "TAX 52.72",
+          "TOTAL 579.94",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 166.64
+      }
+    },
+    {
+      "case": "heldout-09-skew",
+      "group": "heldout-09",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "705805",
+        "date": "2025-03-03",
+        "subtotal": "527.22",
+        "tax": "52.72",
+        "total": "579.94"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "527.22",
+          "tax": "52.72",
+          "total": "579.94"
+        },
+        "confidence": {
+          "date": 96.26,
+          "receipt": 96.16,
+          "subtotal": 96.76,
+          "tax": 96.23,
+          "total": 95.89
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL 527.22",
+          "TAX 52.72",
+          "TOTAL 579.94",
+          "SNIMENCTEST /NOPAMMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 5,
+        "ms": 203.14
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "$27.22",
+          "tax": "52.72",
+          "total": "579,94"
+        },
+        "confidence": {
+          "date": 38.11,
+          "receipt": 84.69,
+          "subtotal": 70.26,
+          "tax": 78.27,
+          "total": 91.07
+        },
+        "lines": [
+          "BIRCH / Market sp",
+          "PPE ee Se",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL $27.22",
+          "TAX 52.72",
+          "TOTAL 579,94",
+          "SITE TST) Dba aay"
+        ],
+        "review": [
+          "subtotal:string_pattern_mismatch",
+          "total:string_pattern_mismatch",
+          "date:uncertain",
+          "subtotal:uncertain",
+          "tax:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 181.3
+      }
+    },
+    {
+      "case": "heldout-09-sideways",
+      "group": "heldout-09",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "705805",
+        "date": "2025-03-03",
+        "subtotal": "527.22",
+        "tax": "52.72",
+        "total": "579.94"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "527.22",
+          "tax": "52.72",
+          "total": "579.94"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.09,
+          "subtotal": 96.33,
+          "tax": 96.08,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL 527.22",
+          "TAX 52.72",
+          "TOTAL 579.94",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 180.462
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "m",
+          "\u00b0",
+          "~m",
+          "oan +",
+          "nonra vd",
+          "YN",
+          "NO RC.",
+          "OONN",
+          "Nn mM W WH",
+          "&",
+          "be =",
+          "Es a :",
+          "~ a io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "alOaenFFl&"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 267.72
+      }
+    },
+    {
+      "case": "heldout-09-faded",
+      "group": "heldout-09",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "705805",
+        "date": "2025-03-03",
+        "subtotal": "527.22",
+        "tax": "52.72",
+        "total": "579.94"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "527.22",
+          "tax": "52.72",
+          "total": "79.94"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.09,
+          "subtotal": 96.33,
+          "tax": 96.08,
+          "total": 93.48
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL 527.22",
+          "TAX 52.72",
+          "TOTAL 79.94",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 172.615
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-03-03",
+          "receipt": "705805",
+          "subtotal": "527.22",
+          "tax": "52.72",
+          "total": "79.94"
+        },
+        "confidence": {
+          "date": 96.75,
+          "receipt": 96.07,
+          "subtotal": 96.51,
+          "tax": 96.03,
+          "total": 94.83
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-03-03",
+          "RECEIPT 705805",
+          "SUBTOTAL 527.22",
+          "TAX 52.72",
+          "TOTAL 79.94",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 179.432
+      }
+    },
+    {
+      "case": "heldout-10-clean",
+      "group": "heldout-10",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "753888",
+        "date": "2025-08-09",
+        "subtotal": "223.15",
+        "tax": "22.32",
+        "total": "245.47"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-08-09",
+          "receipt": "753888",
+          "subtotal": "223.15",
+          "tax": "22.32",
+          "total": "245.47"
+        },
+        "confidence": {
+          "date": 96.72,
+          "receipt": 96.07,
+          "subtotal": 96.18,
+          "tax": 93.97,
+          "total": 95.85
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-09",
+          "RECEIPT 753888",
+          "SUBTOTAL 223.15",
+          "TAX 22.32",
+          "TOTAL 245.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 179.993
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-09",
+          "receipt": "753888",
+          "subtotal": "223.15",
+          "tax": "22.32",
+          "total": "245.47"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.09,
+          "subtotal": 95.35,
+          "tax": 92.9,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-09",
+          "RECEIPT 753888",
+          "SUBTOTAL 223.15",
+          "TAX 22.32",
+          "TOTAL 245.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 178.501
+      }
+    },
+    {
+      "case": "heldout-10-skew",
+      "group": "heldout-10",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "753888",
+        "date": "2025-08-09",
+        "subtotal": "223.15",
+        "tax": "22.32",
+        "total": "245.47"
+      },
+      "raw": {
+        "fields": {
+          "receipt": "753888",
+          "subtotal": "22345"
+        },
+        "confidence": {
+          "receipt": 90.5,
+          "subtotal": 71.29
+        },
+        "lines": [
+          "BIRCH / Market a",
+          "RECEIPT 753888",
+          "SUBTOTAL 22345",
+          "oe 22.32",
+          "Webs 245,47"
+        ],
+        "review": [
+          "date:missing",
+          "subtotal:string_pattern_mismatch",
+          "tax:missing",
+          "total:missing",
+          "subtotal:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 142.215
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-09",
+          "receipt": "753888",
+          "subtotal": "223.15",
+          "tax": "22.32",
+          "total": "245.47"
+        },
+        "confidence": {
+          "date": 96.79,
+          "receipt": 96.18,
+          "subtotal": 96.13,
+          "tax": 95.74,
+          "total": 89.04
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-08-09",
+          "RECEIPT 753888",
+          "SUBTOTAL 223.15",
+          "TAX 22.32",
+          "TOTAL 245.47",
+          "Sunencrest /NOPMET"
+        ],
+        "review": [],
+        "deskew_degrees": 5,
+        "ms": 209.126
+      }
+    },
+    {
+      "case": "heldout-10-sideways",
+      "group": "heldout-10",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "753888",
+        "date": "2025-08-09",
+        "subtotal": "223.15",
+        "tax": "22.32",
+        "total": "245.47"
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "Oo",
+          "9",
+          "0",
+          "Oo & in ~",
+          "4\u00bb Bans",
+          "iat",
+          "NOM OM. WO",
+          "OMO NAN Tt",
+          "NEON NSN",
+          "5",
+          "be =",
+          "4 z",
+          ">",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "alOaenFFl&"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 284.426
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-09",
+          "receipt": "753888",
+          "subtotal": "223.15",
+          "tax": "22.32",
+          "total": "245.47"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.09,
+          "subtotal": 95.35,
+          "tax": 92.9,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-09",
+          "RECEIPT 753888",
+          "SUBTOTAL 223.15",
+          "TAX 22.32",
+          "TOTAL 245.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 178.628
+      }
+    },
+    {
+      "case": "heldout-10-faded",
+      "group": "heldout-10",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "753888",
+        "date": "2025-08-09",
+        "subtotal": "223.15",
+        "tax": "22.32",
+        "total": "245.47"
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-08-09",
+          "receipt": "753888",
+          "subtotal": "223.15",
+          "tax": "22.32",
+          "total": "45.47"
+        },
+        "confidence": {
+          "date": 96.72,
+          "receipt": 96.07,
+          "subtotal": 96.18,
+          "tax": 93.97,
+          "total": 88.1
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-09",
+          "RECEIPT 753888",
+          "SUBTOTAL 223.15",
+          "TAX 22.32",
+          "TOTAL 45.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 169.905
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-08-09",
+          "receipt": "753888",
+          "subtotal": "223.15",
+          "tax": "22.32",
+          "total": "45.47"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.09,
+          "subtotal": 95.35,
+          "tax": 92.9,
+          "total": 86.3
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-08-09",
+          "RECEIPT 753888",
+          "SUBTOTAL 223.15",
+          "TAX 22.32",
+          "TOTAL 45.47",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 171.044
+      }
+    },
+    {
+      "case": "heldout-11-clean",
+      "group": "heldout-11",
+      "split": "heldout",
+      "condition": "clean",
+      "truth": {
+        "receipt": "774792",
+        "date": "2025-06-27",
+        "subtotal": "745.11",
+        "tax": "37.26",
+        "total": "782.37"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-27",
+          "receipt": "774792",
+          "subtotal": "745.11",
+          "tax": "37.26",
+          "total": "782.37"
+        },
+        "confidence": {
+          "date": 96.65,
+          "receipt": 95.76,
+          "subtotal": 93.23,
+          "tax": 96.13,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-27",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "TAX 37.26",
+          "TOTAL 782.37",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 170.733
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-06-27",
+          "receipt": "774792",
+          "subtotal": "745.11",
+          "tax": "37.26",
+          "total": "782.37"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.06,
+          "subtotal": 93.65,
+          "tax": 95.77,
+          "total": 95.76
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-27",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "TAX 37.26",
+          "TOTAL 782.37",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 170.207
+      }
+    },
+    {
+      "case": "heldout-11-skew",
+      "group": "heldout-11",
+      "split": "heldout",
+      "condition": "skew",
+      "truth": {
+        "receipt": "774792",
+        "date": "2025-06-27",
+        "subtotal": "745.11",
+        "tax": "37.26",
+        "total": "782.37"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-27",
+          "receipt": "774792",
+          "subtotal": "745.11",
+          "tax": "37.26",
+          "total": "782.37"
+        },
+        "confidence": {
+          "date": 96.28,
+          "receipt": 95.95,
+          "subtotal": 93.44,
+          "tax": 95.78,
+          "total": 95.89
+        },
+        "lines": [
+          "BIRCH / MARKET uso",
+          "DATE 2025-06-27",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "TAX 37.26",
+          "TOTAL 782.37"
+        ],
+        "review": [],
+        "deskew_degrees": -5,
+        "ms": 197.625
+      },
+      "raw": {
+        "fields": {
+          "date": "ee",
+          "receipt": "774792",
+          "subtotal": "745.11"
+        },
+        "confidence": {
+          "date": 15.77,
+          "receipt": 66.91,
+          "subtotal": 62.14
+        },
+        "lines": [
+          "BIRCH / eae ee kt",
+          "DATE ee",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "oe 37.26",
+          "eae 762.37",
+          "rom",
+          "Tae ar woven"
+        ],
+        "review": [
+          "date:string_pattern_mismatch",
+          "tax:missing",
+          "total:missing",
+          "date:uncertain",
+          "receipt:uncertain",
+          "subtotal:uncertain"
+        ],
+        "deskew_degrees": 0,
+        "ms": 212.983
+      }
+    },
+    {
+      "case": "heldout-11-sideways",
+      "group": "heldout-11",
+      "split": "heldout",
+      "condition": "sideways",
+      "truth": {
+        "receipt": "774792",
+        "date": "2025-06-27",
+        "subtotal": "745.11",
+        "tax": "37.26",
+        "total": "782.37"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-27",
+          "receipt": "774792",
+          "subtotal": "745.11",
+          "tax": "37.26",
+          "total": "782.37"
+        },
+        "confidence": {
+          "date": 96.65,
+          "receipt": 95.76,
+          "subtotal": 93.23,
+          "tax": 96.13,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-27",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "TAX 37.26",
+          "TOTAL 782.37",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [],
+        "deskew_degrees": 0,
+        "ms": 172.872
+      },
+      "raw": {
+        "fields": {},
+        "confidence": {},
+        "lines": [
+          "a",
+          "$",
+          "nm",
+          "%",
+          "[Ce",
+          "of} a ~",
+          "vA ea o mM",
+          "1 oom",
+          "N FM CYT N",
+          "on tk \u00a9",
+          "XN nn\u2122m sn",
+          "5",
+          "be =",
+          "4 z",
+          ">",
+          "~ - \u00a3\u00ab< io",
+          "ae) oj}e",
+          "PS Eee x Ei:",
+          "xr",
+          "el/emu5 2 olk",
+          "a/OneHDFEF/S"
+        ],
+        "review": [
+          "receipt:missing",
+          "date:missing",
+          "subtotal:missing",
+          "tax:missing",
+          "total:missing"
+        ],
+        "deskew_degrees": 0,
+        "ms": 272.844
+      }
+    },
+    {
+      "case": "heldout-11-faded",
+      "group": "heldout-11",
+      "split": "heldout",
+      "condition": "faded",
+      "truth": {
+        "receipt": "774792",
+        "date": "2025-06-27",
+        "subtotal": "745.11",
+        "tax": "37.26",
+        "total": "782.37"
+      },
+      "prepared": {
+        "fields": {
+          "date": "2025-06-27",
+          "receipt": "774792",
+          "subtotal": "745.11",
+          "tax": "37.26",
+          "total": "82.37"
+        },
+        "confidence": {
+          "date": 96.65,
+          "receipt": 95.76,
+          "subtotal": 93.23,
+          "tax": 96.13,
+          "total": 95.6
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-27",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "TAX 37.26",
+          "TOTAL 82.37",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 179.97
+      },
+      "raw": {
+        "fields": {
+          "date": "2025-06-27",
+          "receipt": "774792",
+          "subtotal": "745.11",
+          "tax": "37.26",
+          "total": "82.37"
+        },
+        "confidence": {
+          "date": 96.64,
+          "receipt": 96.06,
+          "subtotal": 93.65,
+          "tax": 95.77,
+          "total": 95.65
+        },
+        "lines": [
+          "BIRCH / MARKET USD",
+          "DATE 2025-06-27",
+          "RECEIPT 774792",
+          "SUBTOTAL 745.11",
+          "TAX 37.26",
+          "TOTAL 82.37",
+          "SYNTHETICTEST / NOPAYMENT"
+        ],
+        "review": [
+          "unbalanced"
+        ],
+        "deskew_degrees": 0,
+        "ms": 170.129
+      }
+    }
+  ]
+}
