@@ -1,0 +1,9 @@
+{"source": "a", "offset": 3, "event_id": "item", "version": 2, "fetched": 27, "payload": {"status": 200, "bytes": 42}}
+{"source": "a", "offset": 1, "event_id": "item", "version": 1, "fetched": 100, "payload": {"status": 200, "bytes": 42}}
+{"source": "a", "offset": 2, "event_id": "item", "version": 1, "fetched": 100, "payload": {"status": 200, "bytes": 42}}
+{"source": "a", "offset": 4, "event_id": "item", "version": 1, "fetched": 100, "payload": {"status": 200, "bytes": 123}}
+{"source": "a", "offset": 5, "event_id": "bad", "version": 1, "fetched": 100, "payload": {"status": 200, "bytes": -1}}
+{"source": "a", "offset": 1, "event_id": "item", "version": 1, "fetched": 100, "payload": {"status": 200, "bytes": 100}}
+not JSON
+{"source": "b", "offset": 1, "event_id": "item", "version": 1, "fetched": 100, "payload": {"status": 200, "bytes": 42}}
+{"source": "a", "offset": 3, "event_id": "item", "version": 2, "fetched": 27, "payload": {"status": 200, "bytes": 42}}
