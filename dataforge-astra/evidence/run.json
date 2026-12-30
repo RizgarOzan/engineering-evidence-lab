@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "os": "Linux",
+    "arch": "x86_64"
+  },
+  "rows": 100000,
+  "seed": 37,
+  "batch_size": 1000,
+  "first": {
+    "counts": {
+      "accepted": 85000,
+      "duplicate": 5000,
+      "conflict": 5000,
+      "invalid": 5000
+    },
+    "elapsed_ns": 2475027437
+  },
+  "replay": {
+    "counts": {
+      "replay": 100000
+    },
+    "elapsed_ns": 898338788
+  },
+  "reconciliation": {
+    "consistent": true,
+    "canonical_row_diff": 0,
+    "checkpoint_errors": 0,
+    "streams": [
+      {
+        "source": "eu",
+        "deliveries": 50000,
+        "high_water": 50000,
+        "gaps": 0,
+        "expected_cursor": 50000,
+        "accepted": 42500,
+        "duplicates": 2500,
+        "invalid": 2500,
+        "conflicts": 2500,
+        "checkpoint": 50000,
+        "records": 40000
+      },
+      {
+        "source": "us",
+        "deliveries": 50000,
+        "high_water": 50000,
+        "gaps": 0,
+        "expected_cursor": 50000,
+        "accepted": 42500,
+        "duplicates": 2500,
+        "invalid": 2500,
+        "conflicts": 2500,
+        "checkpoint": 50000,
+        "records": 40000
+      }
+    ],
+    "unique_inputs": 100000,
+    "canonical_records": 80000,
+    "quarantined": 10000,
+    "reasons": {
+      "invalid_payload": 2500,
+      "schema_drift": 2500,
+      "version_conflict": 5000
+    },
+    "valid_percent": 90.0
+  },
+  "experiment": {
+    "query": "SELECT count(*), sum(size) FROM canonical WHERE source=? AND status=? AND fetched>=?",
+    "params": [
+      "eu",
+      503,
+      1700000000
+    ],
+    "index": "CREATE INDEX by_response ON canonical(source,status,fetched,size)",
+    "baseline": {
+      "plan": [
+        "SEARCH canonical USING PRIMARY KEY (source=?)"
+      ],
+      "result": [
+        1380,
+        37287226
+      ],
+      "samples_ns": [
+        1685159,
+        2059913,
+        1736729,
+        1717894,
+        1592372,
+        1656020,
+        1574921,
+        1619970,
+        1580317
+      ],
+      "median_ns": 1656020
+    },
+    "indexed": {
+      "plan": [
+        "SEARCH canonical USING COVERING INDEX by_response (source=? AND status=? AND fetched>?)"
+      ],
+      "result": [
+        1380,
+        37287226
+      ],
+      "samples_ns": [
+        80194,
+        76099,
+        74652,
+        75208,
+        75500,
+        74822,
+        74498,
+        73987,
+        76136
+      ],
+      "median_ns": 75208
+    }
+  }
+}
