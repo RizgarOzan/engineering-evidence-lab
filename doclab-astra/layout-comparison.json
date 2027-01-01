@@ -1,0 +1,88 @@
+{
+  "seed": 57,
+  "heldout": 48,
+  "reference_sha256": "c56ad5b7db10e34e8579a5ddf200872d947fae4573d8ed37e24174a412fa0985",
+  "environment": {
+    "engine": "tesseract 5.5.0",
+    "language": "eng",
+    "traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "psm": 6,
+    "confidence_threshold": 80.0,
+    "python": "3.12.3",
+    "system": "Linux",
+    "arch": "x86_64",
+    "pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "pydantic": "2.13.4",
+    "font_sha256": {
+      "DejaVuSansMono.ttf": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88",
+      "DejaVuSans-Bold.ttf": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  "RAQM": {
+    "raw": {
+      "exact_fields": 148,
+      "expected": 240,
+      "review": 34,
+      "fields_changed": [],
+      "review_changed": []
+    },
+    "prepared": {
+      "exact_fields": 228,
+      "expected": 240,
+      "review": 12,
+      "fields_changed": [],
+      "review_changed": []
+    }
+  },
+  "BASIC": {
+    "raw": {
+      "exact_fields": 145,
+      "expected": 240,
+      "review": 32,
+      "fields_changed": [
+        "heldout-00-skew",
+        "heldout-01-skew",
+        "heldout-02-skew",
+        "heldout-03-skew",
+        "heldout-04-skew",
+        "heldout-05-skew",
+        "heldout-06-skew",
+        "heldout-07-skew",
+        "heldout-08-skew",
+        "heldout-09-skew",
+        "heldout-10-skew",
+        "heldout-11-skew"
+      ],
+      "review_changed": [
+        "heldout-00-skew",
+        "heldout-01-skew",
+        "heldout-02-skew",
+        "heldout-03-skew",
+        "heldout-04-skew",
+        "heldout-05-skew",
+        "heldout-06-skew",
+        "heldout-07-skew",
+        "heldout-08-skew",
+        "heldout-09-skew",
+        "heldout-10-skew",
+        "heldout-11-skew"
+      ]
+    },
+    "prepared": {
+      "exact_fields": 227,
+      "expected": 240,
+      "review": 15,
+      "fields_changed": [
+        "heldout-06-skew"
+      ],
+      "review_changed": [
+        "heldout-03-clean",
+        "heldout-03-faded",
+        "heldout-03-sideways",
+        "heldout-06-skew"
+      ]
+    }
+  }
+}

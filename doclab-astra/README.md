@@ -62,8 +62,42 @@ Median / nearest-rank p95 latency was 181.351 / 285.289 ms raw and 176.930 / 217
 
 The figures only cover two related English layouts, four controlled conditions and synthetic amounts. Arbitrary orientation, multi-page PDFs, hostile uploads, other currencies, locale parsing, background queues, production access control and calibrated confidence are outside scope. The single-image CLI accepts trusted local raster files up to six megapixels. Reports include OCR text and images. Keep real customer content out of this demo. Before wider use, test more vendors split by vendor and source, mixed rotation directions and several confidence thresholds on a dedicated validation set. Compare multiple OCR engines only with untouched independent test data.
 
-All fixture content comes from fixtures.py, with no external customer dataset. Tesseract and its installed English tessdata_fast weights use Apache-2.0. The environment's DejaVu font package uses the Bitstream Vera license with public-domain DejaVu changes. No weights, font binaries or third-party scans are bundled. Rendered pixels and OCR output may vary across font and engine versions.
+The 64 benchmark scans come from fixtures.py, with no external customer dataset. Tesseract and its installed English tessdata_fast weights use Apache-2.0. The environment's DejaVu font package uses the Bitstream Vera license with public-domain DejaVu changes. No weights, font binaries or third-party scans are bundled. Rendered pixels and OCR output may vary across font and engine versions.
 
 ## Additional paired evaluation
 
-See [paired bootstrap report](paired_evidence/comparison.md) and [numeric evidence](paired_evidence/comparison.json). 11 additional tests cover pairing and reproducibility. Two more tests cover the public dashboard reconstruction and wrong-truth rejection (24 total; [latest run](evidence/qa-tests.txt)). The result is +33.33 percentage points [29.58, 37.08] in this fixed synthetic mix, or +11.11 [6.11, 16.11] without the fixed sideways condition. No generalization to real receipts.
+See [paired bootstrap report](paired_evidence/comparison.md) and [numeric evidence](paired_evidence/comparison.json). 11 additional tests cover pairing and reproducibility. Two more tests cover the public dashboard reconstruction and wrong-truth rejection (24 in the [recorded run](evidence/qa-tests.txt)). The result is +33.33 percentage points [29.58, 37.08] in this fixed synthetic mix, or +11.11 [6.11, 16.11] without the fixed sideways condition. No generalization to real receipts.
+
+## Can the reader tell tax from subtotal?
+
+Run `python -B counter.py` to compare the existing Birch preset with [Paper Moon](counter.py). Both render the same invented sale (426831, 2026-04-17, 19.87 + 1.13 = 21.00). Paper Moon right-aligns the amounts, prints total first, then tax and subtotal, and moves the date and ID below a rule. This is one sale rendered twice, outside the scored corpus.
+
+The table counts exact fields from 12 OCR calls on Linux x86_64, Python 3.12.3, the pinned packages, DejaVu 2.37 and Tesseract 5.5.0 with English data and Pillow RAQM layout.
+
+| Capture | Birch raw | Birch prepared | Paper Moon raw | Paper Moon prepared |
+|---|---:|---:|---:|---:|
+| Upright | 5/5 | 5/5 | 5/5 | 5/5 |
+| 90° counterclockwise | 0/5 | 5/5 | 0/5 | 5/5 |
+| 90° clockwise | 0/5 | 0/5 | 0/5 | 0/5 |
+
+Every 0/5 returned five missing-field flags. Every 5/5 had an empty review list. Preparation turns **every** portrait clockwise, so the opposite capture ends up upside down. The script prints fields and review flags for each run.
+
+[Three tests](test_counter.py) use real OCR on counterclockwise captures. They check line order and exact strings, exchange the two addends on the paper (the sum still balances), then separately print a total one cent short. The reader must keep `20.99` and flag `unbalanced`.
+
+### Separate check of the original seed-57 receipts
+
+From `doclab-astra/`, in the environment above with RAQM available (including the FriBidi runtime), run
+
+```sh
+OMP_THREAD_LIMIT=1 python -B compare_layouts.py > layout-rerun.json
+diff -u layout-comparison.json layout-rerun.json
+```
+
+[compare_layouts.py](compare_layouts.py) passes `layout_engine=ImageFont.Layout.RAQM`, then `ImageFont.Layout.BASIC`, to the fixture fonts. It checks the actual engine and stops on fallback. No system library changes are needed. Each run uses a fresh temporary directory and all 128 OCR calls, including development scans. Only the 48 held-out scans appear in the [comparison](layout-comparison.json). The reference stays read-only. Timing is excluded. Check the environment and font hashes if the diff shows changes.
+
+| Layout | Raw exact / 240 | Raw sent to review | Prepared exact / 240 | Prepared sent to review |
+|---|---:|---:|---:|---:|
+| RAQM | 148 | 34 | 228 | 12 |
+| BASIC | 145 | 32 | 227 | 15 |
+
+`fields_changed` and `review_changed` list IDs whose field dictionaries or review lists differ from [the saved run](evidence/report.json). RAQM matched both for every held-out scan. BASIC changed four prepared review lists but added only three scans to review. The fourth, `heldout-03-faded`, already had an imbalance. On `heldout-06-skew`, the prepared reader saw `225,05` instead of `225.05`. These results describe this generator and environment.
