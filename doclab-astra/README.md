@@ -84,4 +84,20 @@ Every 0/5 returned five missing-field flags. Every 5/5 had an empty review list.
 
 [Three tests](test_counter.py) use real OCR on counterclockwise captures. They check line order and exact strings, exchange the two addends on the paper (the sum still balances), then separately print a total one cent short. The reader must keep `20.99` and flag `unbalanced`.
 
-For the separate seed-57 benchmark, check the font layout printed by `counter.py` when comparing environments. With RAQM, all 48 held-out field dictionaries and review lists matched the saved report for both pipelines. With the same setup but FriBidi unavailable, Pillow chose BASIC. Exact fields then fell to 145/240 raw and 227/240 prepared. On `heldout-06-skew`, the prepared reader saw `225,05` instead of `225.05` and sent it to review.
+### Separate check of the original seed-57 receipts
+
+From `doclab-astra/`, in the environment above with RAQM available (including the FriBidi runtime), run
+
+```sh
+OMP_THREAD_LIMIT=1 python -B compare_layouts.py > layout-rerun.json
+diff -u layout-comparison.json layout-rerun.json
+```
+
+[compare_layouts.py](compare_layouts.py) passes `layout_engine=ImageFont.Layout.RAQM`, then `ImageFont.Layout.BASIC`, to the fixture fonts. It checks the actual engine and stops on fallback. No system library changes are needed. Each run uses a fresh temporary directory and all 128 OCR calls, including development scans. Only the 48 held-out scans appear in the [comparison](layout-comparison.json). The reference stays read-only. Timing is excluded. Check the environment and font hashes if the diff shows changes.
+
+| Layout | Raw exact / 240 | Raw sent to review | Prepared exact / 240 | Prepared sent to review |
+|---|---:|---:|---:|---:|
+| RAQM | 148 | 34 | 228 | 12 |
+| BASIC | 145 | 32 | 227 | 15 |
+
+`fields_changed` and `review_changed` list IDs whose field dictionaries or review lists differ from [the saved run](evidence/report.json). RAQM matched both for every held-out scan. BASIC changed four prepared review lists but added only three scans to review. The fourth, `heldout-03-faded`, already had an imbalance. On `heldout-06-skew`, the prepared reader saw `225,05` instead of `225.05`. These results describe this generator and environment.

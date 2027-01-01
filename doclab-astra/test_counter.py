@@ -1,8 +1,12 @@
-"""Read the printed labels after a 90° counterclockwise capture."""
+"""Check the rotated counter slip and the separate font layout comparison."""
+from copy import deepcopy
+import json
+from pathlib import Path
 import unittest
 
 from PIL import Image
 
+from compare_layouts import compare, heldout
 from counter import SALE, counter
 from extract import extract, issues
 
@@ -37,3 +41,23 @@ class CounterSlip(unittest.TestCase):
         result = read_slip(total="20.99")
         self.assertEqual(result["fields"]["total"], "20.99")
         self.assertIn("unbalanced", result["review"])
+
+
+class LayoutComparison(unittest.TestCase):
+    def setUp(self):
+        saved = (Path(__file__).parent / "evidence/report.json").read_bytes()
+        self.reference = heldout(json.loads(saved))
+        self.current = deepcopy(self.reference)
+
+    def test_distinguish_changed_values_from_changed_review_lists(self):
+        self.current["heldout-06-skew"]["prepared"]["fields"]["total"] = "225,05"
+        self.current["heldout-03-faded"]["prepared"]["review"].append("tax:uncertain")
+        result = compare(self.reference, self.current)["prepared"]
+        self.assertEqual(result["fields_changed"], ["heldout-06-skew"])
+        self.assertEqual(result["review_changed"], ["heldout-03-faded"])
+        self.assertEqual(result["review"], 12)  # Already flagged before adding a reason.
+
+    def test_reject_changed_truth(self):
+        self.current["heldout-06-skew"]["truth"]["total"] = "225.06"
+        with self.assertRaisesRegex(ValueError, "ground truth"):
+            compare(self.reference, self.current)
